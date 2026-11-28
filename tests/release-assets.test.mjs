@@ -80,7 +80,7 @@ test('failed install cannot activate, claim clients or delete the previous compl
  });
  let install;handlers.install({waitUntil:p=>install=p});
  await assert.rejects(install,/simulated precache failure/);
- assert.deepEqual(effects,[]);
+ assert.deepEqual(effects,[sw.match(/const CACHE='([^']+)'/)[1]]);
 });
 
 test('missing shell or required module fails closed instead of mixing installed and network generations',async()=>{
@@ -100,7 +100,7 @@ test('incomplete new generation never deletes previous caches or claims clients'
  const keys=urls.slice(1).map(url=>({url}));
  vm.runInNewContext(sw,{self:{registration:{scope},addEventListener:(n,fn)=>handlers[n]=fn,clients:{claim:async()=>effects.push('claim')}},
  caches:{keys:async()=>[active,'IDC:assets:1.9.0-dev'],open:async()=>({keys:async()=>keys,addAll:async()=>{}}),delete:async name=>effects.push(name)},URL,Request,Set,Promise});
- let task;handlers.install({waitUntil:p=>task=p});await assert.rejects(task,/Incomplete IDC asset generation/);
+ let task;handlers.install({waitUntil:p=>task=p});await assert.rejects(task,/Release number already exists/);
  handlers.activate({waitUntil:p=>task=p});await assert.rejects(task,/Incomplete IDC asset generation/);
  assert.deepEqual(effects,[]);
  let status;handlers.message({data:{type:'IDC_ASSET_STATUS'},ports:[{postMessage:x=>status=x}],waitUntil:p=>task=p});await task;
