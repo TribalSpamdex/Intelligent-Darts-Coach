@@ -242,11 +242,26 @@ def run_upgrade_audit(browser):
         page.wait_for_function("document.getElementById('idcUpdateStatus').textContent.includes('Could not verify saved')")
         assert not page.evaluate("!!document.querySelector('dialog[open]')")
         page.evaluate("checkpointData=window.__oldCheckpoint")
+        # A worker acknowledgement without controllerchange must not trap the
+        # player behind an unclosable modal. Simulate that lifecycle failure.
+        page.evaluate("""async()=>{
+          const reg=await navigator.serviceWorker.getRegistration();window.__auditWaiting=reg.waiting;
+          window.__auditPost=reg.waiting.postMessage;
+          reg.waiting.postMessage=function(message,ports){
+            if(message.type==='IDC_APPLY_UPDATE')ports[0].postMessage({ok:true});
+            else return window.__auditPost.call(this,message,ports);
+          };
+        }""")
+        page.locator('#idcApplyUpdate').click()
+        page.wait_for_function("document.getElementById('idcUpdateStatus').textContent.includes('Close and reopen the app to finish')",timeout=25000)
+        assert not page.evaluate("!!document.querySelector('dialog[open]')")
+        assert page.locator('#idcCheckUpdate').is_enabled()
+        page.evaluate("window.__auditWaiting.postMessage=window.__auditPost")
         page.locator('#idcApplyUpdate').click()
         page.wait_for_function("document.getElementById('idcInstalledVersion')?.textContent==='2.0.0-dev906' && idcWriter==='held'",timeout=60000)
         probe(page,906)
         assert page.evaluate("data.__upgradeAudit==='keep' && localStorage.getItem('dartsCoachV4')==='LEGACY-UPGRADE-SENTINEL'")
-        print('Independent update probes: second successive manual upgrade, inconsistent online metadata, corrupted module, active casual/training fences and failed checkpoint passed')
+        print('Independent update probes: second successive manual upgrade, inconsistent online metadata, corrupted module, active casual/training fences, failed checkpoint and activation watchdog passed')
         print('Dev56 manual update audit: waiting version, multi-window rejection, reload, verified latest version and player data survival passed')
         # Deny every runtime request at the real origin. Verify the outage
         # with an uncached probe, then navigate using only the installed worker.

@@ -1262,7 +1262,7 @@ function dc999PrimaryPayload(value){
 }
 // One exclusive writer per origin. A read-only tab must never silently overwrite
 // another tab's successful save. Explicit reload is required to acquire a fresh view.
-let idcWriter='pending',idcLoadedPrimary=null,idcRecoveryBlocked=false;
+let idcWriter='pending',idcLoadedPrimary=null,idcRecoveryBlocked=false,idcWriterRelease=null,idcWriterEpoch=0,idcWriterAbort=null;
 const idcConflictMessage='Another tab has this player profile open, or saved data changed. Close the other tab and reload. Unsaved results can be exported first.';
 function idcAssertWriter(allowRecovery=false){
  if(idcWriter!=='held'||localStorage.getItem(KEY)!==idcLoadedPrimary)throw Error(idcConflictMessage);
@@ -1290,9 +1290,23 @@ function idcPrimaryWrite(payload,allowRecovery=false){
  }
  idcLoadedPrimary=payload;idcRecoveryBlocked=false;
 }
+function idcReleaseForNavigation(){
+ // pagehide can retain the document in the page cache. Release explicitly;
+ // waiting for document destruction can strand the replacement document.
+ idcWriterEpoch++;idcWriter='released';if(idcWriterAbort)idcWriterAbort.abort();idcWriterAbort=null;
+ const release=idcWriterRelease;idcWriterRelease=null;if(release)release();
+}
 function idcAcquireWriter(){
+ const epoch=++idcWriterEpoch;
+ idcWriter='pending';
  if(!navigator.locks||typeof crypto.randomUUID!=='function'){idcWriter='unavailable';storageSaveError='Exclusive storage protection unavailable. Use a supported browser and export a backup.';return}
- navigator.locks.request(KEY,{mode:'exclusive',ifAvailable:true},lock=>{
+ // Allow outgoing-document teardown to release its lock. A live competing
+ // writer still becomes read-only after this bounded acquisition window.
+ const abort=new AbortController();idcWriterAbort=abort;
+ const timer=setTimeout(()=>abort.abort(),1000);
+ navigator.locks.request(KEY,{mode:'exclusive',signal:abort.signal},lock=>{
+  clearTimeout(timer);if(idcWriterAbort===abort)idcWriterAbort=null;
+  if(epoch!==idcWriterEpoch)return;
   if(!lock){idcWriter='readonly';storageSaveError=idcConflictMessage;return}
   idcWriter='held';
   if(localStorage.getItem(KEY)!==idcLoadedPrimary){idcWriter='readonly';storageSaveError=idcConflictMessage;return}
@@ -1300,10 +1314,14 @@ function idcAcquireWriter(){
    const recovered=recoveryNotice.startsWith('A local recovery copy was loaded');
    if(save(false)&&recovered)checkpointData();
   }
-  // Keep the exclusive lock for the document lifetime. The browser releases
-  // it when the owning document is closed; a second tab is deliberately read-only.
-  return new Promise(()=>{});
- }).catch(()=>{idcWriter='unavailable';storageSaveError='Exclusive storage protection failed. Reload before editing.'});
+  // A retained outgoing page releases on pagehide; live secondary tabs stay read-only.
+  return new Promise(resolve=>{idcWriterRelease=resolve});
+ }).catch(error=>{
+  clearTimeout(timer);if(idcWriterAbort===abort)idcWriterAbort=null;
+  if(epoch!==idcWriterEpoch)return;
+  idcWriter=error.name==='AbortError'?'readonly':'unavailable';
+  storageSaveError=idcWriter==='readonly'?idcConflictMessage:'Exclusive storage protection failed. Reload before editing.';
+ });
 }
 function load(){
  let fence=null,found=false;
@@ -8264,7 +8282,8 @@ document.addEventListener('visibilitychange',()=>{
  if(document.hidden){dc74PauseForBackground();if(activeStage==='warmup')pauseAssessmentWarmup();}
  else if(activeStage==='warmup')resumeAssessmentWarmup();
 });
-window.addEventListener('pagehide',()=>{dc74PauseForBackground();if(activeStage==='warmup')pauseAssessmentWarmup()});
+window.addEventListener('pagehide',()=>{try{dc74PauseForBackground();if(activeStage==='warmup')pauseAssessmentWarmup()}finally{idcReleaseForNavigation()}});
+window.addEventListener('pageshow',e=>{if(e.persisted&&idcWriter==='released')idcAcquireWriter()});
 performCoachReview();checkCompletedBlocks();setInterval(trainingTimer,500);setInterval(assessmentTimer,250);show("home");idcAcquireWriter();if(recoveryNotice){const b=$("backupStatus");if(b)b.textContent=recoveryNotice;}
 
 </script><div id="welcomeOverlay" class="welcomeOverlay hidden" role="dialog" aria-modal="true" aria-labelledby="welcomeHeading">
@@ -8747,6 +8766,14 @@ window.IDCTrainingBridge=Object.freeze({startTargetCheck:idcStartTargetCheck,sta
  dialog.textContent='Installing verified update. Your saved player data is kept.';
  dialog.addEventListener('cancel',e=>e.preventDefault());
  document.body.append(dialog);
+ function activationRecovery(){
+  setTimeout(()=>{
+   if(reloading)return;
+   if(service.controller===candidate?.worker){reloading=true;location.reload();return}
+   applying=false;busy=false;check.disabled=false;apply.disabled=false;
+   if(dialog.open)dialog.close();set('Close and reopen the app to finish updating. Do not delete it.');
+  },15000);
+ }
  apply.addEventListener('click',async()=>{
   if(busy||applying||!candidate)return;
   busy=true;check.disabled=true;apply.disabled=true;
@@ -8765,11 +8792,11 @@ window.IDCTrainingBridge=Object.freeze({startTargetCheck:idcStartTargetCheck,sta
    if(!x?.ok)throw Error(x?.error||'Update was not accepted.');
    accepted=true;
    dialog.textContent='Update accepted. Reopening…';
-   setTimeout(()=>{if(!reloading){applying=false;busy=false;check.disabled=false;apply.disabled=false;if(dialog.open)dialog.close();set('Close and reopen the app to finish updating. Do not delete it.');}},15000);
+   activationRecovery();
   }catch(e){
    const w=candidate?.worker;
    if(applying&&w&&['activating','activated'].includes(w.state)){
-    accepted=true;dialog.textContent='Update is activating. Close and reopen the app if needed.';return;
+    accepted=true;dialog.textContent='Update is activating. Close and reopen the app if needed.';activationRecovery();return;
    }
    applying=false;if(dialog.open)dialog.close();
    set(String(e.message||e)+' No player data was removed.');

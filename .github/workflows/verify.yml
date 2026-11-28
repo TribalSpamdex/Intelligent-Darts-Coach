@@ -39,6 +39,8 @@ jobs:
           echo '::group::WebKit browser verification'
           IDC_BROWSER=webkit python tests/browser.py 2>&1 | tee ci-evidence/webkit.log || status=1
           echo '::endgroup::'
+          python tests/repeat_updates.py 2>&1 | tee ci-evidence/repeat-chromium.log || status=1
+          IDC_BROWSER=webkit python tests/repeat_updates.py 2>&1 | tee ci-evidence/repeat-webkit.log || status=1
           exit "$status"
       - uses: actions/upload-artifact@v4
         if: always()
