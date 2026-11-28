@@ -8221,7 +8221,8 @@ function validateRestore(json){
 }
 function applyRestoredData(restored){if(restored.idcCoachMemory!=null){if(!window.IDCPolicy)throw Error("Coach memory validator unavailable; reload before restoring.");window.IDCPolicy.validateMemory(restored.idcCoachMemory)}if(!confirm("Replace current saved data and coaching memory with this backup?"))return false;const replacement=normaliseData(Object.assign(blank(),clone(restored)));dc75RecoverPausedSession(replacement.activeSession);try{dc99ReplaceStoredData(replacement)}catch(e){throw Error("Could not save restored data")}closeCheckoutDartPicker();hideRoundAnnouncement();data=replacement;activeGame=data.game||null;normaliseSurvivalGame(activeGame);normaliseStraightGame(activeGame);undoSnapshot=dc75RecoverUndo(data.activeSession,activeGame);activeStage=null;$("assessmentScreen").classList.add("hidden");document.body.classList.remove("assessing");$("sessionFinished").classList.add("hidden");show("home");return true}
 function restoreFromText(){const json=$("restoreText").value.trim();if(!json){restoreMessage("Paste backup first.","error");return}try{if(applyRestoredData(validateRestore(json))){$("restoreText").value="";restoreMessage("Backup restored.","ok")}}catch(e){restoreMessage("Restore failed: "+e.message,"error")}}
-function importData(e){const f=e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{if(applyRestoredData(validateRestore(String(reader.result))))restoreMessage("Backup file restored.","ok")}catch(error){restoreMessage("Restore failed: "+error.message,"error")}e.target.value=""};reader.onerror=()=>restoreMessage("Unable to read file.","error");reader.readAsText(f)}
+let idcImportPending=false;
+function importData(e){if(idcImportPending)return;const f=e.target.files[0];if(!f)return;idcImportPending=true;const reader=new FileReader();reader.onloadend=()=>{idcImportPending=false};reader.onload=()=>{try{if(applyRestoredData(validateRestore(String(reader.result))))restoreMessage("Backup file restored.","ok")}catch(error){restoreMessage("Restore failed: "+error.message,"error")}e.target.value=""};reader.onerror=()=>restoreMessage("Unable to read file.","error");reader.readAsText(f)}
 /* V5.75: apply the same recovery rules to imported and locally loaded sessions. */
 function dc75RecoverPausedSession(s){
  if(!s||s.phase!=='playing'||s.pausedAt)return;
@@ -8680,20 +8681,34 @@ window.IDCTrainingBridge=Object.freeze({startTargetCheck:idcStartTargetCheck,sta
    try{worker.postMessage({type,...extra},[channel.port2])}catch(e){finish(reject,e)}
   });
  }
+ function bounded(p,ms){let timer;return Promise.race([p,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Update check timed out. Try again.')),ms)})]).finally(()=>clearTimeout(timer))}
  function complete(x){return x&&!x.error&&Number.isInteger(x.expected)&&x.expected>0&&Array.isArray(x.missing)&&x.missing.length===0&&typeof x.generation==='string'}
  function version(x){return x.generation.replace(/^IDC:assets:/,'')}
  async function settle(reg){
   const deadline=Date.now()+45000;
   while(reg.installing){if(Date.now()>deadline)throw Error('Download has not finished. Check again shortly.');await new Promise(r=>setTimeout(r,150))}
  }
- async function inspect(reg){
+ async function deployedRelease(){
+  const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),15000);
+  try{
+   // This URL is deliberately outside the worker's cached runtime inventory.
+   const response=await fetch('./release.json?check='+Date.now(),{cache:'no-store',signal:abort.signal});
+   if(!response.ok)throw Error('Latest release could not be checked. Try again later.');
+   const release=await response.json();
+   if(!/^2\.0\.0-dev\d+$/.test(release.version)||!/^[a-f0-9]{64}$/.test(release.build))throw Error('Published release information is incomplete. Try again later.');
+   return release;
+  }finally{clearTimeout(timer)}
+ }
+ function newer(a,b){return Number(a.match(/dev(\d+)$/)?.[1])>Number(b.match(/dev(\d+)$/)?.[1])}
+ async function inspect(reg,deployed){
   candidate=null;apply.hidden=true;
   if(reg.waiting){
    const w=reg.waiting,x=await rpc(w,'IDC_ASSET_STATUS');
    if(!complete(x)||x.shellVersion!==version(x))throw Error('New files are incomplete or do not match the release. Existing version kept.');
-   if(version(x)===installed)throw Error('Waiting update has the same version number. Deployment needs checking.');
+   if(!newer(version(x),installed))throw Error('This update is not newer than the installed version. Try again later.');
+   if(version(x)!==deployed.version||x.build!==deployed.build)throw Error('Published files are still changing. Existing version kept. Check again later.');
    if(reg.waiting!==w)throw Error('Update changed during the check. Check again.');
-   candidate={worker:w,generation:x.generation};
+   candidate={worker:w,generation:x.generation,build:x.build};
    set('Update available: '+version(x)+'. Ready to install.');apply.hidden=false;return;
   }
   const controller=service.controller;
@@ -8702,21 +8717,23 @@ window.IDCTrainingBridge=Object.freeze({startTargetCheck:idcStartTargetCheck,sta
   if(!complete(x))throw Error('Installed offline files could not be verified.');
   if(version(x)!==installed){set('Running '+installed+'; offline version '+version(x)+'. Close and reopen to finish updating.');return}
   if(x.shellVersion!==installed)throw Error('Installed offline shell does not match the release.');
-  set('You are up to date: '+installed+'. Offline files verified.');
+  if(deployed.version!==installed||deployed.build!==x.build)throw Error('A different release is published but is not ready to install. Existing version kept. Check again later.');
+  set('You are up to date: '+installed+'. Online release and offline files verified.');
  }
  check.addEventListener('click',async()=>{
   if(busy||applying)return;
   busy=true;check.disabled=true;apply.hidden=true;candidate=null;set('Checking for updates…');
   try{
    if(navigator.onLine===false)throw Error('You are offline. Reconnect to check for updates.');
-   const reg=await registration;
+   const deployed=await deployedRelease();
+   const reg=await bounded(registration,15000);
    let observed=reg.installing;
    const watch=()=>{if(reg.installing)observed=reg.installing};
    reg.addEventListener('updatefound',watch);
    try{
-    await reg.update();watch();await settle(reg);
+    await bounded(reg.update(),45000);watch();await settle(reg);
     if(observed?.state==='redundant'&&!reg.waiting)throw Error('Update download failed. Existing version kept.');
-    await inspect(reg);
+    await inspect(reg,deployed);
    }finally{reg.removeEventListener('updatefound',watch)}
   }catch(e){set(String(e.message||e)+' No player data was removed.')}
   finally{busy=false;check.disabled=false}
@@ -8737,7 +8754,9 @@ window.IDCTrainingBridge=Object.freeze({startTargetCheck:idcStartTargetCheck,sta
   try{
    const reg=await registration;
    if(reg.waiting!==candidate.worker)throw Error('Update changed. Check again.');
-   if(session()||activeStage)throw Error('Finish or end current training or assessment first.');
+   const deployed=await deployedRelease();
+   if(deployed.version!==candidate.generation.replace('IDC:assets:','')||deployed.build!==candidate.build)throw Error('Published update changed. Check again.');
+   if(session()||activeStage||(window.casualGames?.inspect().state&&!window.casualGames.inspect().state.finished)||idcImportPending||document.querySelector('dialog[open]')||!$('checkoutDartPicker').classList.contains('hidden'))throw Error('Finish or end current training or assessment first.');
    idcAssertWriter();
    if(!save(false)||!checkpointData())throw Error('Could not verify saved player data. Export a backup before updating.');
    if(typeof dialog.showModal!=='function')throw Error('Safe update confirmation is unavailable in this browser.');
@@ -8745,7 +8764,8 @@ window.IDCTrainingBridge=Object.freeze({startTargetCheck:idcStartTargetCheck,sta
    const x=await rpc(candidate.worker,'IDC_APPLY_UPDATE',{generation:candidate.generation},15000);
    if(!x?.ok)throw Error(x?.error||'Update was not accepted.');
    accepted=true;
-   dialog.textContent='Update accepted. If the app does not reopen, close and open it again. Do not delete it.';
+   dialog.textContent='Update accepted. Reopening…';
+   setTimeout(()=>{if(!reloading){applying=false;busy=false;check.disabled=false;apply.disabled=false;if(dialog.open)dialog.close();set('Close and reopen the app to finish updating. Do not delete it.');}},15000);
   }catch(e){
    const w=candidate?.worker;
    if(applying&&w&&['activating','activated'].includes(w.state)){

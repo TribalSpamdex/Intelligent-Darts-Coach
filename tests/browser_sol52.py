@@ -1,5 +1,7 @@
 """Rendered Dev52 archive, coaching and actual fixed-check controls."""
-import os
+import os,json
+from pathlib import Path
+EXPECTED_VERSION=json.loads((Path(__file__).resolve().parent.parent/'site/release.json').read_text())['version']
 from browser_sol51 import ready
 
 def run_sol52_audit(browser):
@@ -7,7 +9,7 @@ def run_sol52_audit(browser):
     try:
         page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.on('dialog',lambda d:d.accept())
         page.goto('http://127.0.0.1:8765/index.html');ready(page)
-        assert 'dev55' in page.title()
+        assert page.title()=='Intelligent Darts Coach V'+EXPECTED_VERSION
         page.evaluate("$('quickStartAverage').value='q60';startQuickFromAverage();show('settings')")
         page.locator('#idcArchiveSave').click()
         page.wait_for_function("$('idcArchiveStatus').textContent.includes('Verified local archive')")
@@ -44,7 +46,7 @@ def run_sol52_audit(browser):
         # Chromium's network-emulation gate is supplementary; both engines
         # must pass actual socket-disconnection in the pinned Dev51 upgrade.
         if os.getenv('IDC_BROWSER','chromium')=='chromium':
-            ctx.set_offline(True);page.reload();ready(page);assert 'dev55' in page.title();ctx.set_offline(False)
+            ctx.set_offline(True);page.reload();ready(page);assert page.title()=='Intelligent Darts Coach V'+EXPECTED_VERSION;ctx.set_offline(False)
         assert not errors,errors
         print('DEV52 rendered '+os.getenv('IDC_BROWSER','chromium')+': archive save/readback/reload/export/delete, 7.6 MB IndexedDB copy, Coach watch, native fixed-check start/metadata/reload passed')
     finally:ctx.close()

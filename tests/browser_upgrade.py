@@ -9,6 +9,10 @@ from pathlib import Path
 from threading import Thread, Lock, Event
 from urllib.parse import urlsplit
 import re
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parent.parent/'tools'))
+from release_build import seal
+from functools import lru_cache
 import socket
 from time import monotonic
 
@@ -25,9 +29,18 @@ def wait_async(page, predicate, description, timeout=30):
 SITE=Path(__file__).resolve().parent.parent/'site'
 
 def run_upgrade_audit(browser):
-    state={'generation':901,'fail':False,'failed':0,'disconnect':False,'dropped':0}
+    state={'generation':901,'fail':False,'failed':0,'disconnect':False,'dropped':0,'manifest_offset':0,'corrupt':False}
     lock=Lock()
     failed_request=Event()
+
+    @lru_cache(maxsize=None)
+    def generation_files(generation):
+        files={str(p.relative_to(SITE)):p.read_bytes() for p in SITE.rglob('*') if p.is_file()}
+        content=files['index.html'].decode()
+        content=re.sub(r'2\.0\.0-dev\d+', '2.0.0-dev'+str(generation), content)
+        files['index.html']=content.replace('</head>','<meta name="idc-audit-generation" content="'+str(generation)+'"></head>',1).encode()
+        files['idc.mjs']+=('\n// IDC_GENERATION_PROBE_'+str(generation)+'\n').encode()
+        return seal(files)
 
     class Handler(SimpleHTTPRequestHandler):
         protocol_version='HTTP/1.1'
@@ -71,23 +84,14 @@ def run_upgrade_audit(browser):
                 failed_request.set()
                 self.send_error(503,'Synthetic interrupted precache')
                 return
-            if path not in ('/','/index.html','/sw.js','/idc.mjs'):
-                return super().do_GET()
             file='index.html' if path=='/' else path.lstrip('/')
-            content=(SITE/file).read_text(encoding='utf-8')
-            marker=str(generation)
-            if file=='index.html':
-                assert '</head>' in content
-                content=re.sub(r'2\.0\.0-dev\d+', '2.0.0-dev'+marker, content)
-                content=content.replace('</head>','<meta name="idc-audit-generation" content="'+marker+'"></head>',1)
-            elif file=='sw.js':
-                content,count=re.subn(r"const CACHE='[^']+';", "const CACHE='IDC:assets:2.0.0-dev"+marker+"';",content,count=1)
-                assert count==1
-            else:
-                content+='\n// IDC_GENERATION_PROBE_'+marker+'\n'
-            payload=content.encode('utf-8')
+            try:
+                with lock:manifest_offset=state['manifest_offset'];corrupt=state['corrupt']
+                payload=generation_files(generation+manifest_offset if file=='release.json' else generation)[file]
+                if corrupt and file=='engine/engine.mjs':payload+=b'\n// corrupted publication'
+            except KeyError:self.send_error(404);return
             self.send_response(200)
-            self.send_header('Content-Type','text/html; charset=utf-8' if file=='index.html' else 'text/javascript; charset=utf-8')
+            self.send_header('Content-Type','text/html; charset=utf-8' if file=='index.html' else 'application/json' if file=='release.json' else 'text/javascript; charset=utf-8')
             self.send_header('Content-Length',str(len(payload)))
             self.end_headers()
             self.wfile.write(payload)
@@ -211,6 +215,38 @@ def run_upgrade_audit(browser):
         page.evaluate("show('settings')")
         page.locator('#idcCheckUpdate').click()
         page.wait_for_function("document.getElementById('idcUpdateStatus').textContent.includes('You are up to date: 2.0.0-dev904')")
+        # Independent online metadata must prevent a false latest-version claim.
+        with lock:state.update(manifest_offset=1)
+        page.locator('#idcCheckUpdate').click()
+        page.wait_for_function("document.getElementById('idcUpdateStatus').textContent.includes('not ready to install')")
+        assert page.locator('#idcApplyUpdate').is_hidden()
+        with lock:state.update(manifest_offset=0,generation=905,corrupt=True)
+        page.locator('#idcCheckUpdate').click()
+        page.wait_for_function("document.getElementById('idcUpdateStatus').textContent.includes('download failed')",timeout=60000)
+        probe(page,904)
+        assert page.evaluate("data.__upgradeAudit==='keep'")
+        with lock:state.update(generation=906,corrupt=False)
+        page.locator('#idcCheckUpdate').click()
+        page.locator('#idcApplyUpdate').wait_for(state='visible',timeout=60000)
+        # An unfinished casual game and a session both fence activation.
+        page.evaluate("casualGames.start('301',1)")
+        page.locator('#idcApplyUpdate').click()
+        page.wait_for_function("document.getElementById('idcUpdateStatus').textContent.includes('Finish or end')")
+        page.evaluate("casualGames.clear();$('quickStartAverage').value='q60';startQuickFromAverage();quickChoice='Bull Accuracy';$('quickDuration').value='300';startQuickPlay();show('settings')")
+        page.locator('#idcApplyUpdate').click()
+        page.wait_for_function("document.getElementById('idcUpdateStatus').textContent.includes('Finish or end')")
+        page.evaluate("finishSession(false);show('settings')")
+        # Storage failure must leave the old release usable without a stuck dialog.
+        page.evaluate("window.__oldCheckpoint=checkpointData;checkpointData=()=>false")
+        page.locator('#idcApplyUpdate').click()
+        page.wait_for_function("document.getElementById('idcUpdateStatus').textContent.includes('Could not verify saved')")
+        assert not page.evaluate("!!document.querySelector('dialog[open]')")
+        page.evaluate("checkpointData=window.__oldCheckpoint")
+        page.locator('#idcApplyUpdate').click()
+        page.wait_for_function("document.getElementById('idcInstalledVersion')?.textContent==='2.0.0-dev906' && idcWriter==='held'",timeout=60000)
+        probe(page,906)
+        assert page.evaluate("data.__upgradeAudit==='keep' && localStorage.getItem('dartsCoachV4')==='LEGACY-UPGRADE-SENTINEL'")
+        print('Independent update probes: second successive manual upgrade, inconsistent online metadata, corrupted module, active casual/training fences and failed checkpoint passed')
         print('Dev56 manual update audit: waiting version, multi-window rejection, reload, verified latest version and player data survival passed')
         # Deny every runtime request at the real origin. Verify the outage
         # with an uncached probe, then navigate using only the installed worker.
@@ -222,7 +258,7 @@ def run_upgrade_audit(browser):
         if page.locator('#idcWalkthrough').is_visible():
             page.locator('#idcWalkthroughSkip').click()
         page.wait_for_function("navigator.serviceWorker.controller!==null && typeof idcWriter!=='undefined' && idcWriter==='held'")
-        probe(page,904)
+        probe(page,906)
         page.locator('#navTechnique').click()
         page.locator('#idcQuestion').fill('Checkout 81 with 2 darts')
         page.locator('#idcAsk').click()
@@ -239,7 +275,7 @@ def run_upgrade_audit(browser):
         if page.locator('#idcWalkthrough').is_visible():
             page.locator('#idcWalkthroughSkip').click()
         page.wait_for_function("navigator.serviceWorker.controller!==null && typeof idcWriter!=='undefined' && idcWriter==='held'")
-        probe(page,904)
+        probe(page,906)
         page.locator('#navTechnique').click()
         page.locator('#idcQuestion').fill('Checkout 81 with 2 darts')
         page.locator('#idcAsk').click()

@@ -7,6 +7,12 @@ import json
 
 URL='http://127.0.0.1:8765/index.html'
 
+def writer_ready(page):
+    try:page.wait_for_function("typeof idcWriter!=='undefined' && idcWriter==='held'")
+    except Exception:
+        print('MIGRATION WRITER DIAGNOSTIC',page.evaluate("async()=>({state:idcWriter,primaryMatches:localStorage.getItem(KEY)===idcLoadedPrimary,error:storageSaveError,blocked:idcRecoveryBlocked,recovery:recoveryNotice,locks:await navigator.locks.query()})"),flush=True)
+        raise
+
 def run_migration_audit(browser):
     ctx=browser.new_context(viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
     try:
@@ -104,14 +110,14 @@ def run_migration_audit(browser):
         }""")
         assert result['compressed'] and result['paused'] and result['undo'], result
         page.reload()
-        page.wait_for_function("typeof idcWriter!=='undefined' && idcWriter==='held'")
+        writer_ready(page)
         assert page.evaluate("data.__migrationProbe==='Résumé 🎯 日本語' && data.activeSession.pausedAt!==null && activeGame.thrown===1 && undoSnapshot?.thrown===0")
         # A structurally corrupt primary must recover the latest matching
         # checkpoint, not normalize the broken shape into an empty profile.
         assert page.evaluate("checkpointData()")
         page.evaluate("localStorage.setItem(KEY,JSON.stringify({...data,assessment:[]}))")
         page.reload()
-        page.wait_for_function("typeof idcWriter!=='undefined' && idcWriter==='held'")
+        writer_ready(page)
         assert page.evaluate("!idcRecoveryBlocked && data.__migrationProbe==='Résumé 🎯 日本語' && data.activeSession.pausedAt!==null && activeGame.thrown===1 && undoSnapshot?.thrown===0")
         print('Synthetic legacy migration, large Unicode backup, atomic rejection and interrupted-session restore audit:',result)
     finally:

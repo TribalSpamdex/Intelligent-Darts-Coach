@@ -31,6 +31,6 @@ test('status reports cached shell version without activating',async()=>{
 test('settings update UI saves before sending activation request',()=>{
  assert.match(html,/id="idcCheckUpdate"/);assert.match(html,/id="idcApplyUpdate"/);assert.match(html,/id="idcWalkthroughSettings"/);
  assert.ok(html.indexOf('if(!save(false)||!checkpointData())')<html.indexOf("rpc(candidate.worker,'IDC_APPLY_UPDATE'"));
- assert.match(html,/if\(session\(\)\|\|activeStage\)/);
+ assert.match(html,/if\(session\(\)\|\|activeStage\|\|/);
  assert.match(html,/controllerchange/);assert.match(html,/updateViaCache:'none'/);
 });
