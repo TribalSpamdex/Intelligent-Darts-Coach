@@ -256,7 +256,7 @@ def run_upgrade_audit(browser):
         page.wait_for_function("document.getElementById('idcUpdateStatus').textContent.includes('Close and reopen the app to finish')",timeout=25000)
         assert not page.evaluate("!!document.querySelector('dialog[open]')")
         assert page.locator('#idcCheckUpdate').is_enabled()
-        page.evaluate("window.__auditWaiting.postMessage=window.__auditPost")
+        page.evaluate("()=>{window.__auditWaiting.postMessage=window.__auditPost}")
         page.locator('#idcApplyUpdate').click()
         page.wait_for_function("document.getElementById('idcInstalledVersion')?.textContent==='2.0.0-dev906' && idcWriter==='held'",timeout=60000)
         probe(page,906)
