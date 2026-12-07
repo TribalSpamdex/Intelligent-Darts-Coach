@@ -26,6 +26,7 @@ def run_dev57_audit(browser):
         def finish():
             p.evaluate("finishSession(false);finishView()")
         start('101 Sprint')
+        assert p.evaluate("possibleCheckoutIn(101,DC19_TUNABLE['101 Sprint'].min)")
         def visit(score):
             for digit in str(score):
                 p.locator('.scoreKeys').get_by_role('button',name=digit,exact=True).click()
