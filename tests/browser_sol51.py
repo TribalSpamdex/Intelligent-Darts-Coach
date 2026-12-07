@@ -137,7 +137,7 @@ def run_pinned_upgrade(browser, source_version, source_commit):
         page.wait_for_function('navigator.serviceWorker.controller!==null')
         assert source_version in page.title()
         page.evaluate("""()=>{$('quickStartAverage').value='q60';startQuickFromAverage();data.__sol51Upgrade='keep';localStorage.setItem('dartsCoachV4','SOL51-LEGACY');quickChoice='Shanghai Combo';$('quickDuration').value='300';startQuickPlay();playExercise();shanghaiDart(true)}""")
-        if source_version in ('dev56','dev57'):
+        if source_version in ('dev56','dev57','dev58'):
             page.evaluate("finishSession(false);finishView();show('settings')")
             player="()=>JSON.stringify([data.__sol51Upgrade,data.games,data.sessions,data.skills,data.assessment,data.days,data.idcCoachMemory])"
             before=page.evaluate(player)
@@ -150,6 +150,11 @@ def run_pinned_upgrade(browser, source_version, source_commit):
             state['disconnect']=True
             page.reload();ready(page)
             assert before==page.evaluate(player) and version in page.title()
+            if source_version=='dev58':
+                page.locator('#navTechnique').click()
+                page.locator('#matchPractice summary').click()
+                page.locator('#matchPracticeBody').get_by_role('button',name='Start recording leg').click()
+                assert page.evaluate("data.idcCoachMemory.matchBook.draft.start===501 && data.__sol51Upgrade==='keep'")
             print('Verified manual update from original '+source_version+' with saved practice and offline reopen')
             return
         trace_version='undefined' if source_version=='dev50' else '1'

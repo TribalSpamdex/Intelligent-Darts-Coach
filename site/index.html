@@ -4224,9 +4224,9 @@ function renderQuick(){
  $("quickStart").textContent=session()?'Session in progress':needs?'Complete assessment first':unavailable?'Requires 80+ average':randomQuickPending?'Play Random Game':'Play Game';
  $("quickIntro").textContent=needs?'Complete your assessment or choose Quick Start in Train before playing.':session()?'A training or Quick Play session is in progress. Finish it before starting another.':'Choose a game. The coach applies your existing independent hidden skill level automatically.';
  const rows=data.sessions.filter(x=>x.quick).slice(-8).reverse();
- const bySession=new Map();
- for(const game of dcRecordHistory(data.games).rows){
-  if(!game.quick)continue;
+ const bySession=new Map(),recentIds=new Set(rows.map(x=>String(x.id)));
+ const recentGames=rows.length?data.games.filter(g=>g?.quick&&recentIds.has(String(g.sessionId))):[];
+ for(const game of dcRecordHistory(recentGames).rows){
   const key=String(game.sessionId);
   if(!bySession.has(key))bySession.set(key,[]);
   bySession.get(key).push(game);
