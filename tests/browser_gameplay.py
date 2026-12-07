@@ -22,7 +22,7 @@ def run_gameplay_audit(browser):
            save=()=>true;announceRound=()=>{};window.alert=x=>alerts.push(String(x));
            const scoring=new Set(['Scoring Survival','Scoring Ladder','301 Pressure','501 Pressure','Setup Shot','Risk or Reward','170 Challenge','First Nine Siege']);
            const genericNumber=new Set(['Halve It','Cricket Countdown']);
-           const genericMiss=new Set(['101 Sprint','Golf Five','Double Double','Switchback']);
+           const genericMiss=new Set(['Golf Five','Double Double','Switchback']);
            const newerMiss=new Set(['Last Dart Standing','Neighbour Trap','Double Jackpot','Dartboard Bingo','Checkout Poker','Double Bull Bridge','Double Duel']);
            function prepare(name){
             const g=activeGame;
@@ -33,6 +33,7 @@ def run_gameplay_audit(browser):
            }
            function miss(name){
             if(name==='Scoring Challenge'){padSet('0');recordScore();return}
+            if(name==='101 Sprint'){padSet('0');sprintVisit();return}
             if(scoring.has(name)){padSet('0');scoringVisit();return}
             if(name==='Double-In 201'){padSet('0');dc591OpeningSubmit();return}
             if(name==='High-Low'||name==='Split the Difference'){padSet('0');new40Score();return}

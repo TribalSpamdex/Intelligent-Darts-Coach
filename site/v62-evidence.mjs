@@ -133,7 +133,7 @@ function extraRound(g){
  for(const [field,label] of [['allowed','dart allowance'],['allowedMisses','miss allowance'],['entryLimit','opening allowance'],['maxVisits','visit allowance'],['goal','goal'],['skillStartLives','starting lives']])if(Number.isInteger(d?.[field]))conditions.push(label+' '+d[field]);
  if(g.name==='Shanghai Combo')conditions.push(d?.variant==='singles'?'three single stages':'single, double, treble stages');
  if(g.name==='Switchback')conditions.push(d?.beginner||d?.holdPosition?'hold position after a miss':'retreat two after a miss');
- for(const field of ['targets','sequence','scores','stages','cards'])if(Array.isArray(d?.[field])&&d[field].length<=10&&d[field].every(x=>typeof x==='string'||Number.isInteger(x)))conditions.push(field+' '+d[field].join(' / '));
+ for(const field of ['targets','sequence',...(g.name==='Last Dart Standing'?['scores']:[]),'stages','cards'])if(Array.isArray(d?.[field])&&d[field].length<=10&&d[field].every(x=>typeof x==='string'||Number.isInteger(x)))conditions.push(field+' '+d[field].join(' / '));
  const setting=(Number.isInteger(g.tierAtStart)&&g.tierAtStart>=1&&g.tierAtStart<=7?'tier '+g.tierAtStart:'legacy setting')+(conditions.length?' · '+conditions.join(' · '):'');
  const m=(label,hits,attempts,unit='darts',scoring=false)=>{if(attempts>0)metrics.push({label,hits,attempts,unit,scoring,perDart:scoring})};
  const t=(target,hits,attempts=1)=>targets.push({target,hits,attempts});
@@ -147,7 +147,7 @@ function extraRound(g){
  }
  // A legacy sprint result has an explicit total allowance and finish
  // result. It is not a three-dart checkout-attempt denominator.
- if(g.name==='101 Sprint'&&log==null&&d){
+ if(g.name==='101 Sprint'&&log==null&&d&&d.ruleVersion!=='visit-scored-101-v1'){
   if(!count(d.allowed,1000)||!d.allowed||!count(d.used,d.allowed)||!d.used||![0,1].includes(d.success)||d.hits!==d.success||(!d.success&&d.used!==d.allowed)||d.success&&d.used<2)return null;
   m('101 completed within '+d.allowed+' darts (legacy)',d.success,1,'rounds');return done();
  }
@@ -189,6 +189,27 @@ function extraRound(g){
  }
  case '101 Sprint':{
   if(!count(d.allowed,1000)||!d.allowed)return null;
+  if(d.ruleVersion==='visit-scored-101-v1'){
+   let remaining=101,busts=0;
+   const scores=[];
+   for(const x of log){
+    const room=Math.min(3,d.allowed-n);
+    if(terminal||!['visit','finish','bust'].includes(x.kind)||!Number.isInteger(x.darts)||x.darts<1||x.darts>room||!possibleForDarts[x.darts].has(x.score))return null;
+    const left=remaining-x.score;
+    if(x.kind==='finish'){
+     if(left!==0||!legalFinishCount(remaining,x.darts))return null;
+     h=1;
+    }else if(x.darts!==room)return null;
+    else if(x.kind==='bust'){if(left>1)return null;busts++}
+    else if(left<2)return null;
+    const credited=x.kind==='bust'?0:x.score;
+    remaining-=credited;scores.push(credited);n+=x.darts;
+    terminal=!!h||n===d.allowed;
+   }
+   if(!terminal||g.ruleVersion!==d.ruleVersion||remaining!==d.remaining||101-remaining!==d.points||d.visits!==scores.length||!same(d.scores,scores)||d.busts!==busts||d.used!==n||d.hits!==h||d.success!==h)return null;
+   m('101 double-out within '+d.allowed+' darts (scored visits)',h,1,'rounds');
+   break;
+  }
   for(const x of log){if(terminal||n>=d.allowed)return null;
    if(x.action==='miss'){n++;terminal=n===d.allowed}else if([2,3].includes(x.finish)&&x.finish<=d.allowed-n&&legalFinishCount(101,x.finish)){n+=x.finish;h=1;terminal=true}else return null}
   if(!terminal||d.used!==n||d.success!==h||d.hits!==h||g.success!==h)return null;
@@ -256,7 +277,7 @@ function extraRound(g){
    if(Object.hasOwn(x,'choice')?x.choice!==target:x.hit===false)lastPenalty=decisions+n-1;}
   if(budget!==null&&d.lives!==budget-misses||d.lives===0&&lastPenalty!==log.length-1)return null;
   if(aim||d.aim!==null||d.index!==i||d.thrown!==n||g.thrown!==n||d.hits!==h||g.hits!==h||!(i===d.targets.length||d.lives===0))return null;
-  m('one-dart finish selection',correct,decisions,'decisions');break;
+  m(d.ruleVersion==='mixed-rescue-choices-v1'?'one-dart finish selection (mixed order)':'one-dart finish selection (legacy fixed order)',correct,decisions,'decisions');break;
  }
  case 'Last Dart Standing':{
   if(!Array.isArray(d.scores)||!d.scores.length||!d.scores.every(x=>Number.isInteger(x)&&x>=2&&x<=50&&(x%2||x<=40||x===50)))return null;

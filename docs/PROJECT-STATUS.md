@@ -1,6 +1,8 @@
 # Intelligent Darts Coach state
 
-Updated 28 November 2026. Dev56 candidate on `dev56-in-app-update`, PR #29. Base Dev55: `e151deda3bf02d67ef1a96efbefa9dd541e4d13f`. Current release version: `site/release.json` (validated against all actual bytes by CI).
+Updated 7 December 2026. Dev57 adds visit scoring to 101 Sprint, cross-leg assessment Undo, corrected records, mixed answer positions in Last Dart Rescue and an optional Quick Play check-in. Detailed history is read using the corrected rules. Older compacted summaries without enough information to establish a corrected personal best cannot recreate the original throws. The release tests exercise the Settings update from the original Dev56 build and a saved profile reopened offline.
+
+Dev56 release on 28 November 2026, PR #29. Base Dev55: `e151deda3bf02d67ef1a96efbefa9dd541e4d13f`. Current release version: `site/release.json` (validated against all actual bytes by CI).
 
 Priority: reliable updates in the existing iPhone Home Screen installation, without deletion or player data loss. Continue the existing application. Do not restart or replace the independent coaching engine. Live URL remains https://tribalspamdex.github.io/Intelligent-Darts-Coach/site/index.html.
 
