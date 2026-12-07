@@ -1,6 +1,8 @@
 # Intelligent Darts Coach state
 
-Updated 7 December 2026. Dev57 adds visit scoring to 101 Sprint, cross-leg assessment Undo, corrected records, mixed answer positions in Last Dart Rescue and an optional Quick Play check-in. Detailed history is read using the corrected rules. Older compacted summaries without enough information to establish a corrected personal best cannot recreate the original throws. The release tests exercise the Settings update from the original Dev56 build and a saved profile reopened offline.
+Updated 7 December 2026. Dev58 saves confirmed Checkout Climb dart counts, recognises recorded checkout attempts in the evidence ledger, counts confirmed 180s in both lower visit milestones, and skips empty round records and Quick Play check-ins.
+
+Dev57 adds visit scoring to 101 Sprint, cross-leg assessment Undo, corrected records, mixed answer positions in Last Dart Rescue and an optional Quick Play check-in. Detailed history is read using the corrected rules. Older compacted summaries without enough information to establish a corrected personal best cannot recreate the original throws. The release tests exercise the Settings update from the original Dev56 build and a saved profile reopened offline.
 
 Dev56 release on 28 November 2026, PR #29. Base Dev55: `e151deda3bf02d67ef1a96efbefa9dd541e4d13f`. Current release version: `site/release.json` (validated against all actual bytes by CI).
 
