@@ -233,7 +233,18 @@ def run_upgrade_audit(browser):
         page.locator('#idcApplyUpdate').click()
         page.wait_for_function("document.getElementById('idcUpdateStatus').textContent.includes('Finish or end')")
         page.evaluate("casualGames.clear();$('quickStartAverage').value='q60';startQuickFromAverage();quickChoice='Bull Accuracy';$('quickDuration').value='300';startQuickPlay();show('settings')")
+        # Hold the second check in flight. A previous rejection must disappear
+        # immediately, even on a slow connection.
+        page.evaluate("""()=>{const original=window.fetch;
+          window.fetch=(...args)=>{
+            if(!String(args[0]).includes('release.json'))return original(...args);
+            window.fetch=original;
+            return new Promise(resolve=>window.__resumeReleaseCheck=()=>resolve(original(...args)));
+          }}""")
         page.locator('#idcApplyUpdate').click()
+        page.wait_for_function("typeof window.__resumeReleaseCheck==='function'")
+        assert 'Checking the update' in page.locator('#idcUpdateStatus').inner_text()
+        page.evaluate("window.__resumeReleaseCheck()")
         page.wait_for_function("document.getElementById('idcUpdateStatus').textContent.includes('Finish or end')")
         page.evaluate("finishSession(false);show('settings')")
         # Storage failure must leave the old release usable without a stuck dialog.

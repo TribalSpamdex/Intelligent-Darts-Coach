@@ -8863,6 +8863,7 @@ window.IDCTrainingBridge=Object.freeze({startTargetCheck:idcStartTargetCheck,sta
  apply.addEventListener('click',async()=>{
   if(busy||applying||!candidate)return;
   busy=true;check.disabled=true;apply.disabled=true;
+  set('Checking the update and your saved practice…');
   let accepted=false;
   try{
    const reg=await registration;
