@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#020605"><title>Intelligent Darts Coach V2.0.0-dev57</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#020605"><title>Intelligent Darts Coach V2.0.0-dev58</title>
 <style>
 :root{--bg:var(--dc-t0,#020605);--panel:var(--dc-t1,#0d1814);--panel2:var(--dc-t2,#14231d);--line:var(--dc-t3,#29463b);--green:var(--dc-t4,#7fffb8);--text:#f3fbf7;--muted:var(--dc-t5,#9fb7af);--red:#db7777}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:15px Arial,sans-serif}button,input,textarea{font:inherit}button{border:0;border-radius:10px;background:var(--green);color:var(--dc-t6,#102019);padding:13px;font-weight:700;cursor:pointer}button.secondary{background:#3b4e60;color:#fff}button.danger{background:var(--red);color:white}button:disabled{opacity:.4}header{padding:19px 12px;text-align:center;background:#192633}header h1{margin:0;font-size:26px;color:var(--green)}header small{display:block;margin-top:6px;color:var(--muted)}nav{display:flex;position:sticky;top:0;z-index:10;background:#192633;border-top:1px solid #344656}nav button{flex:1;border-radius:0;background:transparent;color:#bbcbd7;padding:13px 3px;font-size:13px}nav button.selected{color:var(--green);border-bottom:2px solid var(--green)}section{padding-bottom:25px}.card{background:var(--panel);margin:12px;border-radius:16px;padding:16px}h2{margin:0 0 14px;font-size:20px}h3{color:var(--green);font-size:16px}p{line-height:1.5}.muted{color:var(--muted)}.hidden{display:none!important}.primary{width:100%;padding:18px;font-size:17px}.row{display:flex;gap:8px;flex-wrap:wrap;margin:9px 0}.row button{flex:1;min-width:75px}.big{font-size:43px;color:var(--green);font-weight:800;text-align:center;margin:12px 0}.hero{text-align:center;padding:25px 12px}.heroIcon{font-size:43px;margin-bottom:10px}.hero h2{font-size:27px;margin-bottom:9px}.hero p{color:var(--muted)}.info{background:var(--panel2);padding:12px;border-radius:9px;margin:10px 0;line-height:1.5}.progress{height:7px;background:#35495a;border-radius:20px;overflow:hidden}.progress div{height:100%;background:var(--green);width:0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.metric{padding:12px 5px;text-align:center;background:var(--panel2);border-radius:9px}.metric strong{display:block;font-size:24px;color:var(--green)}.metric small{display:block;font-size:11px;color:var(--muted);margin-top:6px}.dayRow{display:flex;gap:5px;flex-wrap:wrap}.dayRow label{flex:1;min-width:70px;background:var(--panel2);border-radius:8px;padding:12px 4px;text-align:center}input[type=checkbox]{accent-color:var(--green)}input[type=number]{padding:13px;border:0;border-radius:9px;max-width:100%;background:white;color:#111;font-size:18px}.entry{padding:13px 0;border-bottom:1px solid var(--line)}.tag{display:inline-block;padding:6px 9px;background:#364a5b;border-radius:8px;font-size:12px;color:#d9e7ee}.rule{line-height:1.4;color:#d8e7ed;white-space:pre-line}.targetGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:7px 0}.targetGrid div{text-align:center;background:var(--panel2);border-radius:8px;padding:7px 2px;font-size:11px}.targetGrid div.active{outline:2px solid var(--green)}.targetGrid strong{display:block;font-size:16px;color:var(--green);margin-top:3px}.rulePanel{background:var(--panel2);padding:11px;border-radius:10px;margin:10px 0}.center{text-align:center}.statLine{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #3d5060;padding:10px 0}.statLine span:last-child{text-align:right}button.linklike{background:transparent;color:var(--muted);padding:10px}.resultCard{padding:17px;background:var(--dc-t7,#294639);border-radius:13px;text-align:center}.resultCard strong{color:var(--green);font-size:20px}input[type=file]{max-width:100%;margin:12px 0}.backupText{display:block;width:100%;min-height:160px;max-height:380px;resize:vertical;overflow:auto;margin:12px 0;padding:12px;background:#0e1822;color:#e9f5f8;border:1px solid var(--line);border-radius:10px;font-size:12px;font-family:monospace;line-height:1.45}.backupStatus{padding:11px;border-radius:9px;background:var(--panel2);color:var(--muted);margin:10px 0;line-height:1.5;font-size:13px}.backupStatus.ok{color:var(--green)}.backupStatus.error{color:#ffabab}.backupActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.backupHelp{color:var(--muted);font-size:12px;line-height:1.6}.backupDivider{border:0;border-top:1px solid var(--line);margin:22px 0}
@@ -975,7 +975,7 @@ html[data-appearance=light] body nav[aria-label="Main navigation"]:not(#dc590a):
 <details class="techTopic"><summary><span class="techTopicIcon">◷</span><span><strong>Rhythm & match pressure</strong><small>Maintain the same routine under jeopardy</small></span></summary><div class="techContent"><div class="rhythmDiagram"><span>Settle</span><b>›</b><span>Focus</span><b>›</b><span>Throw</span><b>›</b><span>Reset</span></div><p>Pressure changes attention. Keep your routine short and repeatable: settle your feet, pick the target, throw at your normal pace, then reset for the next dart.</p><p>A failed visit doesn't mean the routine was wrong. Judge changes over many sessions, especially when pressure differs.</p><div class="techExercise"><b>Try it:</b> Give yourself three darts at a double for five rounds. Use the exact same pre-throw routine whether the previous round met the target or not.</div></div></details>
 </div></div></section>
 <section id="settings" class="hidden">
-<style>#idcApplyUpdate[hidden]{display:none!important}</style><div class="card" id="idcUpdateCard"><h2>App Updates</h2><p class="muted">Installed version: <strong id="idcInstalledVersion">2.0.0-dev57</strong></p><p class="muted">Update in place when online. Your player data stays on this device. Finish active training first.</p><div id="idcUpdateStatus" class="backupStatus" role="status" aria-live="polite">Ready to check.</div><button id="idcCheckUpdate" class="secondary" type="button" style="width:100%;margin-top:8px">Check for Updates</button><button id="idcApplyUpdate" class="primary" type="button" style="width:100%;margin-top:8px" hidden>Install Update</button></div>
+<style>#idcApplyUpdate[hidden]{display:none!important}</style><div class="card" id="idcUpdateCard"><h2>App Updates</h2><p class="muted">Installed version: <strong id="idcInstalledVersion">2.0.0-dev58</strong></p><p class="muted">Update in place when online. Your player data stays on this device. Finish active training first.</p><div id="idcUpdateStatus" class="backupStatus" role="status" aria-live="polite">Ready to check.</div><button id="idcCheckUpdate" class="secondary" type="button" style="width:100%;margin-top:8px">Check for Updates</button><button id="idcApplyUpdate" class="primary" type="button" style="width:100%;margin-top:8px" hidden>Install Update</button></div>
 <div class="card"><h2>Walkthrough Guide</h2><p class="muted">Learn how to use your coach, training, games, progress and backups. Reopen the guide whenever you need it.</p><button id="idcWalkthroughSettings" class="secondary" type="button" style="width:100%" onclick="idcWalkthroughOpen()">Open Walkthrough Guide</button></div>
 <div class="card"><h2>Weekly Training Days</h2><p class="muted">Select five days. The coach handles the training on those days.</p><div class="dayRow" id="days"></div><p id="dayStatus" class="muted"></p></div><div class="card"><h2>Training Data</h2><p class="muted">Data is stored in this browser or Home Screen app, not on GitHub. Updates at the same address should preserve it. Safari and a Home Screen app may have different saved data. Keep an external backup.</p><h3>1. Protect Your Training</h3>
 <p class="muted">An extra recovery copy is saved automatically in this browser after each finished assessment or session. This is not a backup in iPhone Files. For protection against browser data loss, save a file as well.</p>
@@ -995,7 +995,7 @@ html[data-appearance=light] body nav[aria-label="Main navigation"]:not(#dc590a):
 <p>Clear all test sessions, games, statistics, assessments, assessment history and coaching progress. Your training days and throwing hand stay saved. After resetting, choose the full assessment or Quick Start to begin training.</p>
 <p><strong>Permanent action.</strong> Make a JSON backup first. Reset asks for one confirmation.</p>
 <button class="danger" onclick="resetTrainingStatistics()">Reset Everything</button><div id="resetMessage" aria-live="polite">No statistics have been reset.</div>
-</div><p class="appVersionInfo" style="text-align:center;margin:20px 14px">Intelligent Darts Coach · V2.0.0-dev57</p></section>
+</div><p class="appVersionInfo" style="text-align:center;margin:20px 14px">Intelligent Darts Coach · V2.0.0-dev58</p></section>
 <div id="checkoutDartPicker" class="hidden" role="dialog" aria-modal="true" aria-labelledby="checkoutPickerTitle"><div class="checkoutPickerCard"><h2 id="checkoutPickerTitle">How many darts to check out?</h2><p id="checkoutPickerSubtitle">Choose the number of darts you actually threw. Your final dart must have hit a double or bullseye.</p><div id="checkoutChoices" class="checkoutChoices"><button type="button" onclick="chooseCheckoutDarts(1)">1</button><button type="button" onclick="chooseCheckoutDarts(2)">2</button><button type="button" onclick="chooseCheckoutDarts(3)">3</button></div><button type="button" class="checkoutConfirm primary" id="checkoutConfirmBtn" onclick="confirmCheckoutDarts()" disabled>Confirm Checkout</button><button type="button" class="checkoutSecondary" id="checkoutBustBtn" onclick="checkoutDidNotFinish()">Bust / Didn't finish on a double</button><button type="button" class="checkoutSecondary" onclick="closeCheckoutDartPicker()">Cancel · Go back</button><p class="checkoutNote" id="checkoutPickerNote">Select 1, 2 or 3 darts to confirm the finish.</p></div></div><dialog id="dcRC2Reset" aria-labelledby="dcRC2ResetTitle" style="color:var(--text);background:#080c0a;border:1px solid #29463b;border-radius:18px;padding:24px;max-width:calc(100% - 32px);width:400px">
 <h2 id="dcRC2ResetTitle">Reset all data?</h2><p>Are you sure you want to delete all your training data, statistics and progress?</p><p>This also removes IDC coaching memory. A deliberately saved local archive remains until you delete it in Settings, just like an exported backup. This action cannot be undone.</p><div class="row"><button id="dcRC2ResetNo" type="button" onclick="document.getElementById('dcRC2Reset').close()">No</button><button class="danger" type="button" onclick="dcRC2ConfirmReset()">Yes, delete</button></div></dialog>
 <script>
@@ -5561,9 +5561,9 @@ function recordScore(){if(session()?.phase!=="playing")return;const input=$("sco
 function straightDart(value){if(![0,1,2,3].includes(value)||session()?.phase!=="playing")return;const g=activeGame;if(!g||g.name!=="Staying Straight"||session().pausedAt)return;normaliseStraightGame(g);if(g.index>=5)return;snapshot();const i=g.index;g.darts++;if(value){g.points+=value;g.counts[i]+=value;g.hits[i]++;if(g.darts%3===1)g.t20run=0;if(i===0&&value===3){g.t20run=num(g.t20run)+1;if(g.t20run===3){g.oneEighties=num(g.oneEighties)+1;g.t20run=0}}else g.t20run=0}else{g.misses[i]++;g.index++;if(g.index>=5){endRound();return}}data.game=g;save()}
 function climbFloor(g){if(g.climbMinimum!==undefined)return g.climbMinimum;return g.ruleVersion==='foundation-climb-v1'?20:50}
 function climbWon(g){if(g.finishGoal)return g.success>=g.finishGoal;return g.ruleVersion==='foundation-climb-v1'?g.success>=2:g.target>=100}
-function checkoutMiss(){if(session()?.phase!=="playing")return;const g=activeGame;if(!g||g.name!=="Checkout Climb"||session().pausedAt)return;snapshot();g.attempt++;if(g.attempt>=3){g.dartsUsed+=3;g.fail++;(g.attemptLog||(g.attemptLog=[])).push({target:g.target,hit:0});g.target--;g.attempt=0;if(g.failedVisitLimit?g.fail>=g.failedVisitLimit:g.target<climbFloor(g)){endRound();return}}data.game=g;save()}
+function checkoutMiss(){if(session()?.phase!=="playing")return;const g=activeGame;if(!g||g.name!=="Checkout Climb"||session().pausedAt)return;snapshot();g.attempt++;if(g.attempt>=3){g.dartsUsed+=3;g.fail++;(g.attemptLog||(g.attemptLog=[])).push({target:g.target,hit:0,darts:3});g.target--;g.attempt=0;if(g.failedVisitLimit?g.fail>=g.failedVisitLimit:g.target<climbFloor(g)){endRound();return}}data.game=g;save()}
 function checkoutHit(){if(session()?.phase!=="playing")return;const g=activeGame;if(!g||g.name!=="Checkout Climb"||session().pausedAt)return;
- askCheckoutDarts({score:g.target,maxDarts:3-g.attempt,onFinish:darts=>{snapshot();g.dartsUsed+=g.attempt+darts;g.success++;(g.attemptLog||(g.attemptLog=[])).push({target:g.target,hit:1});g.highest=Math.max(g.highest,g.target);g.target+=5;g.attempt=0;if(climbWon(g)){endRound();return}data.game=g;save()}});
+ askCheckoutDarts({score:g.target,maxDarts:3-g.attempt,onFinish:darts=>{snapshot();g.dartsUsed+=g.attempt+darts;g.success++;(g.attemptLog||(g.attemptLog=[])).push({target:g.target,hit:1,darts:g.attempt+darts});g.highest=Math.max(g.highest,g.target);g.target+=5;g.attempt=0;if(climbWon(g)){endRound();return}data.game=g;save()}});
 }
 function bullDart(value){if(![0,25,50].includes(value)||session()?.phase!=="playing")return;const g=activeGame;if(!g||g.name!=="Bull Accuracy"||session().pausedAt)return;snapshot();g.thrown++;if(value===50)g.inner++;else if(value===25)g.outer++;else g.misses++;if(g.thrown>=30){endRound();return}data.game=g;save()}
 function bullSurvival(hit){if(typeof hit!=="boolean"||session()?.phase!=="playing")return;const g=activeGame;if(!g||g.name!=="Bull Survival"||session().pausedAt)return;snapshot();(g.targetLog||(g.targetLog=[])).push({target:g.target,hit});g.used++;g.thrown++;if(hit){g.hits++;g.wins++;endRound();return}if(g.used>=g.allowed){endRound();return}data.game=g;save()}
@@ -5779,6 +5779,20 @@ function nextExercise(){
  if(s.index>=s.plan.length){finishSession(true);return}
  startExercise();save();
 }
+function hasRecordedRoundActivity(g){
+ if(!g)return false;
+ // Choosing a card, stake or target precedes a throw in these games.
+ if(['Checkout Poker','Risk or Reward','Double Jackpot','Last Dart Standing'].includes(g.name)){
+  return g.thrown>0||g.visits>0||g.attempts>0;
+ }
+ if(g.dc598Action===true)return true;
+ // Legacy rounds can predate the action marker. Staying Straight starts with
+ // five zeroes in each counter array before any darts are thrown.
+ return ['thrown','darts','visits','attempt','attempts','hits','fail','success','used','shots','entryMisses','dartsUsed','misses','strokes'].some(key=>{
+  const value=g[key];
+  return Array.isArray(value)?value.some(n=>typeof n==='number'&&n>0):typeof value==='number'&&value>0;
+ });
+}
 /* A finished timed exercise is saved and HELD until Next Exercise is pressed. */
 function completeExercise(completion="manual"){
  const s=session();if(!s||s.phase==="complete"||s.phase==="rules"||s.pausedAt)return;
@@ -5792,12 +5806,12 @@ function completeExercise(completion="manual"){
  // A delayed timer callback must not consume the following segment's budget.
  if(observed>elapsed)s.pausedTotal=num(s.pausedTotal)+(observed-elapsed)*1000;
  if(item.name==="Big Singles")s.benchmarkSeconds=num(s.benchmarkSeconds)+elapsed;
- if(activeGame&&!["Warm-up","Review","Big Singles"].includes(item.name)){
-  const g=activeGame;
-  const activity=g.dc598Action===true||Object.entries(g).some(([key,value])=>["thrown","darts","visits","attempt","attempts","hits","fail","success","used","shots","entryMisses","dartsUsed","misses","strokes"].includes(key)&&((Array.isArray(value)&&value.length>0)||typeof value==="number"&&value>0));
-  if(activity)data.games.push(gameResult(g,completion==="timed"?"partial":"manual"));
+ let partialResultAt=null;
+ if(!["Warm-up","Review","Big Singles"].includes(item.name)&&hasRecordedRoundActivity(activeGame)){
+  const result=gameResult(activeGame,completion==="timed"?"partial":"manual");
+  data.games.push(result);partialResultAt=result.at;
  }
- s.completed.push({name:item.name,...(item.application===true?{application:true}:{}),exerciseId:item.provenanceId||null,exerciseIndex:s.index,at:Date.now(),seconds:Math.round(elapsed),...(item.name==="Big Singles"?{benchmarkElapsedExact:elapsed}:{}),rounds:s.roundsCompleted,...(firstClimbCheckout(activeGame)?{firstCheckoutScore:firstClimbCheckout(activeGame)}:{}),plannedSeconds:s.provenanceLocked?.exercises?.find(x=>x.id===item.provenanceId)?.plannedSeconds??null});
+ s.completed.push({name:item.name,...(item.application===true?{application:true}:{}),exerciseId:item.provenanceId||null,exerciseIndex:s.index,at:Date.now(),seconds:Math.round(elapsed),...(item.name==="Big Singles"?{benchmarkElapsedExact:elapsed}:{}),rounds:s.roundsCompleted,...(partialResultAt?{partialResultAt}:{}),...(firstClimbCheckout(activeGame)?{firstCheckoutScore:firstClimbCheckout(activeGame)}:{}),plannedSeconds:s.provenanceLocked?.exercises?.find(x=>x.id===item.provenanceId)?.plannedSeconds??null});
  s.activityAccumulated=elapsed*1000;s.activityStarted=null;
  s.phase="complete";s.pausedAt=Date.now();undoSnapshot=null;hideRoundAnnouncement();
  save();
@@ -5873,10 +5887,7 @@ function dc66CaptureUnfinishedSessionExercise(s){
   exerciseIndex:s.index,seconds:Math.round(elapsed),interrupted:true,
   roundsCompleted:num(s.roundsCompleted)};
  if(!g||["Warm-up","Review","Big Singles"].includes(item.name))return record;
- const progress=g.dc598Action===true||Object.entries(g).some(([key,value])=>
-  ["thrown","darts","visits","attempt","attempts","hits","fail","success","used","shots","entryMisses","dartsUsed","misses","strokes"].includes(key)&&
-  ((Array.isArray(value)&&value.length>0)||(typeof value==="number"&&value>0)));
- if(progress){
+ if(hasRecordedRoundActivity(g)){
   const result=gameResult(g,"manual");
   result.completion="partial";
   result.benchmark=false;
@@ -7472,24 +7483,31 @@ function dc43RenderReadiness(){
 function dc35EvidenceLedger(player=data){
  const games=Array.isArray(player&&player.games)?player.games:[],out={scoring:{visits:0,points:0,rounds:0},doubles:{darts:0,hits:0,rounds:0},checkout:{attempts:0,hits:0,rounds:0},bull:{darts:0,outer:0,inner:0,rounds:0},coverage:{completed:0,partial:0,measured:0,aggregate:0},byGame:{}};
  const number=n=>typeof n==='number'&&Number.isFinite(n)&&n>=0?n:0;
- for(const g of games){
+ for(const g of dcRecordHistory(games,Date.now(),['natural','partial','manual','timed']).rows){
   if(!g||typeof g.name!=='string'||!QUICK_GAMES.includes(g.name)&&g.name!=='Scoring Challenge')continue;
   if(g.completion!=='natural'){if(['partial','manual','timed'].includes(g.completion))out.coverage.partial++;continue}
   out.coverage.completed++;const entry=out.byGame[g.name]||(out.byGame[g.name]={rounds:0,measurements:0});entry.rounds++;
   let measured=false;
   // Direct recorded score visits; treat as visits, never an exact treble/single hit rate.
-  if(['Scoring Challenge','Scoring Survival','Scoring Ladder','301 Pressure','501 Pressure','First Nine Siege','High-Low'].includes(g.name)&&Array.isArray(g.scores)){
-   const scores=g.scores.filter(v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=180);
-   if(scores.length){out.scoring.visits+=scores.length;out.scoring.points+=scores.reduce((a,b)=>a+b,0);out.scoring.rounds++;entry.measurements+=scores.length;measured=true}
+  if(['Scoring Challenge','Scoring Survival','Scoring Ladder','301 Pressure','501 Pressure','First Nine Siege','High-Low','Split the Difference','101 Sprint','Double-In 201','170 Challenge','Risk or Reward','Setup Shot'].includes(g.name)){
+   const scores=recordVisitScores(g);
+   if(scores.length&&scores.every(validVisit)){out.scoring.visits+=scores.length;out.scoring.points+=scores.reduce((a,b)=>a+b,0);out.scoring.rounds++;entry.measurements+=scores.length;measured=true}
   }
   // Strict exact target hit/miss records, never a derived count from final score.
-  if(['Doubles Survival','Doubles Streak','Dartboard Bingo','Target Mastery'].includes(g.name)&&Array.isArray(g.targetLog)){
+  if(Array.isArray(g.targetLog)){
    const rows=g.targetLog.filter(d=>d&&d.ring==='D'&&Number.isInteger(d.target)&&d.target>=1&&d.target<=20&&typeof d.hit==='boolean');
    if(rows.length){out.doubles.darts+=rows.length;out.doubles.hits+=rows.filter(d=>d.hit).length;out.doubles.rounds++;entry.measurements+=rows.length;measured=true}
   }
   if(['Checkout Climb','Focused Checkouts','Target Mastery'].includes(g.name)&&Array.isArray(g.attemptLog)){
-   const rows=g.attemptLog.filter(d=>d&&typeof d.target==='number'&&Number.isInteger(d.target)&&d.target>=2&&d.target<=170&&(d.hit===0||d.hit===1||typeof d.success==='boolean'));
-   if(rows.length){out.checkout.attempts+=rows.length;out.checkout.hits+=rows.filter(d=>d.hit===1||d.success===true).length;out.checkout.rounds++;entry.measurements+=rows.length;measured=true}
+   const rows=g.attemptLog.map(d=>{
+    const mastery=g.name==='Target Mastery';
+    if(mastery&&(g.masteryMode!=='checkout'||d?.allowance!==3||typeof d.success!=='boolean'))return null;
+    const row=dc17ValidCheckoutAttempt(mastery?{target:d.finish,hit:d.success}:d);
+    if(!row)return null;
+    const used=mastery?d.dartsUsed:d.darts;
+    return row.hit&&(![1,2,3].includes(used??3)||!possibleCheckoutIn(row.target,used??3))?null:row;
+   });
+   if(rows.length&&rows.every(Boolean)){out.checkout.attempts+=rows.length;out.checkout.hits+=rows.filter(d=>d.hit).length;out.checkout.rounds++;entry.measurements+=rows.length;measured=true}
   }
   // The 30-dart bull test distinguishes outer and inner. Other bull games may only log 'hit'.
   if(g.name==='Bull Accuracy'&&number(g.thrown)>0&&number(g.outer)+number(g.inner)<=number(g.thrown)){
@@ -7638,10 +7656,10 @@ function recordMetrics(g){
  if(g.name==="Risk or Reward")return [{label:"Best bank / setup score",value:num(g.points),higher:true}];
  return [{label:"Most successful targets",value:num(g.hits||g.success||g.details?.index||g.wins),higher:true}];
 }
-function dcRecordHistory(records,now=Date.now()){
+function dcRecordHistory(records,now=Date.now(),completions=["natural","partial"]){
  const seen=new Map(),conflicts=new Set();let duplicates=0,excluded=0;
  for(const g of records){
-  if(!g||!['natural','partial'].includes(g.completion))continue;
+  if(!g||!completions.includes(g.completion))continue;
   const time=gameTime(g);
   if(!Number.isFinite(time)||time<=0||time>now){excluded++;continue}
   const key=JSON.stringify([String(g.sessionId??''),g.exerciseId??g.exerciseIndex??null,g.name,time]);
@@ -7657,6 +7675,18 @@ function recordVisitScores(g){
  if((g.name==='Double-In 201'||g.name==='101 Sprint')&&Array.isArray(g.details?.scores))return g.details.scores;
  return Array.isArray(g.scores)&&g.name!=='Last Dart Standing'?g.scores:[];
 }
+function recordVisitMilestones(rows){
+ let hundreds=0,oneForties=0;
+ for(const g of rows){
+  if(g.name==='Staying Straight'||g.name==='Halve It'){
+   // These drills can prove three T20s without storing visit totals.
+   if(Number.isSafeInteger(g.oneEighties)&&g.oneEighties>0){hundreds+=g.oneEighties;oneForties+=g.oneEighties}
+  }else for(const score of recordVisitScores(g)){
+   if(Number.isInteger(score)&&score<=180){if(score>=100)hundreds++;if(score>=140)oneForties++}
+  }
+ }
+ return {hundreds,oneForties};
+}
 function comparableArchivedBest(m){
  // Compacted Dev55/56 records lack the throws needed to correct these old metrics.
  return !(m.name==='Setup Shot'&&m.label==='Best bank / setup score'||
@@ -7668,8 +7698,9 @@ function renderRecords(){
  const overview=$("recordOverview"),out=$("recordGames");if(!out)return;
  const eligible=dcRecordHistory(data.games),allRecorded=eligible.rows,all=allRecorded.filter(g=>g.completion==="natural"),history=idcHistoricalMonths(),milestone=k=>history.reduce((n,m)=>n+(m.scoringMilestones?.[k]||0),0),total180=allRecorded.reduce((a,g)=>a+num(g.oneEighties),0)+milestone("total180"),thisMonth=monthString(Date.now());
  const inMonth=allRecorded.filter(g=>monthString(gameTime(g))===thisMonth).reduce((a,g)=>a+num(g.oneEighties),0);
- const visits=allRecorded.flatMap(recordVisitScores);
- overview.innerHTML=`<div class="kpiGrid"><div class="kpi"><strong>${total180}</strong><small>Career 180s</small></div><div class="kpi"><strong>${inMonth}</strong><small>180s this month</small></div><div class="kpi"><strong>${visits.filter(n=>n>=100).length+milestone("hundreds")}</strong><small>100+ visits</small></div></div><div class="recordBreakdown"><h3>Scoring milestones</h3><div class="recordStatGrid"><div class="recordStat"><strong>${visits.filter(n=>n>=140).length+milestone("oneForties")}</strong><span>140+ visits</span></div><div class="recordStat"><strong>${allRecorded.filter(g=>gameTime(g)>=weekStart(Date.now())).reduce((a,g)=>a+num(g.oneEighties),0)}</strong><span>180s this week</span></div></div><div class="recordSplit"><div><span>Scheduled training 180s</span><strong>${allRecorded.filter(g=>!g.quick).reduce((a,g)=>a+num(g.oneEighties),0)+milestone("training180")}</strong></div><div><span>Quick Play 180s</span><strong>${allRecorded.filter(g=>g.quick).reduce((a,g)=>a+num(g.oneEighties),0)+milestone("quick180")}</strong></div></div><details class="recordHelp"><summary>How these statistics are counted</summary><p>Only identifiable three-dart 180s are counted. Older records without exact throw information are not guessed.</p></details></div>`;
+ const historicalVisitMinimum=key=>history.reduce((n,m)=>n+Math.max(m.scoringMilestones?.[key]||0,m.scoringMilestones?.total180||0),0);
+ const visits=recordVisitMilestones(allRecorded);
+ overview.innerHTML=`<div class="kpiGrid"><div class="kpi"><strong>${total180}</strong><small>Career 180s</small></div><div class="kpi"><strong>${inMonth}</strong><small>180s this month</small></div><div class="kpi"><strong>${visits.hundreds+historicalVisitMinimum("hundreds")}</strong><small>100+ visits</small></div></div><div class="recordBreakdown"><h3>Scoring milestones</h3><div class="recordStatGrid"><div class="recordStat"><strong>${visits.oneForties+historicalVisitMinimum("oneForties")}</strong><span>140+ visits</span></div><div class="recordStat"><strong>${allRecorded.filter(g=>gameTime(g)>=weekStart(Date.now())).reduce((a,g)=>a+num(g.oneEighties),0)}</strong><span>180s this week</span></div></div><div class="recordSplit"><div><span>Scheduled training 180s</span><strong>${allRecorded.filter(g=>!g.quick).reduce((a,g)=>a+num(g.oneEighties),0)+milestone("training180")}</strong></div><div><span>Quick Play 180s</span><strong>${allRecorded.filter(g=>g.quick).reduce((a,g)=>a+num(g.oneEighties),0)+milestone("quick180")}</strong></div></div><details class="recordHelp"><summary>How these statistics are counted</summary><p>Every recorded 180 also counts as a 100+ and 140+ visit. Older monthly summaries may show a minimum where the original visits are unavailable.</p></details></div>`;
  const sections=QUICK_GAMES.map(name=>{
   const rows=all.filter(x=>x.name===name);const best={};for(const g of rows)for(const m of recordMetrics(g)){
    const key=m.label;const old=best[key];if(!old||(m.higher?m.value>old.value:m.value<old.value))best[key]={...m,at:g.at,tier:g.tierAtStart||g.checkoutTierAtStart||null,quick:g.quick};
@@ -8243,10 +8274,10 @@ function idcRetentionNativeMonth(ym){const b=monthBounds(ym);if(!b)throw Error('
  for(const g of data.games){const t=gameTime(g);if((g.day?.slice(0,7)===ym)!==(Number.isFinite(t)&&t>=b.start&&t<b.end))throw Error('Historical date or travel offset needs review; keep this batch detailed.');}
  for(const r of data.sessions){const t=num(r.start)||(r.date?new Date(r.date+'T12:00:00').getTime():0);if((r.date?.slice(0,7)===ym)!==(t>=b.start&&t<b.end))throw Error('Historical session date needs review; keep this batch detailed.');}
  const skills=['scoring','doubles','checkout','bull','singles'].map(key=>{const rows=completedRows(key).filter(r=>r.time>=b.start&&r.time<b.end);return {key,volume:rows.reduce((n,r)=>n+r.volume,0),rounds:rows.length,total:rows.reduce((n,r)=>n+(key==='scoring'?r.value*r.volume:r.hits),0)}});
- const all=dcRecordHistory(data.games).rows.filter(g=>gameTime(g)>=b.start&&gameTime(g)<b.end),best=new Map(),recordedCompleted=Object.create(null),visits=all.flatMap(recordVisitScores);
+ const all=dcRecordHistory(data.games).rows.filter(g=>gameTime(g)>=b.start&&gameTime(g)<b.end),best=new Map(),recordedCompleted=Object.create(null),visits=recordVisitMilestones(all);
  for(const g of all.filter(g=>g.completion==='natural')){recordedCompleted[g.name]=(recordedCompleted[g.name]??0)+1;for(const m of recordMetrics(g)){const k=JSON.stringify([g.name,m.label]),old=best.get(k);if(!old||(m.higher?m.value>old.value:m.value<old.value))best.set(k,{name:g.name,...m,at:gameTime(g),quick:!!g.quick});}}
  const training180=all.filter(g=>!g.quick).reduce((n,g)=>n+num(g.oneEighties),0),quick180=all.filter(g=>g.quick).reduce((n,g)=>n+num(g.oneEighties),0);
- return {skills,recordedCompleted,personalBests:[...best.values()],scoringMilestones:{total180:training180+quick180,training180,quick180,hundreds:visits.filter(v=>v>=100).length,oneForties:visits.filter(v=>v>=140).length}};
+ return {skills,recordedCompleted,personalBests:[...best.values()],scoringMilestones:{total180:training180+quick180,training180,quick180,...visits}};
 }
 function idcRetentionCommit(expected,replacement){
  if(idcRetentionSnapshot()!==expected)throw Error('Profile changed; preview and export a new backup.');
@@ -8358,7 +8389,7 @@ performCoachReview();checkCompletedBlocks();setInterval(trainingTimer,500);setIn
 
 </script><div id="welcomeOverlay" class="welcomeOverlay hidden" role="dialog" aria-modal="true" aria-labelledby="welcomeHeading">
  <div class="welcomePanel dc36InfoPanel">
-  <div class="dc36InfoKicker"><span class="dc36InfoGem">✦</span> BUILT FOR BETTER DARTS <span class="dc36InfoVersion">V2.0.0-dev57</span></div>
+  <div class="dc36InfoKicker"><span class="dc36InfoGem">✦</span> BUILT FOR BETTER DARTS <span class="dc36InfoVersion">V2.0.0-dev58</span></div>
   <h2 id="welcomeHeading">Your game.<br><span>Your next level.</span></h2>
   <p class="dc36InfoLead">Intelligent Darts Coach combines structured practice, measurable results and an adaptive training planner. It gives you a purposeful session, then learns cautiously from what you actually complete.</p>
   <div class="dc36InfoStats"><div><strong>41</strong><small>Training games</small></div><div><strong>7</strong><small>Hidden skill levels</small></div><div><strong>60</strong><small>Minute core session</small></div></div>
@@ -8747,7 +8778,7 @@ function idcBoundary(){
  const x=data.sessions.at(-1);
  if(!x)return null;
  if(x.quick){
-  if(!x.activities?.length&&!x.interruptedExercise?.partialResultAt&&!x.interruptedExercise?.roundsCompleted)return null;
+  if(!x.activities?.some(a=>a.rounds>0||a.partialResultAt)&&!x.interruptedExercise?.partialResultAt&&!x.interruptedExercise?.roundsCompleted)return null;
   return {kind:'quick',sessionId:String(x.id),index:null,name:x.quickGame,at:x.end,day:x.date,quick:true};
  }
  return {kind:'session',sessionId:String(x.id),index:null,name:'Training session',at:Math.max(x.start,...(x.activities||[]).map(a=>Number(a.at)||0)),day:x.date,quick:false};

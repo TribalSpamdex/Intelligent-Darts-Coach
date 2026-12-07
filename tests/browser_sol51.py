@@ -93,6 +93,9 @@ def run_pinned56_upgrade_audit(browser):
 def run_pinned57_upgrade_audit(browser):
     run_pinned_upgrade(browser, 'dev56', '4ff7ea27a25759df03d2fc3f9a37400e08c3f8b6')
 
+def run_pinned58_upgrade_audit(browser):
+    run_pinned_upgrade(browser, 'dev57', 'bd049bb08f65217504eb39e55afa72440e2e9ed0')
+
 def run_pinned_upgrade(browser, source_version, source_commit):
     import os, re, socket
     version=re.search(r"IDC:assets:2\.0\.0-(dev\d+)",(SITE/'sw.js').read_text()).group(1)
@@ -131,7 +134,7 @@ def run_pinned_upgrade(browser, source_version, source_commit):
         page.wait_for_function('navigator.serviceWorker.controller!==null')
         assert source_version in page.title()
         page.evaluate("""()=>{$('quickStartAverage').value='q60';startQuickFromAverage();data.__sol51Upgrade='keep';localStorage.setItem('dartsCoachV4','SOL51-LEGACY');quickChoice='Shanghai Combo';$('quickDuration').value='300';startQuickPlay();playExercise();shanghaiDart(true)}""")
-        if source_version=='dev56':
+        if source_version in ('dev56','dev57'):
             page.evaluate("finishSession(false);finishView();show('settings')")
             player="()=>JSON.stringify([data.__sol51Upgrade,data.games,data.sessions,data.skills,data.assessment,data.days,data.idcCoachMemory])"
             before=page.evaluate(player)
@@ -144,7 +147,7 @@ def run_pinned_upgrade(browser, source_version, source_commit):
             state['disconnect']=True
             page.reload();ready(page)
             assert before==page.evaluate(player) and version in page.title()
-            print('Verified manual update from original Dev56 with saved practice and offline reopen')
+            print('Verified manual update from original '+source_version+' with saved practice and offline reopen')
             return
         trace_version='undefined' if source_version=='dev50' else '1'
         protocol_check="activeGame.skillProtocol?.version===1 && activeGame.skillProtocol?.name==='Shanghai Combo'" if source_version in ('dev52','dev53','dev54','dev55') else 'activeGame.skillProtocol===undefined'
