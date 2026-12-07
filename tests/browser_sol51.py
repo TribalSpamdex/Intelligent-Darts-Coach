@@ -96,6 +96,9 @@ def run_pinned57_upgrade_audit(browser):
 def run_pinned58_upgrade_audit(browser):
     run_pinned_upgrade(browser, 'dev57', 'bd049bb08f65217504eb39e55afa72440e2e9ed0')
 
+def run_pinned59_upgrade_audit(browser):
+    run_pinned_upgrade(browser, 'dev58', '61845c9918ff27825da5d778576ded10b9666a23')
+
 def run_pinned_upgrade(browser, source_version, source_commit):
     import os, re, socket
     version=re.search(r"IDC:assets:2\.0\.0-(dev\d+)",(SITE/'sw.js').read_text()).group(1)

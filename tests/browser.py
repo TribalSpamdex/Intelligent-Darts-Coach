@@ -239,20 +239,13 @@ with sync_playwright() as p:
     page.locator('#navTechnique').click()
     assert page.evaluate("""async()=>{const m=await import('./training-ledger.mjs?v=2.0.0-dev');const x=m.trainingLedger(window.IDCTrainingBridge.snapshot(),window.IDCTrainingBridge.day());return x.sessions.length>=1&&x.sessions.some(s=>!s.completed)}""")
     assert page.evaluate("window.IDCPolicy.methodEnabled()") is False
-    consent_dialogs=[]
-    def confirm_method(dialog):
-        consent_dialogs.append({'type':dialog.type,'message':dialog.message})
-        if dialog.type=='confirm' and 'Allow the coach to choose' in dialog.message:
-            dialog.accept()
-        else:
-            dialog.dismiss()
-    page.on('dialog',confirm_method)
-    try:
-        page.locator('#idcBrief button').filter(has_text='Enable personalised drill choice').click()
-        assert len(consent_dialogs)==1 and consent_dialogs[0]['type']=='confirm' and 'Allow the coach to choose' in consent_dialogs[0]['message'], consent_dialogs
-        assert page.evaluate("window.IDCPolicy.methodEnabled()") is True, {'dialogs':consent_dialogs,'status':page.locator('#idcMemoryStatus').inner_text(),'report':page.locator('#idcReport').inner_text(),'writer':page.evaluate('idcWriter'),'active':page.evaluate('!!session()'),'saveError':page.evaluate('storageSaveError')}
-    finally:
-        page.remove_listener('dialog',confirm_method)
+    enable=page.locator('#idcBrief button').filter(has_text='Enable personalised drill choice')
+    enable.click()
+    page.locator('#methodCancel').click()
+    assert page.evaluate("window.IDCPolicy.methodEnabled()") is False
+    enable.click()
+    page.locator('#methodEnable').click()
+    page.wait_for_function("window.IDCPolicy.methodEnabled()")
     page.reload()
     page.wait_for_function("typeof idcWriter!=='undefined' && idcWriter==='held'")
     page.locator('#navTechnique').click()
@@ -728,6 +721,7 @@ with sync_playwright() as p:
     assert not errors, errors
     assert not external_requests,external_requests
     print('Observed smoke-test requests: no external HTTP(S) or WebSocket destinations')
+    from browser_dev59 import run_dev59_audit
     from browser_dev58 import run_dev58_audit
     from browser_dev57 import run_dev57_audit
     from browser_gameplay import run_gameplay_audit
@@ -737,7 +731,7 @@ with sync_playwright() as p:
     from browser_player_progress import run_player_progress_audit
     from browser_sol49 import run_sol49_audit
     from browser_sol50 import run_sol50_audit
-    from browser_sol51 import run_sol51_audit,run_pinned51_upgrade_audit,run_pinned52_upgrade_audit,run_pinned53_upgrade_audit,run_pinned54_upgrade_audit,run_pinned55_upgrade_audit,run_pinned56_upgrade_audit,run_pinned57_upgrade_audit,run_pinned58_upgrade_audit
+    from browser_sol51 import run_sol51_audit,run_pinned51_upgrade_audit,run_pinned52_upgrade_audit,run_pinned53_upgrade_audit,run_pinned54_upgrade_audit,run_pinned55_upgrade_audit,run_pinned56_upgrade_audit,run_pinned57_upgrade_audit,run_pinned58_upgrade_audit,run_pinned59_upgrade_audit
     from browser_sol52 import run_sol52_audit
     from browser_sol54 import run_sol54_audit
     from browser_sol55 import run_sol55_audit
@@ -748,7 +742,7 @@ with sync_playwright() as p:
     # Physical iOS airplane-mode validation remains a separate release gate.
     if os.getenv('IDC_BROWSER','chromium')=='webkit' and webkit_offline_error:
         print('UNRESOLVED WebKit network-emulation diagnostic:',webkit_offline_error)
-    for audit in (run_dev58_audit,run_dev57_audit,run_gameplay_audit,run_upgrade_audit,run_migration_audit,run_writer_lifecycle_audit,run_player_progress_audit,run_sol49_audit,run_sol50_audit,run_sol51_audit,run_pinned51_upgrade_audit,run_pinned52_upgrade_audit,run_pinned53_upgrade_audit,run_pinned54_upgrade_audit,run_pinned55_upgrade_audit,run_pinned56_upgrade_audit,run_pinned57_upgrade_audit,run_pinned58_upgrade_audit,run_sol52_audit,run_sol54_audit,run_sol55_audit):
+    for audit in (run_dev59_audit,run_dev58_audit,run_dev57_audit,run_gameplay_audit,run_upgrade_audit,run_migration_audit,run_writer_lifecycle_audit,run_player_progress_audit,run_sol49_audit,run_sol50_audit,run_sol51_audit,run_pinned51_upgrade_audit,run_pinned52_upgrade_audit,run_pinned53_upgrade_audit,run_pinned54_upgrade_audit,run_pinned55_upgrade_audit,run_pinned56_upgrade_audit,run_pinned57_upgrade_audit,run_pinned58_upgrade_audit,run_pinned59_upgrade_audit,run_sol52_audit,run_sol54_audit,run_sol55_audit):
         try:
             audit(browser)
         except Exception as exc:
