@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {emptyBook,changeBook,readLeg,opportunities,matchingResults,validateBook} from '../site/match-practice.mjs';
+import {newMemory,changeMemory,validateMemory} from '../site/coach-memory.mjs';
+const day='2026-12-07';
+const add=(b,op,fields={})=>changeBook(b,{op,...fields},day);
+const start=()=>add(emptyBook(),'start-leg',{id:'league',start:101,context:'competition'});
+const total=n=>({kind:'total',total:n,used:3});
+const t=(s,a=null)=>({actual:s,aim:a});
+test('aggregate visits keep the leave and separate observed entries from unknown dart paths',()=>{
+ let b=add(start(),'visit',{row:total(39)});
+ for(const d of [t('S10','T10'),t('S20'),t('MISS','D16')]) b=add(b,'dart',d);
+ b=add(b,'save-leg');
+ assert.equal(readLeg(b.legs[0]).remaining,32);
+ const spots=opportunities(b.legs[0]);
+ assert.deepEqual(spots.filter(o=>o.index===0).map(o=>o.offset),[0]);
+ const recovery=spots.find(o=>o.score===52&&o.left===2);assert.equal(recovery.aim,'T10');assert.equal(recovery.actual,'S10');
+ const next={...b.legs[0],id:'next',day:'2026-12-08',result:'won',visits:[total(39),{darts:['S10','S20','D16'],aims:[null,null,null]}]};
+ assert.deepEqual(matchingResults([b.legs[0],next,{...next,id:'practice',context:'practice'},{...next,id:'same',day}], 'league',recovery),{hits:1,visits:1});
+ assert.deepEqual(matchingResults([b.legs[0],{...next,day}], 'league',recovery,['league','next']),{hits:1,visits:1});
+ b=add(b,'rehearse',{score:52,left:2});
+ b=add(b,'practice-dart',t('S20'));b=add(b,'practice-dart',t('D16'));assert.equal(b.rehearsals.length,1);
+ b=add(b,'correct-practice');assert.deepEqual(b.practice.darts,['S20']);b=add(b,'practice-dart',t('MISS'));
+ assert.equal(b.legs.length,1);assert.equal(b.rehearsals.length,1);assert.deepEqual(validateBook(JSON.parse(JSON.stringify(b))),b);
+});
+test('capture rejects impossible scores and busts, supports partial-visit undo and legal finishes',()=>{
+ let b=start();
+ for(const row of [total(179),total(100),{kind:'bust',used:1},{kind:'finish',total:101,used:1}])assert.throws(()=>add(b,'visit',{row}));
+ b=add(b,'visit',{row:total(69)}); b=add(b,'dart',t('MISS'));b=add(b,'dart',t('D16'));
+ assert.equal(readLeg(b.draft).remaining,0);b=add(b,'undo');assert.deepEqual(b.draft.pending,[t('MISS')]);
+ assert.throws(()=>add(b,'save-leg'));assert.throws(()=>add(b,'visit',{row:total(0)}));
+ b=add(b,'undo');b=add(b,'visit',{row:{kind:'bust',used:1}});assert.equal(readLeg(b.draft).remaining,32);
+ b=add(b,'visit',{row:{kind:'finish',total:32,used:2}});b=add(b,'save-leg');assert.equal(b.legs[0].result,'won');
+ assert.throws(()=>add(b,'rehearse',{score:52,left:1}));
+});
+test('fully recorded legs enter existing Coach match statistics once and survive backup validation',()=>{
+ const host={games:[],sessions:[]};let m=newMemory();
+ const apply=(op,fields={})=>{m=changeMemory(host,m,day,'match-practice',{op,...fields});};
+ apply('start-leg',{id:'exact',start:101,context:'competition'});
+ for(const a of ['T17','50'])apply('dart',t(a));
+ apply('save-leg');assert.equal(m.state.legs.length,1);assert.equal(m.state.legs[0].result,'won');assert.deepEqual(m.matchBook.legs,[]);assert.throws(()=>apply('save-leg'));
+ assert.deepEqual(validateMemory(JSON.parse(JSON.stringify(m))).state.legs,m.state.legs);
+});

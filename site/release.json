@@ -1,5 +1,5 @@
 {
-  "build": "74e6f0fc9b738da5896b07f353b6b0830b6ae7b01a2b68bbc6af2ee0019a59cd",
+  "build": "562477a0b0cdcde217bcc3a1e72b5993bd4bd700df1f63da51ae8dffd2afefbd",
   "files": {
     "actual-target-statistics.mjs": "5e6f425d8afd870f74ea22f6a37c93c24f2af0f10c42821b7be255a4b4b5c18a",
     "adaptive-review.mjs": "889ac4e5c7e42a6e051ea6a36c48b853cac362c7c6439e5d303f427a336c15e2",
@@ -9,7 +9,7 @@
     "challenge-exposure.mjs": "073fae1920bbc5a759bcc03b30a5dc25d90fd6958d35df13c30ec2d0d78ca1f4",
     "challenge-learning.mjs": "bf1cb2e97083bd401611b988be8f2a7485baaca4ad61b831459ce5e74b4a953f",
     "challenge-setting.mjs": "a6909fe40a5bcfa8e13e511f8d86414aec51a17249a828fb09b835a0566aa769",
-    "coach-memory.mjs": "052cf70a2add75d783e40da66e038017cf307f0c522fa5d10499fcd899e2d40d",
+    "coach-memory.mjs": "d94506e90c09add0dd61c71cf53b00e9490252df0b379cc430f08de9686d6c5b",
     "coach-policy.mjs": "5172e57f62b3be0a99ae7e862edce96319249d3941f3d7a37430cb775e1bba37",
     "coaching-accountability.mjs": "5d2ca1b1758f6606e5c609a3f8c18374fe47d71bc3a6222db0a878e822f2f7ed",
     "coaching-intelligence.mjs": "b5ef1ee35637c7621267e60fd2b0db1c4df48cb6b367dbfb671bd7a8bcd428fe",
@@ -54,12 +54,14 @@
     "history-retention.mjs": "a42e9416ebbe4757818918c6098ed6594f0005344ce958589f07602a32f8a91d",
     "host-exposure.mjs": "4d39d830d300d4eee56f8267a5de83df3f125056d5a584f298fe56fdc26cf328",
     "host-targets.mjs": "7a1171d6e8c83765d5831acc598d3ca677a512c79038dc465706d0993ec88bb2",
-    "idc.mjs": "afd6a4b75c14f464247a71c1d7a1b12378ce3c9984467188595ba6ed7aad60a2",
-    "index.html": "e61b61f7a24715eab8e72bf2163fe2e4fcbc99304649b7ecb422befbcfb7fd73",
+    "idc.mjs": "17b9be5168c1f79c8ec84946acbb1da80903c78475e1dcc3c48df31385c36275",
+    "index.html": "1c40fdb122f5c7274af3593c8f564a0985794684308772f301b3aa150c3a7530",
     "integrated-dialogue.mjs": "b1b686c3ce3ba2d58567013166630741408ac6b9749c39b56cbb61a225bff542",
     "intervention-audit.mjs": "30fb808bd1fe840983206587e1b7768d27f1840f8bf414f1169bf5be4b19a13f",
     "longitudinal.mjs": "ff85420e6b42aa3f4474e5c233c8aa710852e4d3483e630fbd2b9701730b8ded",
     "manual-target-samples.mjs": "a75ba611a1dc2fd7d09cc074d119d483056f9f3aab62b6e4da1ff3dc4bad03a3",
+    "match-practice-view.mjs": "8d332d04c25ea5e7230b55391e35960d3c31058686e887949759068ff5a90f6c",
+    "match-practice.mjs": "8b0140c1268ce59f09583f8b313bd2831e80f2ef9a6ef2e4f315528738db1dc4",
     "match-stages.mjs": "071f1a4ee7a9bd42668211ff96bb89977c5b9ca73b074e3ae565d2e8446efa31",
     "match-statistics.mjs": "50a5b6cf9651559b014f199b73d213f988ef5a347af6bbfc5349b73b9725f7c6",
     "performance-forecast.mjs": "d0749d6daf17794ab3c3f7262ff564ab67d6f21f469139a501dd84a20d8d70b7",
@@ -82,7 +84,7 @@
     "statistics-view.mjs": "967fe3637e796de08dd8cf8a4f39eb5c7c97eae79c130c63e8b736d97dd3a5ed",
     "statistics.mjs": "9823c9bd2e71594869e5628693a749646b221223a7a20ce76ed4ea03c425b0ed",
     "storage-vault.mjs": "669958e13fdb7f7e3b8abdae62978196018ae62c757d7342ab0f0c273ffe462e",
-    "sw.js": "531a3541a43cc7530ef2ebe397640b344b678b22494fc035cf07d23a6b117602",
+    "sw.js": "95aa2d69eaac9a16b3a045275f438e3eff789dabac9a67690c8b797e20f85325",
     "tactical-learning.mjs": "3a1af164caf7a0bb233c73e215e55e10a44dd67cbb877e3f26e6517a6d08fbad",
     "target-checks.mjs": "2d78c926fbc874351b997334e8076c05bfa64f4d9168795fcbb364b421328bcb",
     "target-statistics.mjs": "9539774ec96b04cbbe6e8337b7fcedd4744369a25bdbb93f44306722bbc6263a",
@@ -93,5 +95,5 @@
     "visit-statistics.mjs": "ee763d5f3e65f7c3572217b21a3aea5d50bf1411df05dbce92d859d9af4068e7",
     "weekly-statistics.mjs": "5f7174922c106290bf2d7b42625e9ea69a821996379df850960353a3a4f8700f"
   },
-  "version": "2.0.0-dev58"
+  "version": "2.0.0-dev59"
 }
