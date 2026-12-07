@@ -39,7 +39,7 @@ def run_sol50_audit(browser):
           check('Double-In 201',r=>r.metrics.some(m=>m.label.includes('opening double')&&m.hits===1&&m.attempts===1)&&r.metrics.some(m=>m.scoring&&m.hits===201&&m.attempts===10));
           start('101 Sprint');
           // A two-dart 101 is legal; the native picker supplies actual darts.
-          sprintWin();chooseCheckoutDarts(2);confirmCheckoutDarts();
+          padSet('101');sprintVisit();chooseCheckoutDarts(2);confirmCheckoutDarts();
           check('101 Sprint',r=>r.metrics.some(m=>m.unit==='rounds'&&m.hits===1&&m.attempts===1));
           start('Checkout Poker');
           const first=activeGame.cards[0];new40Choice(first);new40Dart('miss');

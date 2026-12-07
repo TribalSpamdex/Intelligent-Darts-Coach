@@ -179,7 +179,7 @@ function refreshBoundary(){
  const signature=JSON.stringify([b,q]);if(signature===lastBoundary&&!p.classList.contains('hidden'))return;
  lastBoundary=signature;p.replaceChildren();p.classList.remove('hidden');p.append(el('h3','Coach check-in'));
  if(q.saved){line(p,q.saved.answer==='skip'?'Check-in skipped.':'Saved: '+reflectionLabel(q.saved.answer));return}
- line(p,q.question);line(p,'Optional. Your answer helps the coach investigate patterns; it does not change your recorded score.');
+ line(p,q.question);line(p,'Optional. Tell your coach how the practice felt.');
  const note=el('textarea');note.placeholder='Optional note';note.maxLength=300;note.setAttribute('aria-label','Optional practice note');p.append(note);
  const saveAnswer=answer=>{try{const current=host.boundary();if(JSON.stringify(b)!==JSON.stringify(current))throw Error('Training has moved on');const latest=host.memory();host.writeMemory(recordReflection(latest,current,answer,note.value.trim()),JSON.stringify(latest),current);lastBoundary='';refreshBoundary()}catch(e){line(p,e.message)}};
  for(const answer of q.choices)button(p,reflectionLabel(answer),()=>saveAnswer(answer));

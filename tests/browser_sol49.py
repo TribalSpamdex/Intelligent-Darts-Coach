@@ -38,7 +38,7 @@ def run_sol49_audit(browser):
             else if(name==='Shanghai Combo')shanghaiDart(actions<1);
             else if(name==='Number Lock')numberLockDart(actions===0?activeGame.targets[0]:0);
             else if(name==='Halve It')newGameDart(actions%4);
-            else if(name==='101 Sprint')newGameDart('miss');
+            else if(name==='101 Sprint'){padSet('0');sprintVisit()}
             else if(name==='Golf Five'||name==='Switchback')newGameDart(actions<2?'hit':'miss');
             else if(name==='Cricket Countdown')newGameDart(actions===0?2:0);
             else if(name==='Double-In 201'){padSet('0');dc591OpeningSubmit()}

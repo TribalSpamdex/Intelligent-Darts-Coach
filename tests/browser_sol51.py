@@ -90,13 +90,16 @@ def run_pinned55_upgrade_audit(browser):
 def run_pinned56_upgrade_audit(browser):
     run_pinned_upgrade(browser, 'dev55', 'e151deda3bf02d67ef1a96efbefa9dd541e4d13f')
 
+def run_pinned57_upgrade_audit(browser):
+    run_pinned_upgrade(browser, 'dev56', '4ff7ea27a25759df03d2fc3f9a37400e08c3f8b6')
+
 def run_pinned_upgrade(browser, source_version, source_commit):
     import os, re, socket
     version=re.search(r"IDC:assets:2\.0\.0-(dev\d+)",(SITE/'sw.js').read_text()).group(1)
     state={'candidate':False,'disconnect':False,'dropped':0}
     @lru_cache(maxsize=None)
     def baseline(path):
-        archive=os.environ.get({'dev50':'IDC_ARCHIVED_BASELINE','dev51':'IDC_ARCHIVED_DEV51','dev52':'IDC_ARCHIVED_DEV52','dev53':'IDC_ARCHIVED_DEV53','dev54':'IDC_ARCHIVED_DEV54','dev55':'IDC_ARCHIVED_DEV55'}[source_version])
+        archive=os.environ.get('IDC_ARCHIVED_BASELINE' if source_version=='dev50' else 'IDC_ARCHIVED_'+source_version.upper())
         return (Path(archive)/'site'/path).read_bytes() if archive else subprocess.check_output(['git','show',source_commit+':site/'+path],cwd=SITE.parent)
     class Handler(SimpleHTTPRequestHandler):
         def log_message(self,*args):pass
@@ -128,6 +131,21 @@ def run_pinned_upgrade(browser, source_version, source_commit):
         page.wait_for_function('navigator.serviceWorker.controller!==null')
         assert source_version in page.title()
         page.evaluate("""()=>{$('quickStartAverage').value='q60';startQuickFromAverage();data.__sol51Upgrade='keep';localStorage.setItem('dartsCoachV4','SOL51-LEGACY');quickChoice='Shanghai Combo';$('quickDuration').value='300';startQuickPlay();playExercise();shanghaiDart(true)}""")
+        if source_version=='dev56':
+            page.evaluate("finishSession(false);finishView();show('settings')")
+            player="()=>JSON.stringify([data.__sol51Upgrade,data.games,data.sessions,data.skills,data.assessment,data.days,data.idcCoachMemory])"
+            before=page.evaluate(player)
+            state['candidate']=True
+            page.locator('#idcCheckUpdate').click()
+            page.locator('#idcApplyUpdate').wait_for(state='visible',timeout=60000)
+            page.locator('#idcApplyUpdate').click()
+            page.wait_for_function("version=>document.title.endsWith(version)&&idcWriter==='held'&&!!window.IDCPrecision",arg=version,timeout=60000)
+            assert before==page.evaluate(player)
+            state['disconnect']=True
+            page.reload();ready(page)
+            assert before==page.evaluate(player) and version in page.title()
+            print('Verified manual update from original Dev56 with saved practice and offline reopen')
+            return
         trace_version='undefined' if source_version=='dev50' else '1'
         protocol_check="activeGame.skillProtocol?.version===1 && activeGame.skillProtocol?.name==='Shanghai Combo'" if source_version in ('dev52','dev53','dev54','dev55') else 'activeGame.skillProtocol===undefined'
         assert page.evaluate('activeGame.skillTrace.length===1 && activeGame.skillTraceVersion==='+trace_version+' && '+protocol_check)

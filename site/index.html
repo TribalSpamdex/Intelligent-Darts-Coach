@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#020605"><title>Intelligent Darts Coach V2.0.0-dev56</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#020605"><title>Intelligent Darts Coach V2.0.0-dev57</title>
 <style>
 :root{--bg:var(--dc-t0,#020605);--panel:var(--dc-t1,#0d1814);--panel2:var(--dc-t2,#14231d);--line:var(--dc-t3,#29463b);--green:var(--dc-t4,#7fffb8);--text:#f3fbf7;--muted:var(--dc-t5,#9fb7af);--red:#db7777}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:15px Arial,sans-serif}button,input,textarea{font:inherit}button{border:0;border-radius:10px;background:var(--green);color:var(--dc-t6,#102019);padding:13px;font-weight:700;cursor:pointer}button.secondary{background:#3b4e60;color:#fff}button.danger{background:var(--red);color:white}button:disabled{opacity:.4}header{padding:19px 12px;text-align:center;background:#192633}header h1{margin:0;font-size:26px;color:var(--green)}header small{display:block;margin-top:6px;color:var(--muted)}nav{display:flex;position:sticky;top:0;z-index:10;background:#192633;border-top:1px solid #344656}nav button{flex:1;border-radius:0;background:transparent;color:#bbcbd7;padding:13px 3px;font-size:13px}nav button.selected{color:var(--green);border-bottom:2px solid var(--green)}section{padding-bottom:25px}.card{background:var(--panel);margin:12px;border-radius:16px;padding:16px}h2{margin:0 0 14px;font-size:20px}h3{color:var(--green);font-size:16px}p{line-height:1.5}.muted{color:var(--muted)}.hidden{display:none!important}.primary{width:100%;padding:18px;font-size:17px}.row{display:flex;gap:8px;flex-wrap:wrap;margin:9px 0}.row button{flex:1;min-width:75px}.big{font-size:43px;color:var(--green);font-weight:800;text-align:center;margin:12px 0}.hero{text-align:center;padding:25px 12px}.heroIcon{font-size:43px;margin-bottom:10px}.hero h2{font-size:27px;margin-bottom:9px}.hero p{color:var(--muted)}.info{background:var(--panel2);padding:12px;border-radius:9px;margin:10px 0;line-height:1.5}.progress{height:7px;background:#35495a;border-radius:20px;overflow:hidden}.progress div{height:100%;background:var(--green);width:0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.metric{padding:12px 5px;text-align:center;background:var(--panel2);border-radius:9px}.metric strong{display:block;font-size:24px;color:var(--green)}.metric small{display:block;font-size:11px;color:var(--muted);margin-top:6px}.dayRow{display:flex;gap:5px;flex-wrap:wrap}.dayRow label{flex:1;min-width:70px;background:var(--panel2);border-radius:8px;padding:12px 4px;text-align:center}input[type=checkbox]{accent-color:var(--green)}input[type=number]{padding:13px;border:0;border-radius:9px;max-width:100%;background:white;color:#111;font-size:18px}.entry{padding:13px 0;border-bottom:1px solid var(--line)}.tag{display:inline-block;padding:6px 9px;background:#364a5b;border-radius:8px;font-size:12px;color:#d9e7ee}.rule{line-height:1.4;color:#d8e7ed;white-space:pre-line}.targetGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:7px 0}.targetGrid div{text-align:center;background:var(--panel2);border-radius:8px;padding:7px 2px;font-size:11px}.targetGrid div.active{outline:2px solid var(--green)}.targetGrid strong{display:block;font-size:16px;color:var(--green);margin-top:3px}.rulePanel{background:var(--panel2);padding:11px;border-radius:10px;margin:10px 0}.center{text-align:center}.statLine{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #3d5060;padding:10px 0}.statLine span:last-child{text-align:right}button.linklike{background:transparent;color:var(--muted);padding:10px}.resultCard{padding:17px;background:var(--dc-t7,#294639);border-radius:13px;text-align:center}.resultCard strong{color:var(--green);font-size:20px}input[type=file]{max-width:100%;margin:12px 0}.backupText{display:block;width:100%;min-height:160px;max-height:380px;resize:vertical;overflow:auto;margin:12px 0;padding:12px;background:#0e1822;color:#e9f5f8;border:1px solid var(--line);border-radius:10px;font-size:12px;font-family:monospace;line-height:1.45}.backupStatus{padding:11px;border-radius:9px;background:var(--panel2);color:var(--muted);margin:10px 0;line-height:1.5;font-size:13px}.backupStatus.ok{color:var(--green)}.backupStatus.error{color:#ffabab}.backupActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.backupHelp{color:var(--muted);font-size:12px;line-height:1.6}.backupDivider{border:0;border-top:1px solid var(--line);margin:22px 0}
@@ -975,7 +975,7 @@ html[data-appearance=light] body nav[aria-label="Main navigation"]:not(#dc590a):
 <details class="techTopic"><summary><span class="techTopicIcon">◷</span><span><strong>Rhythm & match pressure</strong><small>Maintain the same routine under jeopardy</small></span></summary><div class="techContent"><div class="rhythmDiagram"><span>Settle</span><b>›</b><span>Focus</span><b>›</b><span>Throw</span><b>›</b><span>Reset</span></div><p>Pressure changes attention. Keep your routine short and repeatable: settle your feet, pick the target, throw at your normal pace, then reset for the next dart.</p><p>A failed visit doesn't mean the routine was wrong. Judge changes over many sessions, especially when pressure differs.</p><div class="techExercise"><b>Try it:</b> Give yourself three darts at a double for five rounds. Use the exact same pre-throw routine whether the previous round met the target or not.</div></div></details>
 </div></div></section>
 <section id="settings" class="hidden">
-<style>#idcApplyUpdate[hidden]{display:none!important}</style><div class="card" id="idcUpdateCard"><h2>App Updates</h2><p class="muted">Installed version: <strong id="idcInstalledVersion">2.0.0-dev56</strong></p><p class="muted">Update in place when online. Your player data stays on this device. Finish active training first.</p><div id="idcUpdateStatus" class="backupStatus" role="status" aria-live="polite">Ready to check.</div><button id="idcCheckUpdate" class="secondary" type="button" style="width:100%;margin-top:8px">Check for Updates</button><button id="idcApplyUpdate" class="primary" type="button" style="width:100%;margin-top:8px" hidden>Install Update</button></div>
+<style>#idcApplyUpdate[hidden]{display:none!important}</style><div class="card" id="idcUpdateCard"><h2>App Updates</h2><p class="muted">Installed version: <strong id="idcInstalledVersion">2.0.0-dev57</strong></p><p class="muted">Update in place when online. Your player data stays on this device. Finish active training first.</p><div id="idcUpdateStatus" class="backupStatus" role="status" aria-live="polite">Ready to check.</div><button id="idcCheckUpdate" class="secondary" type="button" style="width:100%;margin-top:8px">Check for Updates</button><button id="idcApplyUpdate" class="primary" type="button" style="width:100%;margin-top:8px" hidden>Install Update</button></div>
 <div class="card"><h2>Walkthrough Guide</h2><p class="muted">Learn how to use your coach, training, games, progress and backups. Reopen the guide whenever you need it.</p><button id="idcWalkthroughSettings" class="secondary" type="button" style="width:100%" onclick="idcWalkthroughOpen()">Open Walkthrough Guide</button></div>
 <div class="card"><h2>Weekly Training Days</h2><p class="muted">Select five days. The coach handles the training on those days.</p><div class="dayRow" id="days"></div><p id="dayStatus" class="muted"></p></div><div class="card"><h2>Training Data</h2><p class="muted">Data is stored in this browser or Home Screen app, not on GitHub. Updates at the same address should preserve it. Safari and a Home Screen app may have different saved data. Keep an external backup.</p><h3>1. Protect Your Training</h3>
 <p class="muted">An extra recovery copy is saved automatically in this browser after each finished assessment or session. This is not a backup in iPhone Files. For protection against browser data loss, save a file as well.</p>
@@ -995,7 +995,7 @@ html[data-appearance=light] body nav[aria-label="Main navigation"]:not(#dc590a):
 <p>Clear all test sessions, games, statistics, assessments, assessment history and coaching progress. Your training days and throwing hand stay saved. After resetting, choose the full assessment or Quick Start to begin training.</p>
 <p><strong>Permanent action.</strong> Make a JSON backup first. Reset asks for one confirmation.</p>
 <button class="danger" onclick="resetTrainingStatistics()">Reset Everything</button><div id="resetMessage" aria-live="polite">No statistics have been reset.</div>
-</div><p class="appVersionInfo" style="text-align:center;margin:20px 14px">Intelligent Darts Coach · V2.0.0-dev56</p></section>
+</div><p class="appVersionInfo" style="text-align:center;margin:20px 14px">Intelligent Darts Coach · V2.0.0-dev57</p></section>
 <div id="checkoutDartPicker" class="hidden" role="dialog" aria-modal="true" aria-labelledby="checkoutPickerTitle"><div class="checkoutPickerCard"><h2 id="checkoutPickerTitle">How many darts to check out?</h2><p id="checkoutPickerSubtitle">Choose the number of darts you actually threw. Your final dart must have hit a double or bullseye.</p><div id="checkoutChoices" class="checkoutChoices"><button type="button" onclick="chooseCheckoutDarts(1)">1</button><button type="button" onclick="chooseCheckoutDarts(2)">2</button><button type="button" onclick="chooseCheckoutDarts(3)">3</button></div><button type="button" class="checkoutConfirm primary" id="checkoutConfirmBtn" onclick="confirmCheckoutDarts()" disabled>Confirm Checkout</button><button type="button" class="checkoutSecondary" id="checkoutBustBtn" onclick="checkoutDidNotFinish()">Bust / Didn't finish on a double</button><button type="button" class="checkoutSecondary" onclick="closeCheckoutDartPicker()">Cancel · Go back</button><p class="checkoutNote" id="checkoutPickerNote">Select 1, 2 or 3 darts to confirm the finish.</p></div></div><dialog id="dcRC2Reset" aria-labelledby="dcRC2ResetTitle" style="color:var(--text);background:#080c0a;border:1px solid #29463b;border-radius:18px;padding:24px;max-width:calc(100% - 32px);width:400px">
 <h2 id="dcRC2ResetTitle">Reset all data?</h2><p>Are you sure you want to delete all your training data, statistics and progress?</p><p>This also removes IDC coaching memory. A deliberately saved local archive remains until you delete it in Settings, just like an exported backup. This action cannot be undone.</p><div class="row"><button id="dcRC2ResetNo" type="button" onclick="document.getElementById('dcRC2Reset').close()">No</button><button class="danger" type="button" onclick="dcRC2ConfirmReset()">Yes, delete</button></div></dialog>
 <script>
@@ -2286,14 +2286,14 @@ const DC12_RECOVERY_GAMES=new Set([
 function dc12RecoveryState(name, games=data.games, now=Date.now()){
  const p=dc10ChallengeProfile(name,games,now);
  const supported=DC12_RECOVERY_GAMES.has(name),cutoff=now-45*DAY_MS;
- const previous=(games||[]).filter(e=>e&&e.name===name&&!e.quick&&(name!=='Doubles Streak'||e.ruleVersion==='same-target-streak-v1')&&e.completion==='natural'&&
+ const previous=(games||[]).filter(e=>e&&e.name===name&&!e.quick&&(!['Doubles Streak','101 Sprint','Last Dart Rescue'].includes(name)||e.ruleVersion===dcRC2ExpectedRules(name,e.tierAtStart))&&e.completion==='natural'&&
    e.recovery===true&&typeof e.win==='boolean'&&Number.isFinite(e.at)&&e.at>=cutoff&&e.at<=now);
  const wins=previous.filter(e=>e.win).length;
  const earned=supported&&p.evidence>=8&&p.effectiveDays>=5&&p.probability<.30&&p.reliability>=.5;
  // A recovered game must periodically be played at normal rules. If standard
  // performance improves, the need for a softer round disappears automatically.
  const attempt=previous.length;
- const latest=(games||[]).filter(e=>e&&e.name===name&&!e.quick&&(name!=='Doubles Streak'||e.ruleVersion==='same-target-streak-v1')&&e.completion==='natural'&&
+ const latest=(games||[]).filter(e=>e&&e.name===name&&!e.quick&&(!['Doubles Streak','101 Sprint','Last Dart Rescue'].includes(name)||e.ruleVersion===dcRC2ExpectedRules(name,e.tierAtStart))&&e.completion==='natural'&&
   typeof e.win==='boolean'&&Number.isFinite(e.at)&&e.at>=cutoff&&e.at<=now)
   .sort((a,b)=>a.at-b.at).at(-1);
  const trial=!!latest?.recovery&&attempt>0&&(attempt%4===3||wins>=3&&attempt%2===1);
@@ -2357,7 +2357,7 @@ function dc19Decision(name,games=data.games,now=Date.now()){
  const config=DC19_TUNABLE[name];
  if(!config)return {mode:'standard',reason:'unsupported'};
  const p=dc10ChallengeProfile(name,games,now);
- const recent=(games||[]).filter(e=>e&&e.name===name&&(name!=='Doubles Streak'||e.ruleVersion==='same-target-streak-v1')&&
+ const recent=(games||[]).filter(e=>e&&e.name===name&&(!['Doubles Streak','101 Sprint','Last Dart Rescue'].includes(name)||e.ruleVersion===dcRC2ExpectedRules(name,e.tierAtStart))&&
   e.completion==='natural'&&e.quick!==true&&e.recovery!==true&&
   Number(e.tierAtStart)===p.tier&&Number.isFinite(e.at)&&
   e.at>=now-60*DAY_MS&&e.at<=now&&typeof e.win==='boolean');
@@ -4925,7 +4925,7 @@ function balanceApplies(name,tier){
 }
 function applyRoundBalance(g){
  const tier=g.tier||dc9GameTier(g.name);
- const version=dcRC2ExpectedRules(g.name,tier);
+ const version=dcRC2ExpectedRules(g.name,tier,true);
  if(version==='visit-control-v1'||version==='pressure-budget-v1'){
   g.ruleVersion=version;
   switch(g.name){
@@ -4969,7 +4969,9 @@ function applyRoundBalance(g){
  }
  return g;
 }
-function dcRC2ExpectedRules(name,tier){
+function dcRC2ExpectedRules(name,tier,forBalance=false){
+ if(!forBalance&&name==='101 Sprint')return 'visit-scored-101-v1';
+ if(!forBalance&&name==='Last Dart Rescue')return 'mixed-rescue-choices-v1';
  if(name==='Doubles Streak')return 'same-target-streak-v1';
  if(name==='Double Double')return 'rc2-four-doubles';
  const novice=tier===7||tier===6&&data.assessment?.quickStart&&(window.IDCPrecision?.isFoundationAverage(data.assessment.quickBand)??(['30','under30'].includes(data.assessment.quickBand)||(/^[pq](?:0|20|22\\.5|25|27\\.5|30|32\\.5|35|37\\.5)$/.test(data.assessment.quickBand))));
@@ -5250,6 +5252,14 @@ function buildGame(name,previous=null){const g=name==="Focused Checkouts"?focuse
   const tier=pressureTier("doubles");Object.assign(g,{tier,target:20,player:0,opponent:0,turn:0,thrown:0,matchDone:false,opponentEvery:[2,2,3,3,4,5,6][tier-1]});
  }
  const standard=dc80Block(dcRC2Beginner(dc19ApplyTuning(dc12ApplyRecovery(applyRoundBalance(g)))),previous);
+ if(name==='101 Sprint'){
+  Object.assign(standard,{ruleVersion:'visit-scored-101-v1',remaining:101,points:0,visits:0,scores:[],busts:0});
+ }
+ if(name==='Last Dart Rescue'){
+  standard.ruleVersion='mixed-rescue-choices-v1';
+  const oddFirst=Math.random()<0.5;
+  standard.correctFirst=dc22Shuffle(standard.targets.map((_,i)=>(i%2===0)===oddFirst));
+ }
  if(name==='Doubles Streak')standard.ruleVersion='same-target-streak-v1';
  // New rounds only: original native inputs, in the same Undo snapshot as gameplay.
  if(["Shanghai Combo","Number Lock","Halve It","101 Sprint","Golf Five","Cricket Countdown","Double-In 201","Switchback","Last Dart Rescue","Last Dart Standing","Pressure Cricket","Neighbour Trap","Double Jackpot","Checkout Poker","Double Bull Bridge"].includes(name)){standard.skillTrace=[];standard.skillTraceVersion=1;if(Number.isInteger(standard.lives))standard.skillStartLives=standard.lives;}
@@ -5303,7 +5313,7 @@ function newGameDart(action){
  if(name==="Outside Doubles"&&!["double","inside","outside"].includes(action))return;
  if(name==="Double-In 201")return;
  if(["Golf Five","Double Double","Switchback"].includes(name)&&!["hit","miss"].includes(action))return;
- if(name==="101 Sprint"&&action!=="miss")return;
+ if(name==="101 Sprint"&&(g.ruleVersion==="visit-scored-101-v1"||action!=="miss"))return;
  snapshot();
  if(Array.isArray(g.skillTrace))g.skillTrace.push({action});
  if(name==="Halve It"){
@@ -5346,8 +5356,31 @@ function riskTarget(g){
  return thresholds[g.tier-1];
 }
 function setRisk(choice){if(activeGame?.name!=="Risk or Reward"||session()?.phase!=="playing"||session()?.pausedAt||!["safe","risk"].includes(choice))return;snapshot();activeGame.choice=choice;data.game=activeGame;save()}
+function sprintVisit(){
+ const g=activeGame,s=session(),input=$('scoreInput');
+ if(g?.ruleVersion!=='visit-scored-101-v1'||s?.phase!=='playing'||s.pausedAt||!input||input.value==='')return;
+ const room=Math.min(3,g.allowed-g.used),score=Number(input.value);
+ if(!possibleVisitIn(score,room)){alert('Enter a score possible with your remaining '+room+' dart(s).');return}
+ function record(kind,darts){
+  if(activeGame!==g||s.phase!=='playing'||s.pausedAt)return;
+  snapshot();
+  const credited=kind==='bust'?0:score;
+  g.skillTrace.push({kind,score,darts});
+  g.scores.push(credited);g.points+=credited;g.remaining-=credited;g.visits++;g.used+=darts;
+  if(kind==='bust')g.busts++;
+  if(kind==='finish'){g.hits=1;g.success=1}
+  padSet('');
+  if(g.success||g.used>=g.allowed){endRound();return}
+  data.game=g;save();
+ }
+ const bust=()=>record('bust',room);
+ if(score===g.remaining){
+  askCheckoutDarts({score,maxDarts:room,onFinish:n=>record('finish',n),onBust:bust,onImpossible:bust});
+ }else if(score>g.remaining||g.remaining-score===1)bust();
+ else record('visit',room);
+}
 function sprintWin(){
- const g=activeGame,s=session();if(!s||s.pausedAt||s.phase!=="playing"||g?.name!=="101 Sprint")return;
+ const g=activeGame,s=session();if(!s||s.pausedAt||s.phase!=="playing"||g?.name!=="101 Sprint"||g.ruleVersion==='visit-scored-101-v1')return;
  askCheckoutDarts({score:101,maxDarts:Math.min(3,g.allowed-g.used),onFinish:n=>{snapshot();if(Array.isArray(g.skillTrace))g.skillTrace.push({finish:n});g.used+=n;g.hits=1;g.success=1;endRound()}});
 }
 function doubleInVisit(){
@@ -5926,6 +5959,7 @@ function renderTraining(){const s=session(),visible=!!s&&currentTab==="train",as
  if(!s){const prompt=$("reassessmentPrompt");if(prompt)prompt.classList.toggle("hidden",!reassessmentDue());return}const e=currentExercise();let g=activeGame||data.game;if(!e)return;if(g?.name==='Dartboard Bingo'&&(!Array.isArray(g.targets)||g.targets.length!==20||!Number.isInteger(g.called))){g=buildGame('Dartboard Bingo');activeGame=g;data.game=g;save(false)}const elapsed=exerciseElapsed(),isBenchmark=e.name==="Big Singles",seconds=e.seconds||0;
  $("sessionType").textContent=(s.quick?"Quick Play":s.extra?"Extra Training":"Today's Training")+(!s.extra&&(isBenchmark||s.benchmarkSeconds)?" · +"+fmt(s.benchmarkSeconds+(isBenchmark?elapsed:0)):"");$("sessionStepLabel").textContent="Exercise "+(s.index+1)+"/"+s.plan.length;$("exerciseName").textContent=e.application?'Application · '+e.name:g?.name==="Target Mastery"?"Mastery · "+dc23MasteryDescriptor(g):g&&g.name==="Doubles Survival"&&g.variant==="singles"?"Singles Survival":e.name;
  let rule=EXTRA_RULES[e.name]||RULES[e.name]||"";if(g&&g.name==="Doubles Survival"&&g.variant==="singles")rule="Hit the displayed SINGLE (either single section) within nine darts. A completed round restarts.";if(g&&g.name==="Treble Hunt"&&g.variant==="single")rule="Beginner target: hit the SINGLE shown. A miss costs one life. Clear the hit goal before lives run out.";
+ if(g?.ruleVersion==='visit-scored-101-v1')rule='Start on 101. Enter each visit total, using up to three darts or the remaining allowance. Finish on a double or bull and confirm the darts used. A bust restores the score and uses the visit allowance.';
  if(g?.name==='High-Low'&&g.visitLimit)rule='Enter each three-dart total. Follow HIGHER or LOWER by the displayed gap. Four correct comparisons win immediately. You have '+g.visitLimit+' visits and '+(g.lives+g.losses)+' lives.';
  if(g?.singleLineRound)rule='Mark a line of five by hitting the called doubles. Completing a line wins the round.';
  if(g?.stageLength&&g.name==='Doubles Survival')rule='Hit each of the '+g.stageLength+' doubles in order. You have '+g.allowed+' darts per double. Clear the route to win.';
@@ -6028,6 +6062,11 @@ function renderTraining(){const s=session(),visible=!!s&&currentTab==="train",as
   mini="Lives: "+g.lives+" · Darts left: "+(g.allowed-g.thrown);
   html=button("Double Hit","newGameDart('double')")+button("Inside Single","newGameDart('inside')")+button("Outside Miss","newGameDart('outside')");break;
  case "101 Sprint":
+  if(g.ruleVersion==='visit-scored-101-v1'){
+   heading=String(g.remaining);detail=(g.allowed-g.used)+' darts left in the round';
+   mini='Enter this visit’s score from up to '+Math.min(3,g.allowed-g.used)+' darts';
+   html=padMarkup()+button('Record Visit','sprintVisit()');break;
+  }
   heading="101";detail="Finish on a double · "+(g.allowed-g.used)+" darts left";
   mini="Record actual darts used. A miss uses one dart.";
   html=button("Checkout Hit","sprintWin()")+button("Missed Dart","newGameDart('miss')");break;
@@ -6070,7 +6109,7 @@ function renderTraining(){const s=session(),visible=!!s&&currentTab==="train",as
  case "Last Dart Rescue":
   {const needed=g.targets[Math.min(g.index,g.targets.length-1)],correct=needed===50?"BULL":"D"+(needed/2),wrong=needed===50?"D20":"D"+(needed===40?16:needed===32?20:needed===24?10:needed===16?12:20);
   heading=String(needed);detail="Choose the correct one-dart finish · Situation "+(g.index+1)+"/5";mini="Lives left: "+g.lives+" · Wrong route costs a life";
-  html=g.aim?button("Hit " +correct,"rescueDart(true)")+button("Miss","rescueDart(false)"):button(correct,"rescueAim('"+correct+"')")+button(wrong,"rescueAim('"+wrong+"')");break;}
+  html=g.aim?button("Hit " +correct,"rescueDart(true)")+button("Miss","rescueDart(false)"):(g.correctFirst?.[g.index]===false?[wrong,correct]:[correct,wrong]).map(label=>button(label,"rescueAim('"+label+"')")).join('');break;}
  case "First Nine Siege":
   heading=g.points+" / "+g.goal;detail="Nine-dart scoring challenge · Visit "+(g.visits+1)+"/3";
   mini="Hit the cumulative points target";html=padMarkup()+button("Enter Score","scoringVisit()");break;
@@ -6174,7 +6213,7 @@ function renderTraining(){const s=session(),visible=!!s&&currentTab==="train",as
  'Number Lock':['CLOSE EVERY SHOWN NUMBER','Miss allowance exhausted = loss'],
  'Halve It':['BANK AT LEAST '+g.goal,'6 visits · zero hits halves your score'],
  'Outside Doubles':['CLEAR ALL CALLED DOUBLES','Inside single costs a life · no lives or darts = loss'],
- '101 Sprint':['FINISH 101 ON A DOUBLE','Within total dart allowance'],
+ '101 Sprint':['FINISH '+heading+' ON A DOUBLE','Within total dart allowance'],
  'Golf Five':['FINISH AT OR BELOW '+g.par+' STROKES','3 misses on a hole = 4 strokes'],
  'Cricket Countdown':['CLOSE ALL TARGETS','3 marks each · finish before darts run out'],
  'Double Double':['HIT ALL DOUBLES IN ORDER','Darts exhausted = loss'],
@@ -6258,7 +6297,7 @@ function renderTraining(){const s=session(),visible=!!s&&currentTab==="train",as
  }
  const controls=$("gameControls");
  const controlMode=g.name==="Double-In 201"?(g.entered?(g.entryTailActive?"201-tail":"201-scoring"):(g.dc591Opening?"201-confirm":"201-entry")):"standard";
- const keepsPad=["Scoring Challenge","Scoring Survival","Scoring Ladder","301 Pressure","501 Pressure","Double-In 201","Risk or Reward","First Nine Siege","170 Challenge","Setup Shot","High-Low","Split the Difference"].includes(g.name);
+ const keepsPad=g.ruleVersion==="visit-scored-101-v1"||["Scoring Challenge","Scoring Survival","Scoring Ladder","301 Pressure","501 Pressure","Double-In 201","Risk or Reward","First Nine Siege","170 Challenge","Setup Shot","High-Low","Split the Difference"].includes(g.name);
  if(controls.dataset.game!==g.name||controls.dataset.mode!==controlMode||!keepsPad||!controls.querySelector("#scoreInput")){
   controls.innerHTML=html;for(const x of controls.querySelectorAll('[disabled]'))x.dataset.ruleDisabled="yes";controls.dataset.game=g.name;controls.dataset.mode=controlMode;
  }
@@ -7561,9 +7600,12 @@ const TECHNIQUE_TIPS=[
 function recordMetrics(g){
  if(g.name==="Last Dart Standing")return [{label:"Situations solved",value:num(g.details?.index),higher:true}];
  if(g.name==="Pressure Cricket")return [{label:"Marks closed",value:num(g.details?.index),higher:true},{label:"Points lead",value:num(g.details?.points)-num(g.details?.opponent),higher:true}];
- if(g.name==="Bull Blackjack")return [{label:"Closest to goal",value:num(g.points),higher:true}];
+ if(g.name==="Bull Blackjack"||g.name==="Double Jackpot"){
+  const goal=g.goal??g.details?.goal;
+  return Number.isFinite(goal)&&Number.isFinite(g.points)&&g.points<=goal&&!g.details?.bust?
+   [{label:"Closest to "+goal+" without busting",value:g.points,higher:true}]:[];
+ }
  if(g.name==="Neighbour Trap")return [{label:"Clean singles",value:num(g.hits),higher:true}];
- if(g.name==="Double Jackpot")return [{label:"Points banked",value:num(g.points),higher:true}];
  if(g.name==="Dartboard Bingo")return [{label:"Squares closed",value:(g.details?.marked||[]).length,higher:true}];
  if(g.name==="High-Low")return [{label:"Successful comparisons",value:num(g.details?.won),higher:true}];
  if(g.name==="Split the Difference")return [{label:"Matched pairs",value:num(g.details?.matched),higher:true}];
@@ -7575,7 +7617,10 @@ function recordMetrics(g){
  if(g.name==="Golf Five")return [{label:"Fewest strokes",value:num(g.score),higher:false}];
  if(g.name==="Bull Streak"||g.name==="Doubles Streak")return [{label:"Longest streak",value:num(g.best),higher:true}];
  if(g.name==="Checkout Climb")return [{label:"Highest checkout finished",value:num(g.success)>0?num(g.highest):0,higher:true}];
- if(g.name==="Doubles Survival")return [{label:"Highest double",value:num(g.highest),higher:true}];
+ if(g.name==="Doubles Survival"){
+  const ring={singles:'single',doubles:'double'}[g.variant];
+  return ring&&g.highest>0?[{label:"Highest "+ring+" hit",value:g.highest,higher:true}]:[];
+ }
  if(g.name==="101 Sprint"&&g.win)return [{label:"Fewest darts",value:num(g.details?.used),higher:false}];
  if(["301 Pressure","501 Pressure","Double-In 201"].includes(g.name)&&g.win)return [{label:"Fewest darts",value:num(g.dartsUsed||g.details?.thrown||num(g.visits)*3),higher:false},{label:"Highest finish",value:num(g.highestFinish||g.details?.finish),higher:true}];
  if(g.name==="Halve It"||g.name==="Bull Bank"||g.name==="Scoring Challenge")return [{label:"Highest points",value:num(g.points),higher:true}];
@@ -7585,7 +7630,12 @@ function recordMetrics(g){
  if(g.name==="Cricket Countdown")return [{label:"Targets closed",value:num(g.details?.index),higher:true}];
  if(g.name==="Number Lock")return [{label:"Targets locked",value:(g.locked||[]).length,higher:true}];
  if(g.name==="Last Dart Rescue")return [{label:"Targets rescued",value:num(g.details?.index),higher:true}];
- if(g.name==="Risk or Reward"||g.name==="Setup Shot")return [{label:"Best bank / setup score",value:num(g.points||g.details?.remaining),higher:true}];
+ if(g.name==="Setup Shot"){
+  const d=g.details,score=g.scores?.[0];
+  return g.win===true&&Number.isInteger(score)&&Number.isInteger(d?.remaining)&&d.remaining>=2&&d.remaining<=d.goal?
+   [{label:"Highest successful setup visit",value:score,higher:true}]:[];
+ }
+ if(g.name==="Risk or Reward")return [{label:"Best bank / setup score",value:num(g.points),higher:true}];
  return [{label:"Most successful targets",value:num(g.hits||g.success||g.details?.index||g.wins),higher:true}];
 }
 function dcRecordHistory(records,now=Date.now()){
@@ -7602,20 +7652,39 @@ function dcRecordHistory(records,now=Date.now()){
  }
  return {rows:[...seen].filter(([key])=>!conflicts.has(key)).map(([,g])=>g),duplicates,conflicts:conflicts.size,excluded};
 }
+function recordVisitScores(g){
+ // These games keep their credited visits inside the saved round details.
+ if((g.name==='Double-In 201'||g.name==='101 Sprint')&&Array.isArray(g.details?.scores))return g.details.scores;
+ return Array.isArray(g.scores)&&g.name!=='Last Dart Standing'?g.scores:[];
+}
+function comparableArchivedBest(m){
+ // Compacted Dev55/56 records lack the throws needed to correct these old metrics.
+ return !(m.name==='Setup Shot'&&m.label==='Best bank / setup score'||
+  m.name==='Bull Blackjack'&&m.label==='Closest to goal'||
+  m.name==='Double Jackpot'&&m.label==='Points banked'||
+  m.name==='Doubles Survival'&&m.label==='Highest double');
+}
 function renderRecords(){
  const overview=$("recordOverview"),out=$("recordGames");if(!out)return;
  const eligible=dcRecordHistory(data.games),allRecorded=eligible.rows,all=allRecorded.filter(g=>g.completion==="natural"),history=idcHistoricalMonths(),milestone=k=>history.reduce((n,m)=>n+(m.scoringMilestones?.[k]||0),0),total180=allRecorded.reduce((a,g)=>a+num(g.oneEighties),0)+milestone("total180"),thisMonth=monthString(Date.now());
  const inMonth=allRecorded.filter(g=>monthString(gameTime(g))===thisMonth).reduce((a,g)=>a+num(g.oneEighties),0);
- const visits=allRecorded.flatMap(g=>Array.isArray(g.scores)?g.scores:[]);
+ const visits=allRecorded.flatMap(recordVisitScores);
  overview.innerHTML=`<div class="kpiGrid"><div class="kpi"><strong>${total180}</strong><small>Career 180s</small></div><div class="kpi"><strong>${inMonth}</strong><small>180s this month</small></div><div class="kpi"><strong>${visits.filter(n=>n>=100).length+milestone("hundreds")}</strong><small>100+ visits</small></div></div><div class="recordBreakdown"><h3>Scoring milestones</h3><div class="recordStatGrid"><div class="recordStat"><strong>${visits.filter(n=>n>=140).length+milestone("oneForties")}</strong><span>140+ visits</span></div><div class="recordStat"><strong>${allRecorded.filter(g=>gameTime(g)>=weekStart(Date.now())).reduce((a,g)=>a+num(g.oneEighties),0)}</strong><span>180s this week</span></div></div><div class="recordSplit"><div><span>Scheduled training 180s</span><strong>${allRecorded.filter(g=>!g.quick).reduce((a,g)=>a+num(g.oneEighties),0)+milestone("training180")}</strong></div><div><span>Quick Play 180s</span><strong>${allRecorded.filter(g=>g.quick).reduce((a,g)=>a+num(g.oneEighties),0)+milestone("quick180")}</strong></div></div><details class="recordHelp"><summary>How these statistics are counted</summary><p>Only identifiable three-dart 180s are counted. Older records without exact throw information are not guessed.</p></details></div>`;
- const sections=[...QUICK_GAMES,"Scoring Challenge"].map(name=>{
+ const sections=QUICK_GAMES.map(name=>{
   const rows=all.filter(x=>x.name===name);const best={};for(const g of rows)for(const m of recordMetrics(g)){
    const key=m.label;const old=best[key];if(!old||(m.higher?m.value>old.value:m.value<old.value))best[key]={...m,at:g.at,tier:g.tierAtStart||g.checkoutTierAtStart||null,quick:g.quick};
   }
-  for(const m of history.flatMap(x=>x.personalBests).filter(x=>x.name===name)){const old=best[m.label];if(!old||(m.higher?m.value>old.value:m.value<old.value)||m.value===old.value&&m.at<old.at)best[m.label]=m;}
+  for(const m of history.flatMap(x=>x.personalBests).filter(x=>x.name===name&&comparableArchivedBest(x))){const old=best[m.label];if(!old||(m.higher?m.value>old.value:m.value<old.value)||m.value===old.value&&m.at<old.at)best[m.label]=m;}
+  if(name==='Doubles Survival'){
+   const label='Highest double hit';
+   for(const month of history){
+    const value=month.records?.bestDouble;
+    if(value>0&&(!best[label]||value>best[label].value))best[label]={label,value,month:month.month};
+   }
+  }
   const oldRounds=history.reduce((n,x)=>n+(x.gamesByName.find(g=>g.name===name)?.recordedCompleted??0),0);
-  const metrics=Object.values(best).map(m=>'<div class="recordMetric"><span>'+esc(m.label)+'</span><strong>'+m.value+'</strong><small>'+esc(formatDate(m.at))+(m.quick?' · Quick Play':'')+'</small></div>').join('');
-  return '<details class="recordSection"><summary>'+esc(name)+' <span>'+(rows.length+oldRounds)+' rounds</span></summary>'+(metrics||'<p class="muted">No completed rounds yet.</p>')+'</details>';
+  const metrics=Object.values(best).map(m=>'<div class="recordMetric"><span>'+esc(m.label)+'</span><strong>'+m.value+'</strong><small>'+esc(m.month||formatDate(m.at))+(m.quick?' · Quick Play':'')+'</small></div>').join('');
+  return '<details class="recordSection"><summary>'+esc(name)+' <span>'+(rows.length+oldRounds)+' rounds</span></summary>'+(metrics||'<p class="muted">'+(rows.length+oldRounds?'No qualifying personal best yet.':'No completed rounds yet.')+'</p>' )+'</details>';
  });out.innerHTML=sections.join('')+((eligible.duplicates||eligible.excluded)?'<p class="secondarySub">Repeated records: '+eligible.duplicates+' · Conflicting identities excluded: '+eligible.conflicts+' · Invalid or future dates excluded: '+eligible.excluded+'. Saved history is unchanged.</p>':'');
 }
 /* V5.15.4: comparable Mastery performance, not pooled percentages that hide targets. */
@@ -8018,7 +8087,8 @@ function assessUndo(){
  if(activeStage==="doubles"){
   const last=a[a.length-1];if(!last)return;last.darts.pop();if(!last.darts.length)a.pop();
  }else if(activeStage==="legs"){
-  const last=a[a.length-1];if(!last)return;
+  if(a.length>1&&!a.at(-1).visits.length)a.pop();
+  const last=a.at(-1);if(!last?.visits.length)return;
   if(last.finished){last.finished=false;last.won=false}
   const visit=last.visits.pop();
   if(visit){last.dartsUsed=Math.max(0,last.dartsUsed-visit.darts);if(visit.bust)last.busts--;else{last.points-=visit.score;last.remaining+=visit.score}}
@@ -8077,7 +8147,7 @@ function renderAssessment(){
  $("aBar").style.width=clamp(100*(warm?warmupMs()/1000:count)/max,0,100)+"%";
  $("aPercent").textContent=Math.round(100*(warm?warmupMs()/1000:count)/max)+"%";
  $("assessmentProgress").textContent=warm?"Warm-up must run for the full ten minutes":done?"Stage complete":"Each dart saves automatically";
- $("aUndo").disabled=warm||!a.length;
+ $("aUndo").disabled=warm||(stage==="legs"?!a.some(leg=>leg.visits.length):!a.length);
  const aim=$("aTarget"),label=$("assessmentTargetLabel"),instruction=$("assessmentInstruction"),result=$("assessmentResult"),actions=$("assessmentActions");
  let name="",caption="",description="",metricLabel="",metric="",buttons="",info="";
  const btn=(title,call,cls="")=>'<button'+(cls?' class="'+cls+'"':'')+' onclick="'+call+'">'+title+'</button>';
@@ -8173,7 +8243,7 @@ function idcRetentionNativeMonth(ym){const b=monthBounds(ym);if(!b)throw Error('
  for(const g of data.games){const t=gameTime(g);if((g.day?.slice(0,7)===ym)!==(Number.isFinite(t)&&t>=b.start&&t<b.end))throw Error('Historical date or travel offset needs review; keep this batch detailed.');}
  for(const r of data.sessions){const t=num(r.start)||(r.date?new Date(r.date+'T12:00:00').getTime():0);if((r.date?.slice(0,7)===ym)!==(t>=b.start&&t<b.end))throw Error('Historical session date needs review; keep this batch detailed.');}
  const skills=['scoring','doubles','checkout','bull','singles'].map(key=>{const rows=completedRows(key).filter(r=>r.time>=b.start&&r.time<b.end);return {key,volume:rows.reduce((n,r)=>n+r.volume,0),rounds:rows.length,total:rows.reduce((n,r)=>n+(key==='scoring'?r.value*r.volume:r.hits),0)}});
- const all=dcRecordHistory(data.games).rows.filter(g=>gameTime(g)>=b.start&&gameTime(g)<b.end),best=new Map(),recordedCompleted=Object.create(null),visits=all.flatMap(g=>Array.isArray(g.scores)?g.scores:[]);
+ const all=dcRecordHistory(data.games).rows.filter(g=>gameTime(g)>=b.start&&gameTime(g)<b.end),best=new Map(),recordedCompleted=Object.create(null),visits=all.flatMap(recordVisitScores);
  for(const g of all.filter(g=>g.completion==='natural')){recordedCompleted[g.name]=(recordedCompleted[g.name]??0)+1;for(const m of recordMetrics(g)){const k=JSON.stringify([g.name,m.label]),old=best.get(k);if(!old||(m.higher?m.value>old.value:m.value<old.value))best.set(k,{name:g.name,...m,at:gameTime(g),quick:!!g.quick});}}
  const training180=all.filter(g=>!g.quick).reduce((n,g)=>n+num(g.oneEighties),0),quick180=all.filter(g=>g.quick).reduce((n,g)=>n+num(g.oneEighties),0);
  return {skills,recordedCompleted,personalBests:[...best.values()],scoringMilestones:{total180:training180+quick180,training180,quick180,hundreds:visits.filter(v=>v>=100).length,oneForties:visits.filter(v=>v>=140).length}};
@@ -8288,7 +8358,7 @@ performCoachReview();checkCompletedBlocks();setInterval(trainingTimer,500);setIn
 
 </script><div id="welcomeOverlay" class="welcomeOverlay hidden" role="dialog" aria-modal="true" aria-labelledby="welcomeHeading">
  <div class="welcomePanel dc36InfoPanel">
-  <div class="dc36InfoKicker"><span class="dc36InfoGem">✦</span> BUILT FOR BETTER DARTS <span class="dc36InfoVersion">V2.0.0-dev56</span></div>
+  <div class="dc36InfoKicker"><span class="dc36InfoGem">✦</span> BUILT FOR BETTER DARTS <span class="dc36InfoVersion">V2.0.0-dev57</span></div>
   <h2 id="welcomeHeading">Your game.<br><span>Your next level.</span></h2>
   <p class="dc36InfoLead">Intelligent Darts Coach combines structured practice, measurable results and an adaptive training planner. It gives you a purposeful session, then learns cautiously from what you actually complete.</p>
   <div class="dc36InfoStats"><div><strong>41</strong><small>Training games</small></div><div><strong>7</strong><small>Hidden skill levels</small></div><div><strong>60</strong><small>Minute core session</small></div></div>
@@ -8665,7 +8735,23 @@ function idcPhysicalAllowed(){
  catch(e){alert(e.message);return false}
  alert("The independent coach cannot approve throwing right now. Review readiness in Coach before continuing.");return false;
 }
-function idcBoundary(){if(currentTab!=="train")return null;const s=session();if(s&&s.phase==="complete"&&!s.quick){const a=s.completed.find(x=>x.exerciseIndex===s.index);if(a)return {kind:"exercise",sessionId:String(s.id),index:s.index,name:a.name,at:a.at,day:dateKey(s.start),quick:false}}if(!s&&!$("sessionFinished").classList.contains("hidden")){const x=data.sessions.at(-1);if(x&&!x.quick)return {kind:"session",sessionId:String(x.id),index:null,name:"Training session",at:Math.max(x.start,...(x.activities||[]).map(a=>Number(a.at)||0)),day:x.date,quick:false}}return null}
+function idcBoundary(){
+ if(currentTab!=='train')return null;
+ const s=session();
+ if(s){
+  if(s.phase!=='complete'||s.quick)return null;
+  const a=s.completed.find(x=>x.exerciseIndex===s.index);
+  return a?{kind:'exercise',sessionId:String(s.id),index:s.index,name:a.name,at:a.at,day:dateKey(s.start),quick:false}:null;
+ }
+ if($('sessionFinished').classList.contains('hidden'))return null;
+ const x=data.sessions.at(-1);
+ if(!x)return null;
+ if(x.quick){
+  if(!x.activities?.length&&!x.interruptedExercise?.partialResultAt&&!x.interruptedExercise?.roundsCompleted)return null;
+  return {kind:'quick',sessionId:String(x.id),index:null,name:x.quickGame,at:x.end,day:x.date,quick:true};
+ }
+ return {kind:'session',sessionId:String(x.id),index:null,name:'Training session',at:Math.max(x.start,...(x.activities||[]).map(a=>Number(a.at)||0)),day:x.date,quick:false};
+}
 function idcStartFixedQuickCheck(name){
  if(!['Scoring Challenge','Bull Accuracy'].includes(name)||session()||assessmentDue()||!idcPhysicalAllowed())return false;
  quickChoice=name;randomQuickPending=false;$('quickDuration').value='300';startQuickPlay();
