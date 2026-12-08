@@ -12,7 +12,7 @@ const format=(n,skill)=>n===null||!Number.isFinite(n)?'unknown':(skill==='scorin
 export function transferSignals(state,day){
  if(!dayValid(day))throw Error('Invalid review date');
  const boundary=learningBoundary(state,day),groups=new Map();
- const all=[...canonicalRows(state.observations??[],day).filter(o=>o.context==='practice'&&(FIXED_PROTOCOLS[o.skill]?.includes(o.protocol)||fixedQuick.has(o.protocol))),...actualLegObservations(state.legs??[],day).filter(o=>o.context==='competition')];
+ const all=[...canonicalRows(state.observations??[],day).filter(o=>o.context==='practice'&&(FIXED_PROTOCOLS[o.skill]?.includes(o.protocol)||fixedQuick.has(o.protocol))),...actualLegObservations(state.legs??[],day,state.capturedMatchRows).filter(o=>o.context==='competition')];
  for(const o of all){if((boundary&&o.day<=boundary)||dayGap(o.day,day)>=56)continue;const key=scopeKey(o),rows=groups.get(key)??[];rows.push(o);groups.set(key,rows)}
  const profiles=[...groups.values()].map(rows=>{const {skill,protocol,context}=rows[0],last=rows.map(r=>r.day).sort().at(-1);return {skill,protocol,context,last,trend:robustTrend(rows,{asOf:day})}});
  const out=[];
@@ -71,7 +71,7 @@ export function methodSignalAllows(choice,rows){
 // Fixed practice and actual competition are screened independently.
 export function performanceWatchLines(state,day){
  const boundary=learningBoundary(state,day),groups=new Map();
- for(const o of [...canonicalRows(state.observations??[],day).filter(o=>o.context==='practice'&&FIXED_PROTOCOLS[o.skill]?.includes(o.protocol)),...actualLegObservations(state.legs??[],day).filter(o=>o.context==='competition')]){
+ for(const o of [...canonicalRows(state.observations??[],day).filter(o=>o.context==='practice'&&FIXED_PROTOCOLS[o.skill]?.includes(o.protocol)),...actualLegObservations(state.legs??[],day,state.capturedMatchRows).filter(o=>o.context==='competition')]){
   if((boundary&&o.day<=boundary)||dayGap(o.day,day)>=56)continue;const k=scopeKey(o),r=groups.get(k)??[];r.push(o);groups.set(k,r);
  }
  const watches=[];for(const rows of groups.values()){const last=rows.map(r=>r.day).sort().at(-1);if(dayGap(last,day)>7)continue;const t=robustTrend(rows,{asOf:day}),w=earlyWarning(rows,{asOf:day});if(t.status==='declining'||w.status==='watch'){const r=rows[0];watches.push(r.skill+' · '+r.context+' · '+r.protocol+': '+(t.status==='declining'?'repeated decline':'early advisory warning')+'. Repeat comparable measurement before changing practice.');}}

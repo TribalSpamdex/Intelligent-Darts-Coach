@@ -1,6 +1,6 @@
 import {SEGMENTS, points, isDouble, visit} from './engine/engine.mjs';
 import {dayValid} from './engine/context.mjs';
-import {analyseLeg} from './engine/match.mjs';
+import {analyseLeg,canFinish} from './engine/match.mjs';
 import {legalFinishCount} from './finish-validation.mjs';
 
 const segments = ['MISS', ...SEGMENTS];
@@ -162,6 +162,29 @@ export function matchingResults(legs, sourceId, spot, captureOrder=[]) {
     for(const o of opportunities(leg)) if(o.score===spot.score && o.left===spot.left) {hits+=Number(o.finished);visits++;}
   }
   return {hits,visits};
+}
+// Visit totals supply credited points and actual darts, but no per-dart intent.
+export function capturedMatchRow(leg) {
+  let remaining=leg.start, thrown=0, busts=0, checkoutVisits=0, checkoutWins=0;
+  let firstNinePoints=0, firstNineDarts=0, unknownIntent=0;
+  for (const [index,row] of leg.visits.entries()) {
+    const result=readVisit(remaining,row);
+    if (canFinish(remaining,true)) {
+      checkoutVisits++;
+      checkoutWins+=Number(result.finished);
+    }
+    if (index<3) {
+      firstNinePoints+=remaining-result.remaining;
+      firstNineDarts+=result.used;
+    }
+    thrown+=result.used;
+    busts+=Number(result.bust);
+    unknownIntent+=row.darts ? row.aims.filter(aim=>aim===null).length : result.used;
+    remaining=result.remaining;
+  }
+  const points=leg.start-remaining;
+  return {leg:{...leg,doubleIn:false},points,thrown,average:3*points/thrown,busts,
+    firstNinePoints,firstNineDarts,checkoutVisits,checkoutWins,unknownIntent,finishAttempts:0,finishHits:0};
 }
 export function exactLeg(leg) {
   if(!leg.visits.every(row=>Array.isArray(row.darts))) return null;

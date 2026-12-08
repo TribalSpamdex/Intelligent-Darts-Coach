@@ -1,4 +1,4 @@
-import {analyseLeg,parseVisits} from './engine/match.mjs';
+import {analyseLeg,parseVisits,matchRows} from './engine/match.mjs';
 import {dayValid,dayGap} from './engine/context.mjs';
 import {distribution} from './statistics.mjs';
 const sum=(xs,k)=>xs.reduce((n,x)=>n+x[k],0);
@@ -8,11 +8,11 @@ export function legFromInput({id,day,start,doubleIn,context,result,visits},today
  if(typeof doubleIn!=='boolean')throw Error('Choose the starting rule');
  return analyseLeg({id,day,start:Number(start),doubleIn,context,result,visits:typeof visits==='string'?parseVisits(visits):visits});
 }
-export function matchProfiles(legs,day){
+export function matchProfiles(legs,day,capturedRows=[]){
  if(!dayValid(day)||!Array.isArray(legs))throw Error('Invalid leg history');
  const seen=new Set(),groups=new Map();
- for(const raw of legs){
- const a=analyseLeg(raw),l=a.leg;
+ for(const a of matchRows(legs,capturedRows)){
+ const l=a.leg;
  if(seen.has(l.id))throw Error('Duplicate leg record');seen.add(l.id);
  const age=dayGap(l.day,day);if(age<0||age>=365)continue;
  const key=JSON.stringify([l.start,l.doubleIn,l.context]),g=groups.get(key)??{start:l.start,doubleIn:l.doubleIn,context:l.context,rows:[]};
@@ -31,11 +31,11 @@ export function matchLines(profiles){
  return [...profiles.slice(0,20).flatMap(p=>[p.start+' · '+(p.doubleIn?'double-in':'straight-in')+' · '+p.context,...p.windows.flatMap(w=>[w.days+' days: '+w.legs+' completed legs ('+w.wins+' won, '+w.losses+' lost), '+w.abandoned+' abandoned; '+w.measuredDays+' measured days.','Three-dart average '+num(w.average)+'; first nine '+num(w.firstNine)+' ('+w.firstNineLegs+' eligible legs); winning-leg median darts '+num(w.winningDarts.median)+'; busts '+w.busts+'.','Checkout visits '+w.checkoutWins+'/'+w.checkoutVisits+' ('+pct(w.checkoutVisitRate)+'); explicit finishing-double attempts '+w.finishHits+'/'+w.finishAttempts+' ('+pct(w.finishingDoubleRate)+'), '+w.fullyAimedLegs+' fully aimed legs.'])]),'Credited score after bust rollback divided by actual darts. First nine requires nine darts in first three visits. Abandoned legs excluded from performance. Unknown aims are never assumed to be double attempts; opponents and match strength are not modelled.'];
 }
 
-export function actualLegObservations(legs,day){
+export function actualLegObservations(legs,day,capturedRows=[]){
  if(!dayValid(day)||!Array.isArray(legs))throw Error('Invalid review date or leg history');
  const seen=new Set(),out=[];
- for(const raw of legs){
- const a=analyseLeg(raw),x=a.leg;if(seen.has(x.id))throw Error('Duplicate leg record');seen.add(x.id);
+ for(const a of matchRows(legs,capturedRows)){
+ const x=a.leg;if(seen.has(x.id))throw Error('Duplicate leg record');seen.add(x.id);
  if(dayGap(x.day,day)<0||dayGap(x.day,day)>=365||x.result==='abandoned')continue;
  const base={day:x.day,context:x.context,protocol:'Leg log '+x.start+(x.doubleIn?' double-in':' straight-in')+' (actual darts)'};
  const put=(skill,attempts,hits)=>{if(attempts)out.push({...base,id:'leg:'+x.id+':'+skill,skill,attempts,hits})};

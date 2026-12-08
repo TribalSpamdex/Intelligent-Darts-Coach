@@ -2,7 +2,7 @@ import {visit,routes,isDouble,points,summarise} from './engine.mjs';
 import {REGIONS} from './target-evidence.mjs';
 import {dayValid,dayGap} from './context.mjs';
 const checkoutCache=new Map();
-function canFinish(score,opened){const key=score+'/'+opened;if(!checkoutCache.has(key))checkoutCache.set(key,score<=170&&(opened?![159,162,163,165,166,168,169].includes(score):routes(score,3).some(x=>isDouble(x[0]))));return checkoutCache.get(key)}
+export function canFinish(score,opened){const key=score+'/'+opened;if(!checkoutCache.has(key))checkoutCache.set(key,score<=170&&(opened?![159,162,163,165,166,168,169].includes(score):routes(score,3).some(x=>isDouble(x[0]))));return checkoutCache.get(key)}
 const canonical=x=>/^[LI]/.test(x)?'S'+x.slice(1):x;
 export function analyseLeg(raw){
  if(!raw||typeof raw.id!=='string'||!raw.id.trim()||raw.id.length>80||!dayValid(raw.day)||![101,201,301,501,701].includes(raw.start)||typeof raw.doubleIn!=='boolean'||!['practice','competition'].includes(raw.context)||!['won','lost','abandoned'].includes(raw.result)||!Array.isArray(raw.visits)||raw.visits.length<1||raw.visits.length>100)throw Error('Invalid leg');
@@ -36,11 +36,15 @@ export function analyseLeg(raw){
 export function recordLeg(m,raw){
  const x=analyseLeg(raw).leg;if((m.legs??[]).some(l=>l.id===x.id))throw Error('Duplicate leg');return {...m,legs:[...(m.legs??[]),x]};
 }
+export function* matchRows(legs,capturedRows=[],eligible=()=>true){
+ for(const leg of legs)if(eligible(leg))yield analyseLeg(leg);
+ for(const row of capturedRows)if(eligible(row.leg))yield row;
+}
 export function legEvidence(m,day){
  if(!dayValid(day))throw Error('Invalid review date');
  const result=[];
- for(const raw of (m.legs??[]).filter(l=>dayGap(l.day,day)>=0&&dayGap(l.day,day)<84&&l.result!=='abandoned')){
- const l=analyseLeg(raw),base={day:raw.day,context:raw.context,protocol:'Leg log '+raw.start+(raw.doubleIn?' double-in':' straight-in')+' (actual darts)'};
+ for(const l of matchRows(m.legs??[],m.capturedMatchRows,r=>dayGap(r.day,day)>=0&&dayGap(r.day,day)<84&&r.result!=='abandoned')){
+ const raw=l.leg,base={day:raw.day,context:raw.context,protocol:'Leg log '+raw.start+(raw.doubleIn?' double-in':' straight-in')+' (actual darts)'};
  function add(skill,attempts,hits){if(attempts)result.push({...base,id:'leg:'+raw.id+':'+skill,skill,attempts,hits})}
  add('scoring',l.thrown,l.points);
  if(l.firstNineDarts===9)add('firstNine',9,l.firstNinePoints);
@@ -51,8 +55,8 @@ export function legEvidence(m,day){
  return result;
 }
 export function legSummary(m,day){
- const rows=(m.legs??[]).filter(l=>dayGap(l.day,day)>=0&&dayGap(l.day,day)<28&&l.result!=='abandoned'),groups=new Map();
- for(const l of rows){const k=JSON.stringify([l.start,l.doubleIn,l.context]),g=groups.get(k)??[];g.push(analyseLeg(l));groups.set(k,g)}
+ const rows=matchRows(m.legs??[],m.capturedMatchRows,l=>dayGap(l.day,day)>=0&&dayGap(l.day,day)<28&&l.result!=='abandoned'),groups=new Map();
+ for(const row of rows){const l=row.leg,k=JSON.stringify([l.start,l.doubleIn,l.context]),g=groups.get(k)??[];g.push(row);groups.set(k,g)}
  return [...groups.values()].map(rows=>{const sum=k=>rows.reduce((n,x)=>n+x[k],0),n=sum('thrown'),attempts=sum('checkoutVisits'),nine=rows.filter(x=>x.firstNineDarts===9),known=rows.filter(x=>!x.unknownIntent),d=known.reduce((n,x)=>n+x.finishAttempts,0);return {start:rows[0].leg.start,doubleIn:rows[0].leg.doubleIn,context:rows[0].leg.context,legs:rows.length,wins:rows.filter(x=>x.leg.result==='won').length,average:3*sum('points')/n,darts:n,firstNine:nine.length?3*nine.reduce((n,x)=>n+x.firstNinePoints,0)/(9*nine.length):null,checkoutVisitRate:attempts?sum('checkoutWins')/attempts:null,checkoutVisits:attempts,finishingDoubleRate:d?known.reduce((n,x)=>n+x.finishHits,0)/d:null,finishingDoubleAttempts:d,busts:sum('busts'),unknownIntent:sum('unknownIntent'),limitation:'Win count is descriptive, opponent skill not modelled. Checkout visit rate is not per-dart double percentage.'}})
 }
 

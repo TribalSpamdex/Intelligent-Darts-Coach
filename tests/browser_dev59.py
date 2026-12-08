@@ -60,6 +60,9 @@ def run_dev59_audit(browser):
         assert 'Rehearsal finishes · 1/1' in box.inner_text()
         assert 'Practice finish recorded' in p.locator('#matchMessage').inner_text()
         assert p.evaluate("window.IDCPolicy.validateMemory(data.idcCoachMemory).matchBook.legs.length===1")
+        p.locator('#idcQuestion').fill('actual match statistics')
+        p.locator('#idcAsk').click()
+        assert 'Three-dart average 34.5' in p.locator('#idcAnswer').inner_text()
         for _ in range(2):
             p.locator('#idcBrief').get_by_role('button',name='Enable personalised drill choice').click()
             p.locator('#methodCancel').click()

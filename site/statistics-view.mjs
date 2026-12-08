@@ -17,7 +17,7 @@ export function snapshotView(host,state,type,filter,days,day,now=Date.now(),chec
  const f=String(filter??'').trim().toLowerCase(),cards=[];
  if(type==='Detailed skill statistics'){
  const skill=f==='first nine'?'firstNine':f;
- for(const r of skillProfiles([...state.observations,...actualLegObservations(state.legs??[],day)],day).filter(r=>!f||r.skill===skill)){
+ for(const r of skillProfiles([...state.observations,...actualLegObservations(state.legs??[],day,state.capturedMatchRows)],day).filter(r=>!f||r.skill===skill)){
  const w=window(r,days),d=w.distribution;
  cards.push(card(r.skill+' · '+r.context+' · '+r.protocol,[field('Pooled result',fmt(w.pooled,r.skill)),field('Median day',fmt(d.median,r.skill)),field('Recorded days',d.n),field('Attempts',w.attempts)],[ 'Middle 50%: '+fmt(d.q1,r.skill)+' to '+fmt(d.q3,r.skill)+'. Recent trend: '+r.trend.status+'. Last measured '+r.last+'.']));
  }
@@ -38,7 +38,7 @@ export function snapshotView(host,state,type,filter,days,day,now=Date.now(),chec
  const r=practiceProfile(host,day,now),w=window(r,days);
  if(w.sessions)cards.push(card('Classified practice',[field('Saved sessions',w.sessions),field('Session days',w.sessionDays),field('Classified minutes',w.total),field('Minutes / calendar week',num(w.minutesPerCalendarWeek))],[r.limitation],w.skills.map(s=>({label:s.skill,value:s.minutes,total:w.total}))));
  }else if(type==='Actual match statistics'){
- for(const r of matchProfiles(state.legs??[],day)){
+ for(const r of matchProfiles(state.legs??[],day,state.capturedMatchRows)){
  const w=window(r,days);if(!w.legs&&!w.abandoned)continue;
  cards.push(card(r.start+' · '+(r.doubleIn?'double-in':'straight-in')+' · '+r.context,[field('Average',num(w.average)),field('First nine',num(w.firstNine)),field('Wins / completed',w.wins+' / '+w.legs),field('Darts thrown',w.darts),field('Checkout visits',pct(w.checkoutVisitRate)),field('Finishing doubles',pct(w.finishingDoubleRate)),field('Median winning darts',num(w.winningDarts.median)),field('Busts',w.busts)],['Checkout visits '+w.checkoutWins+'/'+w.checkoutVisits+'; finishing darts '+w.finishHits+'/'+w.finishAttempts+' from '+w.fullyAimedLegs+' fully aimed legs. '+w.firstNineLegs+' eligible first-nine legs. '+w.abandoned+' abandoned legs excluded.']));
  }

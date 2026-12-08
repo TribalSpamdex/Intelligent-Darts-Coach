@@ -1,4 +1,4 @@
-import {changeBook,validateBook,exactLeg} from './match-practice.mjs';
+import {changeBook,validateBook,exactLeg,capturedMatchRow} from './match-practice.mjs';
 import {attributableAllocation} from './coaching-accountability.mjs';
 import {validateEvents,addEvent,removeEvent} from './competition-calendar.mjs';
 import {makeCheck,validatePrecisionChecks,isPrecisionCheck} from './precision-checks.mjs';
@@ -27,6 +27,7 @@ export function validateMemory(raw){
  if(raw.format!=='IDC-coach-memory'||raw.version!==1||!raw.baselines||typeof raw.baselines!=='object'||Array.isArray(raw.baselines))throw Error('Invalid IDC coaching memory');
  if(raw.learnedMethods!==undefined&&typeof raw.learnedMethods!=='boolean')throw Error('Invalid learned method preference');
  const state=validateState(raw.state);
+ delete state.capturedMatchRows;
  manualSamples(state.throws);validatePrecisionChecks(state.observations);
  if(state.observations.some(o=>o.id.startsWith(HOST_PREFIX)||o.protocol.startsWith('IDC V6.2 ')))throw Error('Native benchmark observations must be reconstructed from original host records, not imported as manual results. Current profile has not been replaced.');
  const baselines={};
@@ -37,6 +38,9 @@ export function assemble(host,raw,day,now=Date.now()){
  const memory=validateMemory(raw),evidence=projectEvidence(host,{today:day,now});
  const practice=projectExposure(host,day,now);
  const state=validateState({...memory.state,exposure:practice.exposure,observations:[...memory.state.observations,...evidence.observations]});
+ // Derive statistics from saved history so restores and deletions take effect immediately.
+ const exactIds=new Set(state.legs.map(leg=>leg.id));
+ state.capturedMatchRows=(memory.matchBook?.legs??[]).filter(leg=>!exactIds.has(leg.id)).map(capturedMatchRow);
  const known=asOfState(state,day),byId=new Map(known.observations.map(o=>[o.id,JSON.stringify(o)]));
  const edited=known.interventions.filter(i=>['proposed','accepted'].includes(i.status)&&memory.baselines[i.id].some(o=>byId.get(o.id)!==JSON.stringify(o))).map(i=>i.id);
  return {memory,state,evidence,edited,practice};

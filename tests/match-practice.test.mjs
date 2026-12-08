@@ -41,3 +41,35 @@ test('fully recorded legs enter existing Coach match statistics once and survive
  apply('save-leg');assert.equal(m.state.legs.length,1);assert.equal(m.state.legs[0].result,'won');assert.deepEqual(m.matchBook.legs,[]);assert.throws(()=>apply('save-leg'));
  assert.deepEqual(validateMemory(JSON.parse(JSON.stringify(m))).state.legs,m.state.legs);
 });
+
+test('saved visit totals feed Coach statistics after restore, alongside exact legs, until deleted',async()=>{
+ const {assess}=await import('../site/coach-memory.mjs');
+ const {matchProfiles,actualLegObservations}=await import('../site/match-statistics.mjs');
+ const host={games:[],sessions:[]};
+ let m=newMemory();
+ const apply=(op,fields={})=>{m=changeMemory(host,m,day,'match-practice',{op,...fields});};
+ apply('start-leg',{id:'mixed',start:101,context:'competition'});
+ apply('visit',{row:total(61)});
+ apply('visit',{row:{kind:'bust',used:1}});
+ apply('dart',t('D20','D20'));
+ apply('save-leg');
+ apply('start-leg',{id:'exact',start:101,context:'competition'});
+ apply('dart',t('T17','T17'));apply('dart',t('50','50'));apply('save-leg');
+ apply('start-leg',{id:'totals',start:101,context:'competition'});
+ for(const score of [30,30,39])apply('visit',{row:total(score)});
+ apply('save-leg');
+ m=validateMemory(JSON.parse(JSON.stringify(m)));
+ const review=()=>assess(host,m,day);
+ const {report,state}=review();
+ assert.equal(report.match[0].legs,3);
+ const [profile]=matchProfiles(state.legs,day,state.capturedMatchRows);
+ const w=profile.windows[0];
+ assert.deepEqual([w.points,w.darts,w.busts,w.checkoutWins,w.checkoutVisits,w.average],[301,16,1,2,7,3*301/16]);
+ assert.deepEqual([w.firstNine,w.firstNineLegs,w.finishAttempts,w.finishHits,w.fullyAimedLegs],[33,1,1,1,1]);
+ const observations=actualLegObservations(state.legs,day,state.capturedMatchRows);
+ assert.equal(observations.filter(o=>o.skill==='scoring').length,3);
+ assert.equal(observations.filter(o=>o.skill==='doubles').length,1);
+ apply('delete-leg',{id:'mixed'});
+ assert.equal(review().report.match[0].legs,2);
+ assert.equal(m.state.capturedMatchRows,undefined);
+});

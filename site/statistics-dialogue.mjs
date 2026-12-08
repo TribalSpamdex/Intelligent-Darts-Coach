@@ -19,7 +19,7 @@ export function statisticsAnswer(host,state,q,day,now=Date.now(),checks=[]){
  const weekly=q.match(/^weekly statistics(?: (scoring|doubles|singles|checkout|bull|first nine|trebles|switching|setup|pressure|grouping))?$/);
  const manual=q.match(/^manual practice miss patterns(?: ([slidt](?:[1-9]|1[0-9]|20)|50|25))?$/);
  const miss=q.match(/^actual miss patterns(?: ([dst](?:[1-9]|1[0-9]|20)|50|25))?$/);
- const observations=()=>[...state.observations,...actualLegObservations(state.legs??[],day)];
+ const observations=()=>[...state.observations,...actualLegObservations(state.legs??[],day,state.capturedMatchRows)];
  if(skill)return reply('detailed-skills',skillLines(skillProfiles(observations(),day),skill[1]?skills[skill[1]]:null));
  if(weekly)return reply('weekly-statistics',weeklyLines(weeklyHistory(observations(),day),weekly[1]?skills[weekly[1]]:null));
  if(manual)return reply('manual-misses',recordedAimLines(manualMissProfile(state.throws??[],day),manual[1]?.toUpperCase()));
@@ -29,7 +29,7 @@ export function statisticsAnswer(host,state,q,day,now=Date.now(),checks=[]){
  if(q==='practice volume')return reply('practice-volume',practiceLines(practiceProfile(host,day,now)));
  if(q==='practice versus competition')return reply('context-comparison',contextComparisonLines(contextComparison(observations(),day)));
  if(q==='evidence coverage')return reply('evidence-coverage',coverageLines(evidenceCoverage(host,{...state,observations:observations()},day,now,checks)));
- if(q==='actual match statistics')return reply('actual-matches',matchLines(matchProfiles(state.legs??[],day)));
+ if(q==='actual match statistics')return reply('actual-matches',matchLines(matchProfiles(state.legs??[],day,state.capturedMatchRows)));
  if(miss)return reply('actual-misses',recordedAimLines(recordedAimProfile(state.legs??[],day),miss[1]?.toUpperCase()));
  return null;
 }

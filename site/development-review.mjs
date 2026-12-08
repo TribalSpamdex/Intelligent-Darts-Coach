@@ -41,7 +41,7 @@ export function developmentProfile(host,state,day,now=Date.now()){
 }
 function goalRows(state,day){
  const goals=(state.goals??[]).filter(g=>g.status==='active'&&g.start<=day);if(!goals.length)return [];
- const observations=canonicalRows([...state.observations,...actualLegObservations(state.legs??[],day)],day);
+ const observations=canonicalRows([...state.observations,...actualLegObservations(state.legs??[],day,state.capturedMatchRows)],day);
  return goals.map(g=>{
   const p=goalProgress({...state,observations},g,day);
   const remaining=p.current===null?null:Math.max(0,g.target-p.current);

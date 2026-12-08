@@ -25,7 +25,7 @@ export function currentConditionRows(observations,state,day,host=null,now=Date.n
  return canonicalRows(observations,day).filter(o=>!boundary||o.day>boundary);
 }
 function grouped(rows){const m=new Map();for(const o of rows){const k=scopeKey(o),g=m.get(k)??[];g.push(o);m.set(k,g)}return [...m.values()]}
-function sourceRows(state,day){return [...canonicalRows(state.observations??[],day).filter(fixed),...actualLegObservations(state.legs??[],day).filter(o=>o.context==='competition')];}
+function sourceRows(state,day){return [...canonicalRows(state.observations??[],day).filter(fixed),...actualLegObservations(state.legs??[],day,state.capturedMatchRows).filter(o=>o.context==='competition')];}
 const safeState=(state,day)=>!(state.readiness??[]).some(r=>dayValid(r.day)&&dayGap(r.day,day)>=0&&dayGap(r.day,day)<7&&r.pain)&&!(state.clinic??[]).some(r=>dayValid(r.day)&&dayGap(r.day,day)>=0&&dayGap(r.day,day)<7&&r.pain)&&!(state.readiness??[]).some(r=>r.day===day&&r.context==='practice'&&r.fatigue==='high');
 export function adaptiveReview(host,state,day,now=Date.now()){
  const boundary=currentReferenceBoundary(host,state,day,now),all=sourceRows(state,day).filter(o=>!boundary||o.day>boundary),profiles=[];
