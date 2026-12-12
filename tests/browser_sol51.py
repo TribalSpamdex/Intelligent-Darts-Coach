@@ -99,6 +99,9 @@ def run_pinned58_upgrade_audit(browser):
 def run_pinned59_upgrade_audit(browser):
     run_pinned_upgrade(browser, 'dev58', '61845c9918ff27825da5d778576ded10b9666a23')
 
+def run_pinned61_upgrade_audit(browser):
+    run_pinned_upgrade(browser, 'dev60', 'f44b17c74066141b6d7f4df25a5d0aac48174589')
+
 def run_pinned_upgrade(browser, source_version, source_commit):
     import os, re, socket
     version=re.search(r"IDC:assets:2\.0\.0-(dev\d+)",(SITE/'sw.js').read_text()).group(1)
@@ -137,8 +140,23 @@ def run_pinned_upgrade(browser, source_version, source_commit):
         page.wait_for_function('navigator.serviceWorker.controller!==null')
         assert source_version in page.title()
         page.evaluate("""()=>{$('quickStartAverage').value='q60';startQuickFromAverage();data.__sol51Upgrade='keep';localStorage.setItem('dartsCoachV4','SOL51-LEGACY');quickChoice='Shanghai Combo';$('quickDuration').value='300';startQuickPlay();playExercise();shanghaiDart(true)}""")
-        if source_version in ('dev56','dev57','dev58'):
+        if source_version in ('dev56','dev57','dev58','dev60'):
             page.evaluate("finishSession(false);finishView();show('settings')")
+            if source_version=='dev60':
+                page.evaluate("""()=>{
+                  show('technique');$('matchPractice').open=true;
+                }""")
+                box=page.locator('#matchPracticeBody')
+                tap=lambda name:box.get_by_role('button',name=name,exact=True).click()
+                tap('Start recording leg')
+                box.get_by_label('Visit score').fill('100')
+                tap('Record visit')
+                tap('Save leg · opponent finished')
+                tap('Start recording leg')
+                tap('Dart by dart')
+                tap('S20')
+                assert page.evaluate("data.idcCoachMemory.matchBook.draft.pending.length===1")
+                page.evaluate("show('settings')")
             player="()=>JSON.stringify([data.__sol51Upgrade,data.games,data.sessions,data.skills,data.assessment,data.days,data.idcCoachMemory])"
             before=page.evaluate(player)
             state['candidate']=True
@@ -150,6 +168,13 @@ def run_pinned_upgrade(browser, source_version, source_commit):
             state['disconnect']=True
             page.reload();ready(page)
             assert before==page.evaluate(player) and version in page.title()
+            if source_version=='dev60':
+                page.locator('#navTechnique').click()
+                page.locator('#matchPractice summary').click()
+                box.get_by_role('heading',name='481 left',exact=True).wait_for(state='visible')
+                assert box.get_by_label('Saved leg').locator('option').count()==1
+                tap('Undo last entry')
+                assert page.evaluate("data.idcCoachMemory.matchBook.draft.pending.length===0")
             if source_version=='dev58':
                 page.locator('#navTechnique').click()
                 page.locator('#matchPractice summary').click()

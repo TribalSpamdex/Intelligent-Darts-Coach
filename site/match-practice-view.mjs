@@ -1,5 +1,5 @@
 import {SEGMENTS,visit} from './engine/engine.mjs';
-import {emptyBook,readLeg,opportunities,matchingResults} from './match-practice.mjs';
+import {emptyBook,readLeg,readVisit,opportunities,matchingResults,savedLegs} from './match-practice.mjs';
 
 export function installMatchPractice({read,change,mayThrow,route}) {
   const $=id=>document.getElementById(id);
@@ -44,7 +44,11 @@ export function installMatchPractice({read,change,mayThrow,route}) {
       return;
     }
     const {remaining,darts}=readLeg(d);
-    const current=d.pending.length?visit(remaining,d.pending.map(e=>e.actual)):null;
+    // A restored draft can distinguish outer and inner singles (L20/I20).
+    // Use the same board conversion for display and for the saved visit.
+    const current=d.pending.length?readVisit(remaining,{
+      darts:d.pending.map(e=>e.actual),aims:d.pending.map(e=>e.aim)
+    }):null;
     title(p,(current?.remaining??remaining)+' left');
     line(p,'Your '+d.start+' leg · '+(d.context==='competition'?'Competition':'Practice')+' · '+(darts+d.pending.length)+' darts recorded');
     if(d.pending.length) line(p,'This visit · '+d.pending.map(e=>segmentLabel(e.actual)).join(' · '));
@@ -63,7 +67,7 @@ export function installMatchPractice({read,change,mayThrow,route}) {
         const total=()=>{if(!/^\d{1,3}$/.test(input.value))throw Error('Enter the visit score.');return Number(input.value);};
         const record=()=>commit('visit',{row:{kind:'total',total:total(),used:3}});
         button(p,'Record visit',record);
-        input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();try{record();}catch(err){message.textContent=err.message;}}};
+        input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();try{message.textContent='';record();}catch(err){message.textContent=err.message;}}};
         if(remaining<=181) {
           const used=choose(p,'Darts thrown on a finish or bust',[[1,'1 dart'],[2,'2 darts'],[3,'3 darts']],3);
           const row=node('div');row.className='matchRings';p.append(row);
@@ -78,11 +82,9 @@ export function installMatchPractice({read,change,mayThrow,route}) {
     });
     button(p,'Discard leg',()=>{if(confirm('Discard this unfinished leg?'))commit('discard-leg');},true);
   }
-  function renderHistory(p,book,legs) {
-    if(!legs.length) return;
+  function renderHistory(p,book,ordered) {
+    if(!ordered.length) return;
     title(p,'Finishes from your legs');
-    const order=new Map((book.captureOrder||[]).map((id,i)=>[id,i]));
-    const ordered=[...legs].reverse().sort((a,b)=>b.day.localeCompare(a.day)||(order.get(b.id)??-1)-(order.get(a.id)??-1));
     let leg=ordered.find(l=>l.id===selectedId)||ordered[0];
     const selected=ordered.indexOf(leg);
     const which=choose(p,'Saved leg',ordered.map((l,i)=>[i,l.day+' · '+l.start+' · '+l.context+' · leg '+(ordered.length-i)]),selected);
@@ -95,12 +97,12 @@ export function installMatchPractice({read,change,mayThrow,route}) {
       pick.onchange=()=>{selectedId=leg.id;spotKey=pick.value;render();};
       if(spot.aim)line(p,'Aimed at '+spot.aim+' and hit '+segmentLabel(spot.actual)+'.');
       const attempts=book.rehearsals.filter(r=>r.score===spot.score && r.left===spot.left);
-      const matches=matchingResults(legs,leg.id,spot,book.captureOrder);
+      const matches=matchingResults(ordered,leg.id,spot,book.captureOrder);
       line(p,'Rehearsal finishes · '+attempts.filter(r=>visit(r.score,r.darts).finished).length+'/'+attempts.length+
         '   |   Later '+leg.context+' visits from this position · '+matches.hits+'/'+matches.visits);
       if(!book.practice) button(p,'Practise this finish',()=>{if(!mayThrow())return; selectedId=leg.id;spotKey=key(spot);commit('rehearse',{score:spot.score,left:spot.left});$('rehearsalTitle')?.scrollIntoView({block:'center'});});
     } else line(p,'This leg has no recorded position with a legal finish.');
-    if(book.legs.some(l=>l.id===leg.id))button(p,'Remove saved leg',()=>{if(confirm('Remove this recorded match leg?'))commit('delete-leg',{id:leg.id});},true);
+    button(p,'Remove saved leg',()=>{if(confirm('Remove this recorded match leg?'))commit('delete-leg',{id:leg.id});},true);
   }
   function render() {
     const {book=emptyBook(),legs=[]}=read();
@@ -123,7 +125,7 @@ export function installMatchPractice({read,change,mayThrow,route}) {
       button(box,'Repeat last finish',()=>{if(mayThrow())commit('rehearse',{score:last.score,left:last.left});},true);
       button(box,'Correct last practice dart',()=>commit('correct-practice'),true);
     }
-    renderHistory(box,book,[...legs,...book.legs]);
+    renderHistory(box,book,savedLegs(book,legs));
   }
   $('matchPractice').ontoggle=()=>{if($('matchPractice').open)render();};
   return ()=>{if($('matchPractice').open)render();};

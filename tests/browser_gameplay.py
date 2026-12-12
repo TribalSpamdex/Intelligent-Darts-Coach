@@ -65,6 +65,7 @@ def run_gameplay_audit(browser):
              renderTraining();
              const label=name+' tier '+tier+(mode?' '+mode:'');
              if(activeGame.name!==name||mode&&activeGame.mode!==mode)throw Error('Wrong game configuration '+label);
+             if(!validRestoredRound(activeGame,name))throw Error('New round rejected on restore: '+label);
              prepare(name);
              const before=JSON.stringify(activeGame);
              const totals=JSON.stringify([data.bestDouble,data.bestCheckout,data.doublesHit,data.doublesThrown]);
@@ -81,6 +82,7 @@ def run_gameplay_audit(browser):
               while(!data.games.length&&steps<bound){
                prepare(name);const prior=JSON.stringify(activeGame);miss(name);steps++;
                if(data.games.length){
+                if(!validRestoredRound(session().lastRoundUndo.previousGame,name))throw Error('Undo rejected on restore: '+label);
                 const row=data.games[0];
                 if(row.name!==name||row.completion!=='natural'||row.sessionId!==session().id||session().roundsCompleted!==1||session().round!==2||activeGame.name!==name)throw Error('Round record/restart mismatch: '+label);
                 undoGame();

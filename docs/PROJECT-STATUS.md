@@ -1,6 +1,21 @@
 # Intelligent Darts Coach state
 
-Updated 7 December 2026. Dev58 saves confirmed Checkout Climb dart counts, recognises recorded checkout attempts in the evidence ledger, counts confirmed 180s in both lower visit milestones, and skips empty round records and Quick Play check-ins.
+## Dev61 · 12 December 2026
+
+The starting point was Dev60, commit `f44b17c74066141b6d7f4df25a5d0aac48174589`. Live verification matched all 93 files before work began.
+
+- Copying or selecting a backup reads the current player data. A changed profile clears the previous preview. Restore checks the current round, both types of Undo and the short-session budget before replacing saved data.
+- Unsubmitted digits stay with their round. A new session starts with a clear keypad. The short plan refreshes after readiness changes and reports the actual warm-up duration.
+- Match history and removal cover both visit totals and exact darts. Saving or removing a leg invalidates stale Coach results. Pending inner and outer singles use the same scoring rules before and after a restore.
+- The board simulation in `tests/dev61-match.test.mjs` checks 33,847 combinations. It covers totals from 0 to 180 and busts and finishes with one, two or three darts for each starting score from 2 to 182.
+- `tests/browser_dev61.py` checks the fixes on a disposable phone-sized profile. The gameplay matrix checks all 42 Quick Play games across 343 configurations, including the round saved for Undo. The upgrade test in `tests/browser_sol51.py` starts from the original Dev60 files with saved practice, a recorded leg and a pending dart. It reopens offline and checks Undo.
+- On local WebKit, Playwright’s offline switch produced an internal navigation error even for a minimal service worker that returned a fixed page. The separate server outage and socket disconnection tests exercise offline operation directly. Physical iPhone installation and airplane mode still require device verification.
+
+## Earlier releases
+
+Dev60 included visit totals in Coach match statistics. Dev59 introduced match recording, finish rehearsal and short coached practice.
+
+Dev58 saves confirmed Checkout Climb dart counts, recognises recorded checkout attempts in the evidence ledger, counts confirmed 180s in both lower visit milestones, and skips empty round records and Quick Play check-ins.
 
 Dev57 adds visit scoring to 101 Sprint, cross-leg assessment Undo, corrected records, mixed answer positions in Last Dart Rescue and an optional Quick Play check-in. Detailed history is read using the corrected rules. Older compacted summaries without enough information to establish a corrected personal best cannot recreate the original throws. The release tests exercise the Settings update from the original Dev56 build and a saved profile reopened offline.
 

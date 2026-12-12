@@ -4,7 +4,7 @@ import {analyseLeg,canFinish} from './engine/match.mjs';
 import {legalFinishCount} from './finish-validation.mjs';
 
 const segments = ['MISS', ...SEGMENTS];
-const canonical = s => /^[LI](?:[1-9]|1[0-9]|20)$/.test(s) ? 'S' + s.slice(1) : s;
+const canonical = s => typeof s === 'string' && /^[LI](?:[1-9]|1[0-9]|20)$/.test(s) ? 'S' + s.slice(1) : s;
 const starts = [101, 201, 301, 501, 701];
 const scores = [...new Set(segments.map(points))];
 const sums = [new Set([0])];
@@ -12,6 +12,13 @@ for (let n = 1; n <= 3; n++) sums.push(new Set([...sums[n-1]].flatMap(a => score
 function check(ok, message) { if (!ok) throw Error(message); }
 const validId = id => typeof id === 'string' && /^[a-zA-Z0-9-]{1,80}$/.test(id);
 export const emptyBook = () => ({legs:[], draft:null, practice:null, rehearsals:[], captureOrder:[]});
+
+// Both entry screens use the same chronological list, including mixed visits.
+export function savedLegs(book, exact=[]) {
+  const order=new Map((book?.captureOrder??[]).map((id,i)=>[id,i]));
+  return [...exact,...(book?.legs??[])].reverse().sort((a,b)=>
+    b.day.localeCompare(a.day)||(order.get(b.id)??-1)-(order.get(a.id)??-1));
+}
 
 export function readVisit(start, row) {
   check(Number.isInteger(start) && start >= 2, 'This leg is already finished.');
@@ -23,7 +30,8 @@ export function readVisit(start, row) {
     check(r.used === row.darts.length, 'The visit ended before the last entered dart.');
     return {...r, closed:r.finished || r.bust || r.used === 3};
   }
-  const {kind, total, used} = row || {};
+  check(row && !('darts' in row) && !('aims' in row), 'Invalid visit record.');
+  const {kind, total, used} = row;
   check(Number.isInteger(used) && used >= 1 && used <= 3, 'Choose the number of darts thrown.');
   if (kind === 'bust') {
     // A bust either overscores, leaves one, or reaches zero on a non-double.
@@ -41,7 +49,7 @@ export function readVisit(start, row) {
 }
 
 export function readLeg(leg) {
-  check(leg && validId(leg.id) && dayValid(leg.day) && starts.includes(leg.start) &&
+  check(leg && validId(leg.id) && dayValid(leg.day) && (leg.doubleIn===undefined||leg.doubleIn===false) && starts.includes(leg.start) &&
     ['competition','practice'].includes(leg.context) && Array.isArray(leg.visits) && leg.visits.length <= 100, 'Invalid captured leg.');
   let remaining=leg.start, darts=0;
   for (const row of leg.visits) {
@@ -92,7 +100,7 @@ export function validateBook(b) {
   if(b.draft) {
     const r=readLeg(b.draft);
     check(!ids.has(b.draft.id) && Array.isArray(b.draft.pending),'Invalid match draft.');
-    if(b.draft.pending.length) check(!readVisit(r.remaining,splitDarts(b.draft.pending)).closed,'Completed visit left in draft.');
+    if(b.draft.pending.length) check(b.draft.visits.length<100 && !readVisit(r.remaining,splitDarts(b.draft.pending)).closed,'Completed visit left in draft.');
   }
   if(b.practice) checkPractice(b.practice);
   for(const p of b.rehearsals) checkPractice(p,true);
@@ -114,6 +122,7 @@ export function changeBook(previous, command, day) {
   } else if(['visit','dart','undo','save-leg'].includes(op)) {
     check(d,'Start a leg first.');
     const {remaining}=readLeg(d);
+    if(op==='visit'||op==='dart') check(d.visits.length<100,'This leg has reached 100 visits. Undo the last entry or save the leg if your opponent finished.');
     if(op==='visit') {
       check(!d.pending.length,'Finish or undo the darts in this visit.');
       check(readVisit(remaining,command.row).closed,'Complete this visit.');

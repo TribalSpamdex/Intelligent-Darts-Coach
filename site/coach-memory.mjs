@@ -28,19 +28,23 @@ export function validateMemory(raw){
  if(raw.learnedMethods!==undefined&&typeof raw.learnedMethods!=='boolean')throw Error('Invalid learned method preference');
  const state=validateState(raw.state);
  delete state.capturedMatchRows;
+ const book=raw.matchBook==null?null:validateBook(raw.matchBook);
+ if(book){
+  const ids=new Set(state.legs.map(leg=>leg.id));
+  if(book.legs.some(leg=>ids.has(leg.id))||ids.has(book.draft?.id))throw Error('Duplicate match leg in backup');
+ }
  manualSamples(state.throws);validatePrecisionChecks(state.observations);
  if(state.observations.some(o=>o.id.startsWith(HOST_PREFIX)||o.protocol.startsWith('IDC V6.2 ')))throw Error('Native benchmark observations must be reconstructed from original host records, not imported as manual results. Current profile has not been replaced.');
  const baselines={};
  for(const i of state.interventions){const rows=Object.hasOwn(raw.baselines,i.id)?raw.baselines[i.id]:null;if(!Array.isArray(rows)||rows.length!==i.baselineIds.length||rows.length>50000)throw Error('Missing intervention baseline');const verified=rows.map(validObservation);if(new Set(verified.map(o=>o.id)).size!==verified.length||!i.baselineIds.every(id=>verified.some(o=>o.id===id)))throw Error('Invalid intervention baseline');Object.defineProperty(baselines,i.id,{value:verified,enumerable:true,writable:true,configurable:true})}
- return {format:'IDC-coach-memory',version:1,state,baselines,...(raw.matchBook?{matchBook:validateBook(raw.matchBook)}:{}),targetChecks:validateChecks(raw.targetChecks??[]),reflections:validateReflections(raw.reflections??[]),events:validateEvents(raw.events??[]),learnedMethods:raw.learnedMethods===true};
+ return {format:'IDC-coach-memory',version:1,state,baselines,...(book?{matchBook:book}:{}),targetChecks:validateChecks(raw.targetChecks??[]),reflections:validateReflections(raw.reflections??[]),events:validateEvents(raw.events??[]),learnedMethods:raw.learnedMethods===true};
 }
 export function assemble(host,raw,day,now=Date.now()){
  const memory=validateMemory(raw),evidence=projectEvidence(host,{today:day,now});
  const practice=projectExposure(host,day,now);
  const state=validateState({...memory.state,exposure:practice.exposure,observations:[...memory.state.observations,...evidence.observations]});
  // Derive statistics from saved history so restores and deletions take effect immediately.
- const exactIds=new Set(state.legs.map(leg=>leg.id));
- state.capturedMatchRows=(memory.matchBook?.legs??[]).filter(leg=>!exactIds.has(leg.id)).map(capturedMatchRow);
+ state.capturedMatchRows=(memory.matchBook?.legs??[]).map(capturedMatchRow);
  const known=asOfState(state,day),byId=new Map(known.observations.map(o=>[o.id,JSON.stringify(o)]));
  const edited=known.interventions.filter(i=>['proposed','accepted'].includes(i.status)&&memory.baselines[i.id].some(o=>byId.get(o.id)!==JSON.stringify(o))).map(i=>i.id);
  return {memory,state,evidence,edited,practice};
@@ -55,8 +59,15 @@ export function assess(host,raw,day,now=Date.now()){
  return {...x,state:known,report,confirmation,questionableOutcomes:learning.questionable,reflectionReview:reflectionInsights(x.memory.reflections,host,day)};
 }
 export function changeMemory(host,raw,day,type,payload,now=Date.now()){
+ if(type==='remove-leg')return changeMemory(host,raw,day,'match-practice',{op:'delete-leg',id:payload.id},now);
  if(type==='match-practice'){
-  const m=validateMemory(raw),book=changeBook(m.matchBook,payload,day);
+  const m=validateMemory(raw);
+  if(payload.op==='delete-leg' && m.state.legs.some(l=>l.id===payload.id)){
+   m.state.legs=m.state.legs.filter(l=>l.id!==payload.id);
+   if(m.matchBook?.captureOrder)m.matchBook={...m.matchBook,captureOrder:m.matchBook.captureOrder.filter(id=>id!==payload.id)};
+   return validateMemory(m);
+  }
+  const book=changeBook(m.matchBook,payload,day);
   if(payload.op==='save-leg'){
    const leg=exactLeg(book.legs.at(-1));
    if(leg){book.legs.pop();return validateMemory({...m,matchBook:book,state:command(m.state,{version:1,type:'leg',day,payload:leg},{confirmed:true}).state});}
@@ -76,11 +87,6 @@ export function changeMemory(host,raw,day,type,payload,now=Date.now()){
  else if(type==='leg'){
  const leg=legFromInput(payload,day).leg;
  state=command(x.state,{version:1,type:'leg',day,payload:leg},{confirmed:true}).state;
- }
- else if(type==='remove-leg'){
- if(!x.state.legs.some(l=>l.id===payload.id))throw Error('Unknown leg');
- state={...x.state,legs:x.state.legs.filter(l=>l.id!==payload.id)};
- if(m.matchBook?.captureOrder)m.matchBook={...m.matchBook,captureOrder:m.matchBook.captureOrder.filter(id=>id!==payload.id)};
  }
  else if(type==='remove-fact')state=removeFact(x.state,payload.key);
  else if(type==='goal'){if(payload.start!==day||!x.state.observations.some(o=>o.skill===payload.skill&&o.context===payload.context&&o.protocol===payload.protocol))throw Error('Choose a recorded benchmark for the goal');state=createGoal(x.state,payload)}
