@@ -174,7 +174,9 @@ def run_pinned_upgrade(browser, source_version, source_commit):
             page.locator('#idcCheckUpdate').click()
             page.locator('#idcApplyUpdate').wait_for(state='visible',timeout=60000)
             page.locator('#idcApplyUpdate').click()
-            page.wait_for_function("version=>document.title.endsWith(version)&&idcWriter==='held'&&!!window.IDCPrecision",arg=version,timeout=60000)
+            # WebKit can expose the new title before the player script has run.
+            # Wait for the new document, its storage lock and the coaching module.
+            page.wait_for_function("version=>document.title.endsWith(version)&&document.readyState!=='loading'&&typeof idcWriter!=='undefined'&&idcWriter==='held'&&!!window.IDCPrecision",arg=version,timeout=60000)
             assert before==page.evaluate(player)
             state['disconnect']=True
             page.reload();ready(page)

@@ -269,7 +269,7 @@ def run_upgrade_audit(browser):
         assert page.locator('#idcCheckUpdate').is_enabled()
         page.evaluate("()=>{window.__auditWaiting.postMessage=window.__auditPost}")
         page.locator('#idcApplyUpdate').click()
-        page.wait_for_function("document.getElementById('idcInstalledVersion')?.textContent==='2.0.0-dev906' && idcWriter==='held'",timeout=60000)
+        page.wait_for_function("document.getElementById('idcInstalledVersion')?.textContent==='2.0.0-dev906' && document.readyState!=='loading' && typeof idcWriter!=='undefined' && idcWriter==='held'",timeout=60000)
         probe(page,906)
         assert page.evaluate("data.__upgradeAudit==='keep' && localStorage.getItem('dartsCoachV4')==='LEGACY-UPGRADE-SENTINEL'")
         print('Independent update probes: second successive manual upgrade, inconsistent online metadata, corrupted module, active casual/training fences, failed checkpoint and activation watchdog passed')
