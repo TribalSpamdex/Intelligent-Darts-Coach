@@ -761,7 +761,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  #ghost .gh-page button.gh-secondary:focus-visible{outline-offset:-1px}
  #ghost #ghTools button span{overflow-wrap:anywhere}
  #ghost .gh-plate .gh-link{border-radius:8px!important}
- #ghost :is(button.secondary:not(:disabled),.gh-plan,.gh-secondary,#sessionFooter button,#undoButton,.gh-filter label){
+ #ghost :is(button.secondary:not(:disabled),.gh-plan,.gh-sheet .gh-secondary,#sessionFooter button,#undoButton,.gh-filter label){
    background:var(--metal)!important;color:#f4f5f6!important;box-shadow:inset 0 1px #ffffff07!important;border:1px solid #ffffff1a!important
  }
  #ghost :is(#home .gh-start,button.primary:not(:disabled),#idcAsk,#exerciseIntro>button:not(#ghReturn),#nextExerciseButton,#gameControls.hasPad>button:not(.secondary):not(:disabled),#shortPlan>button:not(:disabled),#idcWalkthroughNext){
@@ -771,7 +771,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  #ghost :is(.gh-page h2,#home #ghHello){letter-spacing:-.055em!important}
  #ghost .gh-page{margin:0 0 14px;min-height:44px}
  #ghost .gh-page h2{font-size:clamp(28px,4vw,36px)!important}
- #ghost body section .gh-page button.gh-secondary,#ghost #settings button.gh-share{
+ #ghost :is(#settings,#quick,#technique) .gh-page button.gh-secondary,#ghost #settings button.gh-share{
   color:var(--mint)!important;border:0!important;box-shadow:none!important;background:none!important;padding:6px 0 6px 6px!important;
   display:inline-flex;align-items:center;gap:7px;font-size:14px!important;min-height:44px!important
  }
