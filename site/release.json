@@ -1,5 +1,5 @@
 {
-  "build": "0d4c884d56eac97789274ab9e3181f71e29a354057bfd7115741e552c6f49086",
+  "build": "bdf5f4d7361c4838e10332648abb3f5ee7f18583a6249e70fd6a77ef1e87667c",
   "files": {
     "actual-target-statistics.mjs": "5e6f425d8afd870f74ea22f6a37c93c24f2af0f10c42821b7be255a4b4b5c18a",
     "adaptive-review.mjs": "c6d48338139b254d5c5888493e7a1b8ded96fc6a7fa5d0d037946b73603cad0e",
@@ -51,11 +51,17 @@
     "evidence-coverage.mjs": "44c54b01dc2d6b27de3f8b8bea5b2bbb0b234817100fdbfd829d18379fc06b04",
     "finish-validation.mjs": "61cd2fa13e90da8740ac995abb87f59c522ae0e9354c91eb37cbdf9a4d68f861",
     "game-profile.mjs": "28dc49c501b2d839ff5c8a113e0bc9265c8bdebfe151ed05fa3616f416539ea2",
+    "ghost-bull.webp": "fd37bfc3adbeed363a73eecd3a2bc6cd810f6698ad2a3fc918497b65a57785ce",
+    "ghost-double.webp": "7a69287f2dc09499a1b0e816c4078bc5cbe05786e8f8994a74619de4f85207d4",
+    "ghost-hero.webp": "cd0cbfb7628752c8e6634271611909cf3ca9f385abf31212e086de071505d757",
+    "ghost-macro.webp": "1990a0d014ef05aa5c9eb52d9d88f676cf727372c93f18c28c268cb8004fcef9",
+    "ghost.css": "fdb805582c9eded3de1de05c84524e515cdd569af26511d6ffdf25d60ee7fc6d",
+    "ghost.js": "f56c4f934cae5179ddc7b336ebc86f9eda979338cd1b02185b50cf317e25784c",
     "history-retention.mjs": "a42e9416ebbe4757818918c6098ed6594f0005344ce958589f07602a32f8a91d",
     "host-exposure.mjs": "4d39d830d300d4eee56f8267a5de83df3f125056d5a584f298fe56fdc26cf328",
     "host-targets.mjs": "7a1171d6e8c83765d5831acc598d3ca677a512c79038dc465706d0993ec88bb2",
     "idc.mjs": "07b194f5163438775f913972be9a89056f4a88dd5daee7844cc9122be85a45fc",
-    "index.html": "8f44aa30f95543dc3e0a65a8d8ae22b6d3305f281d3c52e50d97b06beb69c18e",
+    "index.html": "f5fc13924fab7be0a073d5e3f0639186d6e6c8582e8c305865a2b417b32da0bb",
     "integrated-dialogue.mjs": "b1b686c3ce3ba2d58567013166630741408ac6b9749c39b56cbb61a225bff542",
     "intervention-audit.mjs": "30fb808bd1fe840983206587e1b7768d27f1840f8bf414f1169bf5be4b19a13f",
     "longitudinal.mjs": "ff85420e6b42aa3f4474e5c233c8aa710852e4d3483e630fbd2b9701730b8ded",
@@ -84,7 +90,7 @@
     "statistics-view.mjs": "21a3b00783eefbbd0504fd4b2bc83e9a1e1953297df5750757fd22deb4ecf610",
     "statistics.mjs": "9823c9bd2e71594869e5628693a749646b221223a7a20ce76ed4ea03c425b0ed",
     "storage-vault.mjs": "669958e13fdb7f7e3b8abdae62978196018ae62c757d7342ab0f0c273ffe462e",
-    "sw.js": "e1b6dc5307ecd29eff725813bc004aff6f9afcbdb11ab14c87214da4a3d56ff9",
+    "sw.js": "123abc4cbbd01031ff119993d2862c6b1728a3859c3606bd0018febc9d9080f3",
     "tactical-learning.mjs": "3a1af164caf7a0bb233c73e215e55e10a44dd67cbb877e3f26e6517a6d08fbad",
     "target-checks.mjs": "2d78c926fbc874351b997334e8076c05bfa64f4d9168795fcbb364b421328bcb",
     "target-statistics.mjs": "9539774ec96b04cbbe6e8337b7fcedd4744369a25bdbb93f44306722bbc6263a",
@@ -95,5 +101,5 @@
     "visit-statistics.mjs": "ee763d5f3e65f7c3572217b21a3aea5d50bf1411df05dbce92d859d9af4068e7",
     "weekly-statistics.mjs": "5f7174922c106290bf2d7b42625e9ea69a821996379df850960353a3a4f8700f"
   },
-  "version": "2.0.0-dev61"
+  "version": "2.0.0-dev62"
 }

@@ -102,6 +102,9 @@ def run_pinned59_upgrade_audit(browser):
 def run_pinned61_upgrade_audit(browser):
     run_pinned_upgrade(browser, 'dev60', 'f44b17c74066141b6d7f4df25a5d0aac48174589')
 
+def run_pinned62_upgrade_audit(browser):
+    run_pinned_upgrade(browser, 'dev61', '3b1ff67096472ae86d4bb965116708d188f3c0cc')
+
 def run_pinned_upgrade(browser, source_version, source_commit):
     import os, re, socket
     version=re.search(r"IDC:assets:2\.0\.0-(dev\d+)",(SITE/'sw.js').read_text()).group(1)
@@ -140,9 +143,17 @@ def run_pinned_upgrade(browser, source_version, source_commit):
         page.wait_for_function('navigator.serviceWorker.controller!==null')
         assert source_version in page.title()
         page.evaluate("""()=>{$('quickStartAverage').value='q60';startQuickFromAverage();data.__sol51Upgrade='keep';localStorage.setItem('dartsCoachV4','SOL51-LEGACY');quickChoice='Shanghai Combo';$('quickDuration').value='300';startQuickPlay();playExercise();shanghaiDart(true)}""")
-        if source_version in ('dev56','dev57','dev58','dev60'):
+        if source_version in ('dev56','dev57','dev58','dev60','dev61'):
             page.evaluate("finishSession(false);finishView();show('settings')")
-            if source_version=='dev60':
+            if source_version=='dev61':
+                page.evaluate("""()=>{
+                  quickChoice='Scoring Challenge';$('quickDuration').value='300';
+                  startQuickPlay();playExercise();
+                  for(let i=0;i<10;i++){padSet('60');recordScore()}
+                  finishSession(false);finishView();show('settings')
+                }""")
+                assert page.evaluate("data.games.some(g=>g.name==='Scoring Challenge' && g.visits===10)")
+            if source_version in ('dev60','dev61'):
                 page.evaluate("""()=>{
                   show('technique');$('matchPractice').open=true;
                 }""")
@@ -157,7 +168,7 @@ def run_pinned_upgrade(browser, source_version, source_commit):
                 tap('S20')
                 assert page.evaluate("data.idcCoachMemory.matchBook.draft.pending.length===1")
                 page.evaluate("show('settings')")
-            player="()=>JSON.stringify([data.__sol51Upgrade,data.games,data.sessions,data.skills,data.assessment,data.days,data.idcCoachMemory])"
+            player="()=>JSON.stringify([data.__sol51Upgrade,data.games,data.sessions,data.skills,data.assessment,data.days,data.throwingHand,data.idcCoachMemory])"
             before=page.evaluate(player)
             state['candidate']=True
             page.locator('#idcCheckUpdate').click()
@@ -168,7 +179,23 @@ def run_pinned_upgrade(browser, source_version, source_commit):
             state['disconnect']=True
             page.reload();ready(page)
             assert before==page.evaluate(player) and version in page.title()
-            if source_version=='dev60':
+            if source_version=='dev61':
+                assert page.locator('#ghHero').is_visible()
+                assert page.locator('#ghGraph b').inner_text()=='60.0'
+                assert page.evaluate("localStorage.getItem('dartsCoachV4')==='SOL51-LEGACY'")
+                assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--mint').trim().length>0")
+                assert page.evaluate("""async()=>{const img=new Image();img.src='./ghost-hero.webp';
+                  await img.decode();return img.naturalWidth>0}""")
+                page.locator('#ghRange').click()
+                assert page.locator('#ghRange').inner_text()=='30 days'
+                page.locator('#ghShortcuts .gh-link').click()
+                page.locator('#ghSearch').fill('Scoring Challenge')
+                assert page.locator('#quickGames .gh-game').count()==1
+                page.locator('#quickGames .gh-pin').click()
+                page.locator('#navHome').click()
+                assert 'Scoring Challenge' not in page.locator('#ghFaves').inner_text()
+                assert before==page.evaluate(player)
+            if source_version in ('dev60','dev61'):
                 page.locator('#navTechnique').click()
                 page.locator('#matchPractice summary').click()
                 box.get_by_role('heading',name='481 left',exact=True).wait_for(state='visible')
