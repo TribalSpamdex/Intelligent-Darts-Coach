@@ -115,6 +115,14 @@ function ghRenderForm(){
  box.innerHTML='<button id="ghGraph" aria-label="View scoring rounds"><div class="gh-numbers"><b>'+avg.toFixed(1)+'</b>'+change+'</div><span>3-dart average</span>'+graph+'<div class="gh-line"><small>'+fmtDay(points[0].t)+'</small><small>'+(points.length>1?fmtDay(points.at(-1).t):'1 day')+'</small></div></button>';
  $('ghGraph').onclick=()=>ghSheet('Scoring form','<p>Scoring Challenge · '+rounds.length+(rounds.length===1?' completed round':' completed rounds')+' · '+rounds.length*30+' darts</p><p>Each point is a day of practice. Your three-dart average was <strong>'+avg.toFixed(1)+'</strong>'+(prev.length?' over the last '+ghRange+' days and '+average(prev).toFixed(1)+' over the previous '+ghRange+' days.':'.')+'</p>'+[...byDay.values()].reverse().map(rs=>'<div class="gh-drill"><strong>'+fmtDay(rs[0].t)+'</strong><small>'+rs.length*10+' visits</small><b>'+average(rs).toFixed(1)+'</b></div>').join('')+'<button class="primary" onclick="$(\'ghSheet\').close();show(\'progress\')">View progress</button>');
 }
+function ghTogglePeriod(){
+ const lifetime=$('homeHighlights').hidden;
+ $('ghDays').hidden=lifetime;
+ $('ghSummary').hidden=lifetime;
+ $('homeHighlights').hidden=!lifetime;
+ $('ghPeriod').querySelector('span').textContent=lifetime?'All time':'This week';
+ $('ghPeriod').setAttribute('aria-label',lifetime?'All time. Show this week':'This week. Show all time');
+}
 function ghRenderWeek(){
  const back=(new Date().getDay()+6)%7,rows=ghRecent().filter(s=>s.date>=dateKey(gDay(-back)));
  const ds=Array.from({length:7},(_,i)=>gDay(i-back));

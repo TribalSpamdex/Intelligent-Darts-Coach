@@ -169,10 +169,18 @@ def run_player_progress_audit(browser):
         home=page.evaluate("""()=>{
           const row={id:'home-audit',start:Date.now()-60000,date:dateKey(),minutes:1,quick:true,completed:true};
           data.sessions=[row,clone(row),{...clone(row),id:'future',start:Date.now()+DAY_MS,date:dateKey(Date.now()+DAY_MS)}];
-          show('home');return document.getElementById('homeHighlights').innerText;
+          show('home');
+          return [...document.querySelectorAll('#ghSummary strong')].map(el=>el.innerText);
         }""")
+        assert page.locator('#ghSummary').is_visible() and home[:2]==['1','1 min'],home
+        page.locator('#ghPeriod').click()
+        assert page.locator('#homeHighlights').is_visible() and page.locator('#ghSummary').is_hidden()
+        home=page.locator('#homeHighlights').inner_text()
+        assert page.locator('#homeHighlights strong').all_inner_texts()[:2]==['1','1'],home
         assert home.count('1\n')>=2,home
         assert '3\nSessions' not in home,home
+        page.locator('#ghPeriod').click()
+        assert page.locator('#ghSummary').is_visible() and page.locator('#homeHighlights').is_hidden()
         print('Independent rendered Home totals: '+json.dumps(home))
         print('Independent rendered record presentation: '+json.dumps(records))
         print('Independent rendered player-progress audit: '+json.dumps(checks))

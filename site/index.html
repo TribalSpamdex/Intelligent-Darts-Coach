@@ -865,9 +865,10 @@ html[data-appearance=light] body nav[aria-label="Main navigation"]:not(#dc590a):
      <div id="ghFaves"></div>
     </div>
     <article id="ghWeek" class="gh-plate">
-      <div class="gh-line"><h3>This week</h3><button class="gh-link" onclick="show('progress')">Progress</button></div>
+      <div class="gh-line"><h3><button id="ghPeriod" type="button" onclick="ghTogglePeriod()" aria-controls="ghDays ghSummary homeHighlights" aria-label="This week. Show all time"><span>This week</span><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg></button></h3><button class="gh-link" onclick="show('progress')">Progress</button></div>
       <div id="ghDays"></div>
       <div id="ghSummary"></div>
+      <div id="homeHighlights" hidden></div>
     </article>
     <div id="ghTools" class="gh-plate">
       <button data-ico="score" onclick="ghMatch()"><span>Match night</span></button>
@@ -875,7 +876,7 @@ html[data-appearance=light] body nav[aria-label="Main navigation"]:not(#dc590a):
       <button data-ico="chat" onclick="ghAsk()"><span>Ask Coach</span></button>
     </div>
   </div>
-  <div hidden><div id="homeHighlights"></div><div id="homeWeekBars"></div><div id="homeDays"></div><span id="blockStatus"></span><div id="blockBar"></div><span id="blockInfo"></span><div id="homeAction"></div><div id="homeDuration"></div><p id="homeMessage"></p></div>
+  <div hidden><div id="homeWeekBars"></div><div id="homeDays"></div><span id="blockStatus"></span><div id="blockBar"></div><span id="blockInfo"></span><div id="homeAction"></div><div id="homeDuration"></div><p id="homeMessage"></p></div>
 </section>
 <dialog id="ghSheet" class="gh-sheet" aria-labelledby="ghTitle" onclick="if(event.target===this)this.close()"><div id="ghSheetContent"></div></dialog>
 <dialog id="casualLeave"><p>End this casual game?</p><div class="row"><button onclick="this.closest('dialog').close()">Keep playing</button><button onclick="casualGames.clear();this.closest('dialog').close()">End game</button></div></dialog>
