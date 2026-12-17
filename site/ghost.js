@@ -1,5 +1,14 @@
 /* IDC Ghost. All score entry, scheduling, recovery and coaching still run through Dev61. */
 const glyphs={
+ trend:'M3 18l6-7 4 3 8-10M15 4h6v6',
+ pulse:'M2 12h5l3-8 4 16 3-8h5',
+ share:'M5 10H3v11h18V10h-2M12 16V3m-4 4 4-4 4 4',
+ book:'M12 5Q8 2 2 4v15q6-2 10 1 4-3 10-1V4q-6-2-10 1v15',
+ refresh:'M20 10a8 8 0 0 0-14-4L3 9m0-5v5h5M4 14a8 8 0 0 0 14 4l3-3m0 5v-5h-5',
+ save:'M4 15v5h16v-5M12 3v12m-4-4 4 4 4-4',
+ restore:'M4 15v5h16v-5M12 15V3m-4 4 4-4 4 4',
+ archive:'M3 4h18v4H3zM5 8v12h14V8m-9 4h4',
+ trash:'M4 6h16m-14 0 1 15h10l1-15M9 6V3h6v3m-5 4v7m4-7v7',
  home:'M3 10 12 3l9 7v10H15v-7H9v7H3Z',
  clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2',
  train:'M19.7 10A8 8 0 1 1 14 4.3M15 12a3 3 0 1 1-3-3M12 12l6-6m0 0 3-.5-3.5 3.6-2.6.1.2-2.6L18.5 3z',
@@ -77,14 +86,28 @@ function ghDetails(){
  const html=plan.map((p,i)=>'<div class="gh-drill"><span>'+String(i+1).padStart(2,'0')+'</span><strong>'+esc(p.name)+'</strong><small>'+(p.mode==='benchmark'?'60 darts':p.name==='Warm-up'?ghMin(p.seconds/60):p.application?'Match play':p.name==='Review'?'Review':'Drill')+'</small></div>').join('');
  ghSheet('Session preview','<p>Coach sets the final drills when you start and adjusts the timings after warm-up.</p>'+html+'<button class="primary" onclick="$(\'ghSheet\').close();ghStart()">'+g.act+'</button><button class="gh-secondary" onclick="$(\'ghSheet\').close();ghShort()">Choose a shorter practice</button>');
 }
+// One interactive week, shared between the phone header and the wide summary.
+const ghPhone=matchMedia('(max-width:665px)');
+function ghPlaceCalendar(){
+ const days=$('ghDays');
+ if(ghPhone.matches)document.querySelector('.gh-intro').after(days);
+ else $('ghSummary').before(days);
+ days.hidden=!ghPhone.matches&&$('ghSummary').hidden;
+}
+ghPhone.addEventListener('change',ghPlaceCalendar);
+ghPlaceCalendar();
+function ghSessionText(g){
+ const fact=g.s?'Drill '+(g.s.index+1)+' of '+g.s.plan.length:g.extra?'Extra practice':'Coached';
+ return g.needs?'Assessment or Quick Start':ico('clock')+(g.s?fmt(sessionRemaining())+' left':'60 min')+'<i></i>'+ico('dart')+fact;
+}
 function ghostHome(){
  const g=ghSituation(),hour=new Date().getHours();
  $('ghDate').textContent=dQuarter(new Date(),{weekday:'long',day:'numeric',month:'long'});
  $('ghHello').textContent='Good '+(hour<12?'morning':hour<17?'afternoon':'evening')+(ghName()?', '+ghName():'');
  $('ghMode').textContent=g.mode;
- $('homeHeading').innerHTML=g.s||g.needs?esc(g.name):esc(g.name)+'<br>training';
+ $('homeHeading').textContent=g.name;
  $('homeHeading').classList.toggle('gh-long',!!g.s||g.needs);
- $('ghDetails').innerHTML=g.needs?'Assessment or Quick Start':ico('clock')+(g.s?fmt(sessionRemaining())+' left':'60 min')+'<i></i>'+ico('dart')+(g.s?'Drill '+(g.s.index+1)+' of '+g.s.plan.length:g.extra?'Extra practice':'Coached');
+ $('ghDetails').innerHTML=ghSessionText(g);
  $('ghActions').innerHTML='<button class="gh-start" onclick="ghStart()">'+ico('play')+g.act+'</button>'+(!g.s&&!g.needs?'<button class="gh-plan" aria-label="Session plan" onclick="ghDetails()">'+ico('plan')+'<span>Plan</span></button>':'');
  ghRenderForm();ghRenderWeek();ghRenderFavs();
 }
@@ -100,7 +123,9 @@ function ghRenderForm(){
  const rounds=all.filter(q=>dateKey(q.t)>=cutoff),prev=all.filter(q=>dateKey(q.t)<cutoff&&dateKey(q.t)>=before);
  const average=a=>a.reduce((n,v)=>n+v.v,0)/a.length;
  const box=$('ghChart');
- if(!rounds.length){box.innerHTML='<p>Finish ten visits in Scoring Challenge to see your three-dart average here.</p><button class="gh-link" onclick="ghLaunch(QUICK_GAMES.indexOf(&quot;Scoring Challenge&quot;))">Scoring Challenge</button>';return}
+ if(!rounds.length){
+  box.innerHTML='<p>Complete 10 visits in Scoring Challenge to see your three-dart average.</p><button class="gh-link" onclick="ghLaunch(QUICK_GAMES.indexOf(&quot;Scoring Challenge&quot;))">'+ico('play')+'Scoring Challenge</button>';return
+ }
  const avg=average(rounds),delta=prev.length?avg-average(prev):null;
  let byDay=new Map();for(const r of rounds){let k=dateKey(r.t);if(!byDay.has(k))byDay.set(k,[]);byDay.get(k).push(r)}
  let points=[...byDay.values()].map(rs=>({v:average(rs),t:rs[0].t})),values=points.map(p=>p.v);
@@ -117,7 +142,7 @@ function ghRenderForm(){
 }
 function ghTogglePeriod(){
  const lifetime=$('homeHighlights').hidden;
- $('ghDays').hidden=lifetime;
+ $('ghDays').hidden=lifetime&&!ghPhone.matches;
  $('ghSummary').hidden=lifetime;
  $('homeHighlights').hidden=!lifetime;
  $('ghPeriod').querySelector('span').textContent=lifetime?'All time':'This week';
@@ -128,14 +153,16 @@ function ghRenderWeek(){
  const ds=Array.from({length:7},(_,i)=>gDay(i-back));
  $('ghDays').innerHTML=ds.map((t,i)=>{
   const has=rows.some(s=>s.date===dateKey(t)&&s.completed);
-  return '<button class="'+(has?'gh-trained ':'')+(i===back?'gh-today':'')+'" aria-label="'+dQuarter(t,{weekday:'long',day:'numeric'})+(has?', practised':'')+'"><span>'+'MTWTFSS'[i]+'</span><b>'+(has?ico('done'):t.getDate())+'</b></button>'
+  const due=data.days.includes(t.getDay());
+  const state=has?'practised':due?'training day':'rest day';
+  return '<button class="'+(has?'gh-trained ':due?'gh-due ':'')+(i===back?'gh-today':'')+'" '+(i===back?'aria-current="date" ':'')+'aria-label="'+dQuarter(t,{weekday:'long',day:'numeric',month:'long'})+', '+state+'"><span>'+dQuarter(t,{weekday:'short'}).slice(0,3)+'</span><b>'+t.getDate()+'</b><i>'+(has?ico('done'):'')+'</i></button>';
  }).join('');
  [...$('ghDays').children].forEach((b,i)=>b.onclick=()=>{
    const t=ds[i],list=rows.filter(s=>s.date===dateKey(t));
-   ghSheet(dQuarter(t,{weekday:'long',day:'numeric',month:'short'}),'<p>'+(data.days.includes(t.getDay())?'Scheduled training day':'Planned rest day')+'</p>'+(list.length?list.map(s=>'<div class="gh-drill"><strong>'+esc(s.quick?s.quickGame||'Quick Play':s.extra?'Extra practice':'Training')+'</strong><small>'+(s.completed?'Complete':'Ended early')+'</small><b>'+ghMin(s.minutes||0)+'</b></div>').join(''):i<=back?'<p>No practice recorded.</p>':'')+'<button class="gh-secondary" onclick="$(\'ghSheet\').close();show(\'settings\');$(\'days\').scrollIntoView({block:\'center\'})">Training days</button>')
+   ghSheet(dQuarter(t,{weekday:'long',day:'numeric',month:'short'}),'<p>'+(data.days.includes(t.getDay())?'Scheduled training day':'Planned rest day')+'</p>'+(list.length?list.map(s=>'<div class="gh-drill"><strong>'+esc(s.quick?s.quickGame||'Quick Play':s.extra?'Extra practice':'Training')+'</strong><small>'+(s.completed?'Complete':'Ended early')+'</small><b>'+ghMin(s.minutes||0)+'</b></div>').join(''):i<=back?'<p>No practice recorded.</p>':'')+'<button class="gh-secondary" onclick="$(\'ghSheet\').close();show(\'settings\');$(\'ghSchedule\').open=true;$(\'ghSchedule\').scrollIntoView({block:\'center\'})">Training days</button>')
  });
  const completed=rows.filter(s=>s.completed).length,minutes=rows.reduce((n,x)=>n+Number(x.minutes||0),0),max=dcRecordHistory(data.games).rows.filter(g=>dateKey(gameTime(g))>=dateKey(ds[0])).reduce((v,g)=>v+num(g.oneEighties),0);
- $('ghSummary').innerHTML=[[completed,'Sessions'],[ghMin(minutes),'Practice'],[max,'180s']].map(([n,label])=>'<div><strong>'+n+'</strong><small>'+label+'</small></div>').join('');
+ $('ghSummary').innerHTML=[[completed,'Sessions','train'],[ghMin(minutes),'Practice','clock'],[max,'180s','dart']].map(([n,label,icon])=>'<div><small>'+ico(icon)+label+'</small><strong>'+n+'</strong></div>').join('');
 }
 function ghLaunch(i){if(session()||assessmentDue()){show('train');return}chooseQuick(QUICK_GAMES[i])}
 function ghRenderFavs(){
@@ -188,18 +215,26 @@ function ghShort(){show('train');if(!session()&&!assessmentDue()){$('shortCoach'
 /* Keep detailed evidence, coaching and support available while prioritising the
    controls people use mid-practice. */
 $('ghAskBox').append(document.querySelector('label[for=idcQuestion]'),$('idcQuestion'),$('idcAsk'),$('idcAnswer'));
-$('idcAsk').textContent='Ask Coach';
 $('idcQuestion').addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();$('idcAsk').click()}});
 $('idcCoach').insertBefore($('idcReport'),$('matchPractice'));
 $('idcExample').classList.add('secondary');
-$('matchPractice').querySelector('summary').textContent='Record a leg or practise a finish';
+$('ghAskBox').querySelector('label').innerHTML=ico('chat')+'Ask Coach';
+$('idcAsk').textContent='Ask';
+$('idcAsk').setAttribute('aria-label','Ask Coach');
+const ghCoachMenu=document.createElement('div');
+ghCoachMenu.className='gh-plate gh-coach-menu';
+const ghTopics=[...$('idcCoach').querySelectorAll(':scope > details:not(#matchPractice)')];
+if(ghTopics.length){
+ ghTopics[0].before(ghCoachMenu);
+ ghCoachMenu.append(...ghTopics);
+}
 $('idcReview').textContent='My performance';
 $('idcExample').textContent='Example review';
 
 $('ghTrain').innerHTML='<h2>Train</h2>';
 const planBox=document.createElement('div');
 planBox.id='ghBlock';planBox.className='card';
-planBox.innerHTML='<h2>Training block</h2><div class="progress"></div>';
+planBox.innerHTML='<h2>'+ico('calendar')+'Training block</h2><div class="progress"></div>';
 planBox.insertBefore($('blockStatus'),planBox.lastElementChild);
 planBox.querySelector('.progress').append($('blockBar'));planBox.append($('blockInfo'));
 $('trainIdle').append(planBox);
@@ -208,8 +243,8 @@ function ghTrainingView(){
  $('ghTrain').hidden=!visible;
  $('coach61Briefing').hidden=!visible;
  if(!visible)return;coach61Briefing();
- $('ghTraining').innerHTML='<div class="gh-kicker"><i class="slashes"></i>'+g.mode+'</div><h2>'+esc(g.name)+' training</h2><p>'+ico('clock')+'60 min · Coached</p><button class="gh-link" onclick="ghDetails()">Preview session</button>';
- $('ghBegin').textContent=g.act;
+ $('ghFocus').innerHTML='<div class="gh-kicker"><i class="slashes"></i>'+g.mode+'</div><h2>'+esc(g.name)+'</h2><p>'+ghSessionText(g)+'</p>';
+ $('ghBegin').querySelector('span').textContent=g.act;
 }
 function ghProgress(){
  const groups=['Overview','Skills','Reports','History'];

@@ -105,6 +105,9 @@ def run_pinned61_upgrade_audit(browser):
 def run_pinned62_upgrade_audit(browser):
     run_pinned_upgrade(browser, 'dev61', '3b1ff67096472ae86d4bb965116708d188f3c0cc')
 
+def run_pinned63_upgrade_audit(browser):
+    run_pinned_upgrade(browser, 'dev62', '84e183ca7f58ceeaff9f41bbfcca1036581b1510')
+
 def run_pinned_upgrade(browser, source_version, source_commit):
     import os, re, socket
     version=re.search(r"IDC:assets:2\.0\.0-(dev\d+)",(SITE/'sw.js').read_text()).group(1)
@@ -133,7 +136,8 @@ def run_pinned_upgrade(browser, source_version, source_commit):
             else:
                 self.path=self.path[len('/site'):]
                 return super().do_GET()
-            self.send_response(200);self.send_header('Content-Type','text/html' if path.endswith('.html') or path=='/' else 'text/javascript');self.send_header('Cache-Control','no-store');self.send_header('Content-Length',str(len(payload)));self.end_headers();self.wfile.write(payload)
+            mime='text/html' if path.endswith('.html') or path=='/' else self.guess_type(path) if path.endswith(('.webp','.css','.json')) else 'text/javascript'
+            self.send_response(200);self.send_header('Content-Type',mime);self.send_header('Cache-Control','no-store');self.send_header('Content-Length',str(len(payload)));self.end_headers();self.wfile.write(payload)
     server=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=str(SITE)))
     thread=Thread(target=server.serve_forever,daemon=True);thread.start()
     ctx=browser.new_context(viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
@@ -143,9 +147,9 @@ def run_pinned_upgrade(browser, source_version, source_commit):
         page.wait_for_function('navigator.serviceWorker.controller!==null')
         assert source_version in page.title()
         page.evaluate("""()=>{$('quickStartAverage').value='q60';startQuickFromAverage();data.__sol51Upgrade='keep';localStorage.setItem('dartsCoachV4','SOL51-LEGACY');quickChoice='Shanghai Combo';$('quickDuration').value='300';startQuickPlay();playExercise();shanghaiDart(true)}""")
-        if source_version in ('dev56','dev57','dev58','dev60','dev61'):
+        if source_version in ('dev56','dev57','dev58','dev60','dev61','dev62'):
             page.evaluate("finishSession(false);finishView();show('settings')")
-            if source_version=='dev61':
+            if source_version in ('dev61','dev62'):
                 page.evaluate("""()=>{
                   quickChoice='Scoring Challenge';$('quickDuration').value='300';
                   startQuickPlay();playExercise();
@@ -153,7 +157,7 @@ def run_pinned_upgrade(browser, source_version, source_commit):
                   finishSession(false);finishView();show('settings')
                 }""")
                 assert page.evaluate("data.games.some(g=>g.name==='Scoring Challenge' && g.visits===10)")
-            if source_version in ('dev60','dev61'):
+            if source_version in ('dev60','dev61','dev62'):
                 page.evaluate("""()=>{
                   show('technique');$('matchPractice').open=true;
                 }""")
@@ -169,6 +173,8 @@ def run_pinned_upgrade(browser, source_version, source_commit):
                 assert page.evaluate("data.idcCoachMemory.matchBook.draft.pending.length===1")
                 page.evaluate("show('settings')")
             player="()=>JSON.stringify([data.__sol51Upgrade,data.games,data.sessions,data.skills,data.assessment,data.days,data.throwingHand,data.idcCoachMemory])"
+            if source_version=='dev62':
+                page.evaluate("localStorage.setItem('IDC:greeting:v1','Alex');localStorage.setItem('IDC:quick-pins:v1',JSON.stringify(['Scoring Challenge','Bull Accuracy']))")
             before=page.evaluate(player)
             state['candidate']=True
             page.locator('#idcCheckUpdate').click()
@@ -181,8 +187,18 @@ def run_pinned_upgrade(browser, source_version, source_commit):
             state['disconnect']=True
             page.reload();ready(page)
             assert before==page.evaluate(player) and version in page.title()
-            if source_version=='dev61':
+            if source_version in ('dev61','dev62'):
                 assert page.locator('#ghHero').is_visible()
+                if source_version=='dev62':
+                    assert 'Alex' in page.locator('#ghHello').inner_text()
+                    assert page.locator('#ghFaves button:not(.gh-add)').count()==2
+                    assert page.locator('#home > #ghDays button').count()==7
+                    page.locator('#ghDays .gh-today').click()
+                    page.locator('#ghSheet').get_by_role('button',name='Training days').click()
+                    assert page.locator('#days input').first.is_visible()
+                    page.locator('#ghBackup > summary').click()
+                    assert page.locator('#autoBackupStatus').is_visible()
+                    page.locator('#navHome').click()
                 assert page.locator('#ghGraph b').inner_text()=='60.0'
                 assert page.evaluate("localStorage.getItem('dartsCoachV4')==='SOL51-LEGACY'")
                 assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--mint').trim().length>0")
@@ -197,7 +213,7 @@ def run_pinned_upgrade(browser, source_version, source_commit):
                 page.locator('#navHome').click()
                 assert 'Scoring Challenge' not in page.locator('#ghFaves').inner_text()
                 assert before==page.evaluate(player)
-            if source_version in ('dev60','dev61'):
+            if source_version in ('dev60','dev61','dev62'):
                 page.locator('#navTechnique').click()
                 page.locator('#matchPractice summary').click()
                 box.get_by_role('heading',name='481 left',exact=True).wait_for(state='visible')

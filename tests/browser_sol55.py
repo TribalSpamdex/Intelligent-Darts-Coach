@@ -14,6 +14,7 @@ def run_sol55_audit(browser):
           save(false);window.IDCPrecision.invalidate();show('settings');}''')
         ym=page.evaluate('data.games[0].day.slice(0,7)');before=page.evaluate('ym=>reportSnapshot(ym)',ym)
         assert page.locator('#idcRetentionApply').is_disabled()
+        page.locator('#ghRetention > summary').click()
         def verify_file():
             page.locator('#idcRetentionPreview').click();assert '12 rounds to summarise' in page.locator('#idcRetentionStatus').inner_text(),page.locator('#idcRetentionStatus').inner_text()
             with page.expect_download() as event:page.locator('#idcRetentionExport').click()
@@ -31,6 +32,8 @@ def run_sol55_audit(browser):
         assert page.evaluate('ym=>reportSnapshot(ym)',ym)==before
         page.evaluate("show('records')");assert '12' in page.locator('#recordOverview').inner_text();page.evaluate("show('progress')");assert '12 historical rounds' in page.locator('#idcHistoricalMemory').inner_text()
         page.reload();ready(page);assert page.evaluate("data.games.length===1 && data.idcHistoryRetention.months[0].counts.games===12")
-        page.evaluate("show('settings')");page.locator('#idcRetentionPreview').click();assert page.locator('#idcRetentionApply').is_disabled()
+        page.evaluate("show('settings')")
+        page.locator('#ghRetention > summary').click()
+        page.locator('#idcRetentionPreview').click();assert page.locator('#idcRetentionApply').is_disabled()
         print('DEV55 rendered retention: exact backup, wrong backup, stale profile, quota failure, successful compaction, monthly report, records and reload passed')
     finally:ctx.close()
