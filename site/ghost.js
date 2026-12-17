@@ -187,7 +187,7 @@ $('idcExample').classList.add('secondary');
 $('matchPractice').querySelector('summary').textContent='Record a leg or practise a finish';
 $('idcReview').textContent='My performance';
 $('idcExample').textContent='Example review';
-$('trainIdle').after(Object.assign(document.createElement('div'),{id:'coach61Briefing',className:'card hidden'}));
+
 $('ghTrain').innerHTML='<h2>Train</h2>';
 const planBox=document.createElement('div');
 planBox.id='ghBlock';planBox.className='card';
