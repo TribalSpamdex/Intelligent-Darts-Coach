@@ -719,3 +719,316 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  #ghWeek .homeKpi strong{display:block!important;color:var(--text)!important;font-size:21px!important;letter-spacing:-.05em;line-height:1.2!important}
  #ghWeek .homeKpi small{display:block!important;color:var(--muted)!important;font:400 13px/1.3 var(--ghosttype)!important;margin-top:4px!important;white-space:normal!important;text-transform:none!important}
 }
+/* Shared black glass. Keep the blur on outer panels only. */
+#ghost {
+ color-scheme:dark;
+ --bg:#08090b; --panel:#101214; --panel2:#191b1e; --line:#ffffff1d;
+ --muted:#aeb1b9; --text:#fafafb; --mint:#21d99a; --glow:#0ac88d;
+ --emerald:linear-gradient(112deg,#08c88b,#00a774);
+ --glass:radial-gradient(ellipse 95% 76px at 9% 0%,#e1e5f010,transparent 76%),
+   linear-gradient(125deg,#dce4f007,transparent 34%),
+   linear-gradient(160deg,#101115eb,#08090bee 70%,#101114eb);
+ --surface:var(--glass); --hair:1px solid #ffffff1f;
+ --shade:inset 0 1px 0 #ffffff0c,inset 0 -1px 0 #0006,0 6px 18px #0004;
+ --metal:linear-gradient(145deg,#25272bdf,#15171bf5);
+ --frost:blur(10px); --nav-frost:blur(26px) saturate(150%);
+}
+@media(prefers-reduced-transparency:reduce){
+ #ghost{--glass:#101114;--metal:#191b20;--frost:none;--nav-frost:none}
+}
+@layer greset {
+ #ghost body{background:var(--bg)!important;-webkit-font-smoothing:antialiased}
+ #ghost :is(.card,.gh-plate,.gh-game,dialog,.quickGameModal,.checkoutPickerCard,#sessionFooter,#exercisePanel){
+   border-top-color:#ffffff38!important;box-shadow:var(--shade)!important
+ }
+ #ghost :is(dialog,.quickGameModal,#sessionFooter,#exercisePanel,#trainSession>.card:first-child){
+   background:var(--surface)!important
+ }
+ #ghost :is(body>section>.card,.gh-plate,#assessmentStandard>.card,.onboardingCard):not(#idcCoach,#trainIdle,.gh-library,#ghHero,#ghTraining){
+   -webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost)
+ }
+ #ghost :is(.card,.gh-plate) .card{backdrop-filter:none;-webkit-backdrop-filter:none}
+ #ghost #ghTools,#ghost #home #ghWeek{min-width:0}
+ #ghost #ghSummary strong{overflow-wrap:anywhere;max-width:100%}
+ #ghost #ghDays button:focus-visible{outline-offset:-2px}
+ #ghost #idcWalkthrough h2{letter-spacing:-.04em!important}
+ #ghost #idcWalkthrough p{font-size:16px;color:#d2d4dd}
+ #ghost #idcWalkthrough .idcGuideCount{color:var(--mint)!important}
+ #ghost #settings #ghHand .row button[aria-pressed=true]{border:1px solid transparent!important;border-radius:14px!important}
+ #ghost #settings #ghHand .row button{font-size:14px!important;margin-bottom:0!important}
+ #ghost #settings .gh-pref-body .primary{width:100%}
+ #ghost #settings #ghSchedule #days label{border-radius:12px!important}
+ #ghost .gh-page button.gh-secondary:focus-visible{outline-offset:-1px}
+ #ghost #ghTools button span{overflow-wrap:anywhere}
+ #ghost .gh-plate .gh-link{border-radius:8px!important}
+ #ghost :is(button.secondary:not(:disabled),.gh-plan,.gh-sheet .gh-secondary,#sessionFooter button,#undoButton,.gh-filter label){
+   background:var(--metal)!important;color:#f4f5f6!important;box-shadow:inset 0 1px #ffffff07!important;border:1px solid #ffffff1a!important
+ }
+ #ghost :is(#home .gh-start,button.primary:not(:disabled),#idcAsk,#exerciseIntro>button:not(#ghReturn),#nextExerciseButton,#gameControls.hasPad>button:not(.secondary):not(:disabled),#shortPlan>button:not(:disabled),#idcWalkthroughNext){
+   background:var(--emerald)!important;color:#001b13!important;box-shadow:inset 0 1px 0 #ffffff45,0 5px 17px #00a76b19!important;
+   text-shadow:none!important;border:0!important;border-radius:15px!important
+ }
+ #ghost :is(.gh-page h2,#home #ghHello){letter-spacing:-.055em!important}
+ #ghost .gh-page{margin:0 0 14px;min-height:44px}
+ #ghost .gh-page h2{font-size:clamp(28px,4vw,36px)!important}
+ #ghost :is(#settings,#quick,#technique) .gh-page button.gh-secondary,#ghost #settings button.gh-share{
+  color:var(--mint)!important;border:0!important;box-shadow:none!important;background:none!important;padding:6px 0 6px 6px!important;
+  display:inline-flex;align-items:center;gap:7px;font-size:14px!important;min-height:44px!important
+ }
+ #ghost body:not(.trainingActive)>header{
+  border:0!important;background:#08090be8!important;-webkit-backdrop-filter:var(--nav-frost)!important;backdrop-filter:var(--nav-frost)!important
+ }
+ #ghost .gh-word b{font-size:31px}
+ #ghost .gh-word i{height:18px}
+ #ghost .gh-word span{font-size:10px;letter-spacing:.18em}
+ #ghost .headerActions{gap:2px!important}
+ #ghost body>header .headerActions button{border:none!important;background:none!important;box-shadow:none!important;flex:0 0 41px!important;width:41px!important;height:44px!important}
+ #ghost .headerActions button.selected{color:var(--mint)!important;background:#16dc9d0e!important}
+ #ghost .headerActions .headerLineIcon{width:22px!important;height:22px!important}
+ #ghost .gh-intro.homeWelcome{align-items:center;padding:23px 0 20px!important}
+ #ghost #ghHello::after{content:'.';color:var(--mint)}
+ #ghost #home .gh-profile{min-height:44px!important;background:var(--metal)!important}
+ #ghost #ghHero .gh-picture:after{background:linear-gradient(90deg,#0e1012 0%,#0c0e10 31%,#080a0cd9 40%,transparent 70%),linear-gradient(0deg,#07090bc9,transparent 50%)}
+ #ghost #home #homeHeading,#ghost #ghTraining h2{
+   font:700 clamp(65px,6.6vw,92px)/1 Race!important;letter-spacing:-.018em!important;transform:none!important;
+   margin:10px 0 16px -2px!important;text-transform:uppercase!important;overflow-wrap:break-word;max-width:82%!important;
+   text-shadow:0 1px 15px #0009!important;color:white!important
+ }
+ #ghost #home #homeHeading.gh-long{font-size:clamp(43px,4.7vw,68px)!important;max-width:62%!important}
+ #ghost .gh-kicker{color:#f2f4f5;font-size:12px;letter-spacing:.105em;gap:9px;font-weight:700}
+ #ghost .slashes{box-shadow:none;width:18px;height:3px;border-radius:5px;transform:none;margin:0;background:var(--mint)}
+ #ghost #ghDetails,#ghost #ghFocus p{display:flex;align-items:center;gap:6px;color:#e0e2e4;line-height:1.35;letter-spacing:-.012em;font-size:14px;text-shadow:0 1px 6px #000}
+ #ghFocus p .gh-ico{width:17px;height:17px}
+ #ghFocus p i{margin:0 3px}
+ #ghost #ghActions,.gh-train-actions{margin:30px 0 0;display:flex;gap:10px;flex-wrap:nowrap;max-width:375px}
+ #ghost #home #ghActions button,#ghost #trainIdle .gh-train-actions button{
+  display:flex!important;align-items:center;justify-content:center;gap:9px;min-height:50px!important;margin:0!important;border-radius:15px!important;font-size:16px!important;
+  width:auto!important;padding:0 14px!important;line-height:1.14!important
+ }
+ #ghost #home .gh-start,#ghost #ghBegin{flex:1}
+ #ghost #ghBegin svg{fill:currentColor;width:26px;height:26px;margin:0 -5px 0 -7px}
+ #ghost #home #ghActions .gh-plan,#ghost #trainIdle .gh-train-actions .gh-plan{color:#fff!important;font-size:14px!important;border:var(--hair)!important}
+ #ghost :is(#ghForm>div>h3,h2[data-ico],#ghBlock h2,#ghAskBox label){
+  display:flex;align-items:center;gap:8px;line-height:1.25!important
+ }
+ #ghost :is(h2,h3,label,summary,small)>.gh-ico{color:var(--mint);width:19px;height:19px}
+ #ghost #ghRange{min-height:36px!important;background:none!important;border:0!important;color:var(--mint)!important;padding:0!important;font-weight:700!important;gap:8px}
+ #ghRange:after{content:'';width:6px;height:6px;border-style:solid;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);margin:-4px 4px 0 0}
+ #ghChart:has(>p){justify-content:center;gap:4px;align-items:start}
+ #ghChart p{font-size:15px;line-height:1.45;margin:0;color:#c6c9cf}
+ #ghChart .gh-link{display:flex;align-items:center;gap:4px;min-height:38px!important}
+ #ghChart .gh-link svg{fill:currentColor;margin-left:-5px}
+ #ghost #ghWeek{gap:12px}
+ #ghost #home #ghDays{gap:5px}
+ #ghost #home #ghDays button{border-radius:15px!important;gap:4px;padding:7px 0 5px!important;border:1px solid transparent!important;color:#a5a7b0!important;font-size:12px!important}
+ #ghost #ghDays b{background:none;border:0;width:auto;aspect-ratio:auto;font-size:17px;line-height:1.18;color:#f4f5f7;letter-spacing:-.04em}
+ #ghDays i{display:grid;height:12px;align-items:center}
+ #ghDays i:empty:before{content:'';display:block;width:5px;height:5px;border-radius:50%;background:#383b42}
+ #ghDays .gh-due i:empty:before{background:#96a1a2}
+ #ghDays .gh-trained i svg{width:15px;height:15px;color:var(--mint);stroke-width:3}
+ #ghost #home #ghDays button.gh-today{background:var(--emerald)!important;box-shadow:inset 0 1px #ffffff3b,0 4px 14px #00bb7c18!important;border-color:#ffffff21!important}
+ #ghost #home #ghDays .gh-today :is(span,b,svg){color:#001b13!important}
+ #ghDays .gh-today i:empty:before{background:#002c1e}
+ #ghost #ghSummary{gap:0}
+ #ghSummary div{gap:8px;align-content:start}
+ #ghSummary small{display:flex;align-items:center;gap:6px;letter-spacing:-.02em;color:#d3d5da}
+ #ghost #ghSummary small svg{width:16px;height:16px}
+ #ghSummary strong{font-size:23px;line-height:1.15;font-variant-numeric:tabular-nums}
+ #ghost #ghTools button{min-height:44px!important}
+ #ghost #ghFaves button{border-top-color:#ffffff35!important}
+ @media(max-width:950px){
+  html#ghost{--bar:60px;scroll-padding-bottom:calc(94px + env(safe-area-inset-bottom))}
+  #ghost body>nav{
+    inset:auto 0 calc(10px + env(safe-area-inset-bottom))!important;width:calc(100% - 22px)!important;max-width:600px!important;
+    background:linear-gradient(175deg,#232629eb,#141619ed)!important;-webkit-backdrop-filter:var(--nav-frost)!important;backdrop-filter:var(--nav-frost)!important;
+    border:1px solid #ffffff23!important;border-radius:25px!important;box-shadow:0 9px 30px #0008,inset 0 1px #ffffff0a!important;
+    margin:0 auto!important;padding:6px 5px!important
+  }
+  #ghost body>nav button{min-height:53px!important;border-radius:18px!important;font-size:clamp(10px,2.78vw,12px)!important;letter-spacing:-.025em!important;font-weight:700!important;gap:4px;color:#a9abb4!important}
+  #ghost body>nav button.selected{color:var(--mint)!important;background:#0bd79613!important}
+  #ghost body>nav button.selected svg{filter:drop-shadow(0 0 7px #00c58956);stroke-width:2.15!important}
+  #ghost body>section:not(#home):not(#train),#ghost body:not(.trainingActive)>#train{padding-top:8px!important}
+  #ghost .gh-intro.homeWelcome{padding:7px 0 14px!important}
+  #ghost .headerActions{margin-right:-8px!important}
+  #ghost #ghHero .gh-picture:after{background:linear-gradient(90deg,#0d0e11 0%,#0b0c0fef 21%,#0a0b0d94 44%,transparent 72%),linear-gradient(0deg,#08090bf5,transparent 54%)}
+ }
+ @media(max-width:665px){
+  #ghost .gh-intro.homeWelcome{padding-bottom:12px!important}
+  #ghost #home #ghHello{font-size:clamp(23px,6.95vw,31px)!important}
+  #ghost .gh-date{font-size:14px;margin-bottom:4px;color:#b5b6bf}
+  #ghost #home .gh-profile{display:grid!important;place-items:center;min-width:44px!important;width:44px!important;height:44px!important;border-radius:50%!important;padding:0!important;background:#16171b!important}
+  #home .gh-profile-label{display:none}
+  #ghost #home .gh-profile .gh-ico{display:block!important;width:21px;height:21px}
+  #ghost #home>#ghDays{margin:0 0 16px}
+  #ghost .gh-layout{gap:14px}
+  #ghost #ghHero{order:-2;min-height:clamp(234px,62vw,310px);align-items:stretch;border-radius:23px!important}
+  #ghost .gh-copy{padding:24px 16px 15px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+  #ghost #ghHero .gh-picture{right:-8%;background-position:right 19%;background-size:auto 105%}
+  #ghost #home #homeHeading,#ghost #ghTraining h2{font-size:clamp(47px,14.4vw,76px)!important;max-width:96%!important;margin:11px 0 13px -1px!important}
+  #ghost #home #homeHeading.gh-long{font-size:clamp(37px,10.9vw,60px)!important;max-width:80%!important}
+  #ghost #ghActions,.gh-train-actions{width:100%;max-width:none;margin-top:auto;padding-top:24px}
+  #ghost #home #ghActions .gh-plan,#ghost #trainIdle .gh-train-actions .gh-plan{width:50px!important;padding:0!important}
+  #ghost .gh-plan span{display:none}
+  #ghost .gh-plan .gh-ico{width:22px;height:22px}
+  #ghost #ghDetails,#ghost #ghFocus p{font-size:13px}
+  #ghost #ghWeek{order:-1;gap:4px;padding:0;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none;-webkit-backdrop-filter:none;overflow:visible}
+  #ghost #ghWeek .gh-line{min-height:39px}
+  #ghost #ghWeek :is(#ghSummary,#homeHighlights:not([hidden])){padding:16px 0;background:var(--surface)!important;border:var(--hair)!important;border-top-color:#ffffff38!important;border-radius:var(--radius);box-shadow:var(--shade)!important}
+  #ghost #ghForm{padding:10px 16px 12px}
+  #ghost #ghShortcuts{gap:6px}
+  #ghost #home h3{font-size:18px!important}
+  #ghost #home .gh-link{font-size:14px!important;min-height:36px!important}
+  #ghost #ghChart{margin-top:4px}
+  #ghost #home #ghGraph{padding-bottom:3px!important}
+  #ghChart p{font-size:14px}
+ }
+ @media(max-width:360px){
+  #ghost body>nav{width:calc(100% - 10px)!important;padding:5px 2px!important}
+  #ghost body>nav button{font-size:9px!important}
+  #ghost #ghSummary small{font-size:12px;gap:4px}
+  #ghost #ghSummary small svg{width:13px;height:13px}
+  #ghDays span{font-size:11px}
+ }
+}
+
+/* Separate the session, practice controls and coach review. */
+@layer greset{
+ #ghost #trainIdle,#ghost #idcCoach{
+  padding:0!important;background:none!important;box-shadow:none!important;border:0!important;text-align:left
+ }
+ #ghost #ghTraining{
+  margin:0 0 14px;padding:27px 22px 19px;min-height:255px;display:flex;flex-direction:column;justify-content:space-between;
+  background:linear-gradient(0deg,#08090bfa,transparent 52%),linear-gradient(90deg,#101114 4%,#0b0c0fd9 34%,transparent 86%),var(--macro) right 32%/cover no-repeat!important
+ }
+ #ghost #ghFocus p{margin:0}
+ #ghost #ghFocus h2{font-size:clamp(47px,14vw,72px)!important}
+ #ghost #ghTraining .gh-train-actions{padding-top:24px;margin:0}
+ #ghost :is(#idcPreCheck,#shortCoach,#matchPractice,#calibrationHub,#ghBlock){
+   margin:0 0 12px!important;padding:0 16px!important;
+   background:var(--surface)!important;border:var(--hair)!important;border-top-color:#ffffff38!important;
+   border-radius:18px!important;box-shadow:var(--shade)!important;
+ }
+ #ghost #ghBlock{padding-block:16px!important;margin-bottom:0!important}
+ #ghost #ghBlock h2{font-size:17px!important;margin:0 0 10px!important}
+ #ghost #ghBlock :is(#blockStatus,#blockInfo){font-size:14px;color:#c6c9d1;line-height:1.45}
+ #ghost #ghBlock .progress{height:6px;background:#303239!important;margin:12px 0 7px}
+ #ghost #blockBar{background:var(--emerald)!important}
+ #ghost #coach61Briefing p,#ghost #calibrationHub p{color:#c5c8d0;font-size:15px}
+ #ghost #idcCoach .gh-question{padding:17px;margin:0 0 14px;overflow:visible}
+ #ghost #ghAskBox{grid-template-columns:minmax(0,1fr) auto;gap:13px 7px}
+ #ghost #ghAskBox label{display:flex!important;align-items:center;gap:8px;font-size:18px!important}
+ #ghost #ghAskBox #idcAsk{padding:8px 16px!important;width:auto;border-radius:13px!important}
+ #ghost #ghAskBox #idcQuestion{padding-inline:11px!important;min-height:48px;border-color:#ffffff2a!important;background:#040507!important}
+ #ghost #ghAskBox #idcQuestion::placeholder{color:#9ba0a8}
+ #ghost #idcCoach .idc-actions button{font-size:14px!important}
+ #ghost #idcCoach #idcSync{font-size:13px!important;margin:13px 0!important}
+ #ghost #idcCoach #idcReview{color:var(--mint)!important;background:#0a2d23!important;border:1px solid #21d99a30!important}
+ #ghost #idcCoach #idcBrief{margin:14px 0!important}
+ #ghost #idcCoach #idcBrief h3{font-size:18px!important;color:var(--text)!important;margin-top:0!important}
+ #ghost #idcCoach #idcReport:not(:empty){background:var(--surface);padding:16px;border-radius:18px;border:var(--hair);margin-block:14px}
+ #ghost #idcCoach .gh-coach-menu{padding:0 16px;overflow:visible}
+ #ghost :is(.gh-coach-menu>details,.recordSection,.gh-pref){
+   border-radius:0!important;padding:0!important;margin:0!important;background:none!important;
+   box-shadow:none!important;border:0!important;color:var(--text)!important
+ }
+ #ghost :is(.gh-coach-menu>details,.recordSection,.gh-pref):not(:first-child){border-top:var(--hair)!important}
+ #ghost :is(.gh-pref,.gh-coach-menu>details,#idcPreCheck,#shortCoach,#calibrationHub,#matchPractice,.recordSection,#coach61Briefing details)>summary{
+   display:flex;align-items:center;cursor:pointer;list-style:none;min-height:51px;gap:10px;
+   font-size:15px!important;font-weight:700!important;color:#f5f5f7!important;
+   letter-spacing:-.024em;line-height:1.35;padding:10px 0!important;text-align:left
+ }
+ #ghost :is(.gh-pref,.gh-coach-menu>details,#idcPreCheck,#shortCoach,#calibrationHub,#matchPractice,.recordSection,#coach61Briefing details)>summary::-webkit-details-marker{display:none}
+ #ghost :is(.gh-pref,.gh-coach-menu>details,#idcPreCheck,#shortCoach,#calibrationHub,#matchPractice,.recordSection,#coach61Briefing details)>summary:after{
+  content:'';margin-left:auto;margin-right:3px;flex:none;width:7px;height:7px;border:solid #999ea7;border-width:1.7px 1.7px 0 0;transform:rotate(45deg)
+ }
+ #ghost :is(.gh-pref,.gh-coach-menu>details,#idcPreCheck,#shortCoach,#calibrationHub,#matchPractice,.recordSection,#coach61Briefing details)[open]>summary:after{
+  transform:rotate(135deg);border-color:var(--mint)
+ }
+ #ghost :is(.gh-pref,#idcPreCheck,.recordSection)>summary :is(small,span){
+  flex:1;text-align:right;color:var(--muted)!important;font-size:13px!important;font-weight:400!important
+ }
+ #ghost :is(.gh-coach-menu>details,.recordSection,#idcPreCheck,#shortCoach,#calibrationHub,#matchPractice)[open]{padding-bottom:14px!important}
+ #ghost #coach61Briefing details{border-top:var(--hair)}
+ #ghost .techTopic,#ghost .recordSplit,#ghost .recordStat,#ghost .startOption{border:var(--hair)!important;background:#ffffff05!important;box-shadow:none!important}
+ #ghost .techTopicIcon{color:var(--mint)!important;background:#10c48c12!important;border-color:#11d59227!important}
+ #ghost .techEyebrow,#ghost .recordStat strong,#ghost .recordSplit strong{color:var(--mint)!important}
+ #ghost .recordSplit>div+div{border-color:var(--line)!important}
+ #ghost .recordBreakdown{border-color:var(--line)}
+ #ghost #recordGames{margin-top:6px}
+ #ghost :is(#progressSummary,#recordOverview) .kpiGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:19px 0}
+ #ghost :is(#progressSummary,#recordOverview) .kpi{
+  border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:2px 5px!important;
+  display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0
+ }
+ #ghost :is(#progressSummary,#recordOverview) .kpi+.kpi{border-left:var(--hair)!important}
+ #ghost :is(#progressSummary,#recordOverview) .kpi strong{font-size:27px!important;line-height:1.15;letter-spacing:-.05em;color:var(--mint)!important;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;max-width:100%}
+ #ghost :is(#progressSummary,#recordOverview) .kpi small{font-size:13px!important;color:#c1c4cb;letter-spacing:-.025em;white-space:normal;text-align:center}
+ #ghost #records .muted,#ghost .dashIntro{font-size:14px!important;color:var(--muted)!important;margin:8px 0}
+ #ghost #coach62Week .progress{background:#282b31!important;height:6px}
+ #ghost :is(#ghShelf,#ghProgressTabs){
+   background:var(--surface);border:var(--hair);border-top-color:#ffffff38;border-radius:17px;box-shadow:var(--shade);
+   gap:3px;display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;padding:4px;margin:0 0 15px
+ }
+ #ghost :is(#ghShelf,#ghProgressTabs) button{
+  border:0!important;background:none!important;box-shadow:none!important;border-radius:12px!important;
+  padding:8px 1px!important;min-height:39px!important;color:var(--muted)!important;font-size:14px!important;font-weight:700!important;
+  min-width:0!important;letter-spacing:-.025em!important
+ }
+ #ghost :is(#ghShelf,#ghProgressTabs) button[aria-pressed=true],#ghost #ghChips button[aria-pressed=true],#ghost #ghHand button[aria-pressed=true]{
+  color:var(--mint)!important;background:linear-gradient(120deg,#05cf8b28,#00b5791a)!important;box-shadow:inset 0 0 0 1px #21d99a38!important;border-color:transparent!important
+ }
+ #ghost #quick .gh-filter label{background:#0f1115!important}
+ #ghost #quick .gh-game{background:var(--surface)!important}
+ #ghost #quick .gh-pin{width:50px!important}
+ #ghost button.gh-pin[aria-pressed=false]{color:#797f89!important}
+ #ghost #quick .gh-game button:first-child{min-width:0!important;overflow-wrap:anywhere}
+ #ghost #quick .gh-game small{margin-top:4px}
+ #ghost .gh-game .gh-thumb{box-shadow:inset 0 0 0 1px #ffffff1a}
+ #ghost #ghChips{margin-top:12px}
+ #ghost #ghChips button{min-height:40px!important;font-size:14px!important}
+ #ghost #ghFaves span{text-wrap:balance}
+ #ghost #idcUpdateCard{padding:16px!important;margin-bottom:12px!important}
+ #ghost #idcUpdateCard h2,#ghost #ghHand h2{font-size:16px!important;margin:0!important}
+ #idcInstalledVersion{color:var(--muted);font-size:13px;font-weight:400}
+ #ghost #idcUpdateStatus{margin:9px 0 3px!important;background:none!important;box-shadow:none!important;border:0!important;padding:0!important;font-size:14px!important;color:#cdd0d6!important;line-height:1.38}
+ #ghost #settings .gh-prefs{padding:0 16px!important;margin-bottom:12px!important}
+ #ghost #ghHand{padding:15px 0}
+ #ghost #ghHand .row{gap:8px;margin:12px 0 0;display:grid;grid-template-columns:1fr 1fr}
+ #ghost #ghHand .row button{padding:8px 4px!important;min-height:44px;line-height:1.2;font-size:14px}
+ #ghost .gh-group-label{margin:19px 0 11px;font-size:18px!important;color:var(--text)!important}
+ #ghost .gh-pref>summary{min-height:48px}
+ #ghost .gh-pref-body{margin:0 0 15px;overflow-wrap:anywhere}
+ #ghost .gh-pref-body p{font-size:14px!important;line-height:1.47;color:#c6c8d0;margin:6px 0 12px}
+ #ghost .gh-pref-body :is(button,input,textarea){max-width:100%;min-width:0;min-height:44px}
+ #ghost .gh-pref-body input[type=file]{font-size:14px;width:100%;padding:7px}
+ #ghost .gh-pref-body input[type=file]::file-selector-button{background:#23262b;color:white;border:var(--hair);border-radius:8px;padding:9px}
+ #ghost .gh-pref-body .backupActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #ghost .gh-pref-body .backupActions button{font-size:14px!important;padding:10px 7px!important}
+ #ghost .gh-pref-body .backupStatus.error{color:#ff9595!important}
+ #ghost #days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ #ghost #days label{display:flex;align-items:center;justify-content:center;gap:4px;border:var(--hair)!important;border-radius:12px;background:#ffffff04!important;color:#dddee3;font-size:14px;min-height:44px;padding:6px 0}
+ #ghost #days input{margin:0;width:15px;height:15px;min-height:0;accent-color:var(--mint)}
+ #ghost #days label:has(:checked){color:var(--mint);border-color:#12c38b59!important;background:#11ce8710!important}
+ #ghost #ghReset>summary,#ghost #ghReset>summary svg{color:#ff9393!important}
+ #ghost #settings .gh-share{display:flex!important;margin:0 auto!important;padding:0 12px!important}
+ @media(max-width:665px){
+  #ghost #ghTraining{padding:22px 16px 15px;min-height:230px}
+  #ghost #ghProgressTabs button{font-size:13px!important}
+  #ghost #ghTraining h2{font-size:clamp(45px,14vw,68px)!important}
+  #ghost #ghAskBox #idcAsk{padding:7px 13px!important}
+  #ghost #ghAskBox #idcQuestion{font-size:16px!important}
+  #ghost #ghTools{padding:11px 0}
+ }
+ @media(max-width:360px){
+  #ghost #ghProgressTabs button{font-size:12px!important}
+  #ghost #ghHand .row button,#ghost .gh-pref>summary,#ghost .gh-coach-menu>details>summary{font-size:14px!important}
+  #ghost #idcCoach .idc-actions button{font-size:13px!important}
+  #ghost #ghAskBox{grid-template-columns:minmax(0,1fr)}
+  #ghost #ghAskBox #idcAsk{width:100%}
+  #ghost .gh-pref-body .backupActions{grid-template-columns:minmax(0,1fr)}
+ }
+ @media(prefers-reduced-transparency:reduce){
+  #ghost body:not(.trainingActive)>header,#ghost body>nav{background:#111316!important}
+  #ghost :is(dialog,.quickGameOverlay)::backdrop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ }
+}
